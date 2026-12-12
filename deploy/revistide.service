@@ -1,0 +1,24 @@
+[Unit]
+Description=Revistide Rust API
+After=network.target
+
+[Service]
+Type=simple
+User=revistide
+Group=revistide
+WorkingDirectory=/var/lib/revistide
+EnvironmentFile=/etc/revistide.env
+ExecStart=/opt/revistide/revistide-server
+Restart=on-failure
+RestartSec=3
+StateDirectory=revistide
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/revistide
+
+[Install]
+WantedBy=multi-user.target

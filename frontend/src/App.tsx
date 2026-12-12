@@ -1,0 +1,1096 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { api, download, loadConnection, saveConnection } from "./api";
+import type {
+  Collection,
+  CollectionInput,
+  Country,
+  Item,
+  MapItem,
+  Progress,
+  Session,
+} from "./types";
+import WorldMap from "./components/WorldMap";
+import TaskView from "./components/TaskView";
+import { ReadingLink } from "./components/ReadingLink";
+export { ReadingLink } from "./components/ReadingLink";
+import Editor from "./components/Editor";
+import MapLearningView from "./components/MapLearningView";
+const countryNumber = new Intl.NumberFormat("de-DE");
+
+type Tab = "learn" | "quiz" | "review" | "progress" | "manage" | "settings";
+const tabs: { id: Tab; label: string; icon: string }[] = [
+  { id: "learn", label: "Lernen", icon: "◇" },
+  { id: "quiz", label: "Quiz", icon: "▦" },
+  { id: "review", label: "Wiederholen", icon: "↻" },
+  { id: "progress", label: "Fortschritt", icon: "▥" },
+  { id: "manage", label: "Meine Listen", icon: "☷" },
+  { id: "settings", label: "Einstellungen", icon: "⚙" },
+];
+const headings: Record<Tab, [string, string, string]> = {
+  learn: [
+    "Lernen",
+    "Länder und Fragenlisten",
+    "Sieh dir Länder auf der Karte an oder lies deine Fragenlisten. Lerne in deinem Tempo.",
+  ],
+  quiz: [
+    "Quiz",
+    "Fragen beantworten",
+    "Wähle ein Thema und starte eine Runde mit bis zu zehn Fragen.",
+  ],
+  review: [
+    "Wiederholen",
+    "Fehler und fällige Fragen",
+    "Korrigiere offene Fehler und beantworte fällige Wiederholungen.",
+  ],
+  progress: [
+    "Fortschritt",
+    "Antworten und Termine",
+    "Sieh dir deinen Fortschritt und die nächsten Wiederholungen an.",
+  ],
+  manage: [
+    "Meine Listen",
+    "Fragenlisten verwalten",
+    "Erstelle eigene Listen oder importiere Fragen, die du mit KI vorbereitet hast.",
+  ],
+  settings: [
+    "Einstellungen",
+    "Server verbinden",
+    "Verbinde die Anwendung mit deinem persönlichen Revistide-Server.",
+  ],
+};
+function message(error: unknown) {
+  return error instanceof Error
+    ? error.message
+    : "Etwas ist schiefgegangen. Bitte erneut versuchen.";
+}
+function date(value: number | null) {
+  return value === null
+    ? "Noch kein Termin"
+    : new Intl.DateTimeFormat("de-DE", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).format(value);
+}
+function CountryInfo({
+  country,
+  onClose,
+}: {
+  country?: Country;
+  onClose: () => void;
+}) {
+  const details = country;
+  return (
+    <aside
+      className="country-info"
+      aria-label="Länderinformationen"
+      aria-live="polite"
+    >
+      {country ? (
+        <article className="country-card" key={country.code}>
+          <button
+            className="country-close"
+            aria-label="Länderinformationen schließen"
+            onClick={onClose}
+          >
+            ×
+          </button>
+          <div className="country-header">
+            {details && (
+              <img
+                className="country-flag"
+                src={`${import.meta.env.BASE_URL}${details.flag}`}
+                alt={`Flagge: ${country.name}`}
+              />
+            )}
+            <div className="country-identity">
+              <span className="eyebrow">{country.continent}</span>
+              <h3>{country.name}</h3>
+            </div>
+          </div>
+          {details && (
+            <>
+              <dl className="country-details">
+                <dt>Hauptstadt</dt>
+                <dd>{details.capitals.join(" · ") || "Keine Hauptstadt"}</dd>
+                <dt>Fläche</dt>
+                <dd>ca. {countryNumber.format(details.areaKm2)} km²</dd>
+                <dt>Einwohnerzahl</dt>
+                <dd>
+                  ca. {countryNumber.format(details.population)} (
+                  {details.populationYear})
+                </dd>
+              </dl>
+              <p className="country-fact">{details.fact}</p>
+            </>
+          )}
+          <ReadingLink url={country.wikipedia_url} />
+        </article>
+      ) : (
+        <div className="country-card">
+          <span className="eyebrow">Die Welt entdecken</span>
+          <h3>Welches Land interessiert dich?</h3>
+          <p>
+            Tippe auf ein Land oder einen kleinen Länderpunkt, um mehr zu
+            erfahren.
+          </p>
+        </div>
+      )}
+    </aside>
+  );
+}
+export default function App() {
+  const [tab, setTab] = useState<Tab>("learn");
+  const [collections, setCollections] = useState<Collection[]>([]),
+    [progress, setProgress] = useState<Progress | null>(null);
+  const [source, setSource] = useState("countries"),
+    [region, setRegion] = useState("Welt"),
+    [explored, setExplored] = useState("");
+  const [session, setSession] = useState<Session | null>(null),
+    [pending, setPending] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState(""),
+    [answerError, setAnswerError] = useState("");
+  const [editor, setEditor] = useState<Collection | "new" | null>(null),
+    [importText, setImportText] = useState(""),
+    [importOpen, setImportOpen] = useState(false),
+    [deleteId, setDeleteId] = useState<string | null>(null);
+  const [notice, setNotice] = useState("");
+  const [connection, setConnection] = useState(loadConnection);
+  const requestBusy = useRef(false);
+  const questionHeading = useRef<HTMLHeadingElement>(null);
+  const countries = useMemo(
+    () => (collections.find((c) => c.builtin)?.items || []) as Country[],
+    [collections],
+  );
+  const currentCollection =
+    collections.find((c) => c.id === source) || collections[0];
+  const ownCollections = collections.filter((c) => !c.builtin);
+  const refresh = useCallback(async (resume = false) => {
+    setError("");
+    setLoading(true);
+    try {
+      const [c, p] = await Promise.all([
+        api<Collection[]>("/collections"),
+        api<Progress>("/progress"),
+      ]);
+      setCollections(c);
+      setProgress(p);
+      if (resume) {
+        const active = await api<Session | null>("/sessions/active");
+        setSession(active);
+        if (active) setTab(active.mode === "review" ? "review" : "quiz");
+      }
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  useEffect(() => {
+    void refresh(true);
+  }, [refresh]);
+  useEffect(() => {
+    const update = () => {
+      if (!document.hidden)
+        api<Progress>("/progress")
+          .then(setProgress)
+          .catch(() => {
+            /* Keep last known progress; actions surface connection errors. */
+          });
+    };
+    const interval = setInterval(update, 60000);
+    window.addEventListener("focus", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("focus", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
+  function navigate(next: Tab) {
+    setTab(next);
+    setNotice("");
+    setAnswerError("");
+    if (next === "review" || next === "progress") {
+      api<Progress>("/progress")
+        .then(setProgress)
+        .catch((e) => setError(message(e)));
+    }
+  }
+  async function start(mode: "quiz" | "review") {
+    if (requestBusy.current) return;
+    requestBusy.current = true;
+    setBusy(true);
+    setError("");
+    setPending(null);
+    setAnswerError("");
+    setExplored("");
+    try {
+      setSession(
+        await api<Session>("/sessions", "POST", {
+          mode,
+          collection_id: currentCollection?.id,
+          region,
+        }),
+      );
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setBusy(false);
+      requestBusy.current = false;
+    }
+  }
+  async function submit(selected: string) {
+    if (
+      !session ||
+      requestBusy.current ||
+      session.questions[session.cursor].response
+    )
+      return;
+    requestBusy.current = true;
+    setBusy(true);
+    setPending(selected);
+    setAnswerError("");
+    try {
+      const result = await api<Session>(
+        `/sessions/${session.id}/answers`,
+        "POST",
+        { question_id: session.questions[session.cursor].id, selected },
+      );
+      setSession(result);
+      setPending(null);
+      api<Progress>("/progress")
+        .then(setProgress)
+        .catch(() => {});
+    } catch (e) {
+      setAnswerError(message(e));
+    } finally {
+      setBusy(false);
+      requestBusy.current = false;
+    }
+  }
+  const next = useCallback(async () => {
+    if (!session || requestBusy.current) return;
+    requestBusy.current = true;
+    setBusy(true);
+    setAnswerError("");
+    try {
+      setSession(
+        await api<Session>(`/sessions/${session.id}/next`, "POST", {
+          question_id: session.questions[session.cursor].id,
+        }),
+      );
+      setExplored("");
+    } catch (e) {
+      setAnswerError(message(e));
+    } finally {
+      setBusy(false);
+      requestBusy.current = false;
+    }
+  }, [session]);
+  async function abandon() {
+    if (!session || requestBusy.current) return;
+    requestBusy.current = true;
+    setBusy(true);
+    setAnswerError("");
+    try {
+      await api(`/sessions/${session.id}`, "DELETE");
+      setSession(null);
+      setPending(null);
+    } catch (e) {
+      setAnswerError(message(e));
+    } finally {
+      setBusy(false);
+      requestBusy.current = false;
+    }
+  }
+  async function importCollection(content?: unknown) {
+    setBusy(true);
+    setError("");
+    try {
+      const input = content ?? JSON.parse(importText);
+      await api("/collections/import", "POST", input);
+      setImportText("");
+      setImportOpen(false);
+      setNotice("Die Liste wurde importiert.");
+      await refresh();
+    } catch (e) {
+      setError(
+        e instanceof SyntaxError
+          ? "Ungültiges JSON. Bitte die Datei oder den eingefügten Text prüfen."
+          : message(e),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function remove(id: string) {
+    setBusy(true);
+    setError("");
+    try {
+      await api(`/collections/${id}`, "DELETE");
+      setDeleteId(null);
+      setSource("countries");
+      setSession(null);
+      setNotice("Liste gelöscht. Die Antwortstatistik bleibt erhalten.");
+      await refresh();
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function exportList(collection: Collection) {
+    try {
+      download(
+        `revistide-${collection.title.replace(/[^\p{L}\p{N}-]/gu, "_")}.json`,
+        await api<CollectionInput>(`/collections/${collection.id}/export`),
+      );
+    } catch (e) {
+      setError(message(e));
+    }
+  }
+  async function saveSettings(event: React.FormEvent) {
+    event.preventDefault();
+    try {
+      saveConnection(connection);
+      setSession(null);
+      setCollections([]);
+      setProgress(null);
+      setNotice("Verbindungseinstellungen gespeichert.");
+      await refresh(true);
+    } catch (e) {
+      setError(message(e));
+    }
+  }
+  const active =
+    session &&
+    ((session.mode === "quiz" && tab === "quiz") ||
+      (session.mode === "review" && tab === "review"));
+  const question =
+    active && !session.completed ? session.questions[session.cursor] : null;
+  useEffect(() => {
+    if (!question?.response?.correct || busy || answerError) return;
+    const timer = window.setTimeout(() => void next(), 1600);
+    return () => window.clearTimeout(timer);
+  }, [question, busy, answerError, next]);
+  useEffect(() => {
+    questionHeading.current?.focus({ preventScroll: true });
+    const header = questionHeading.current?.closest(".quiz-header");
+    const target = header?.getClientRects().length
+      ? header
+      : questionHeading.current;
+    target?.scrollIntoView?.({ block: "nearest" });
+  }, [question?.id]);
+  const exploredCountry = countries.find((c) => c.code === explored);
+  const selectSource = (
+    <div className="selection-bar">
+      <label>
+        Thema
+        <select
+          value={currentCollection?.id || ""}
+          onChange={(e) => {
+            setSource(e.target.value);
+            setExplored("");
+          }}
+        >
+          {collections.map((c) => (
+            <option value={c.id} key={c.id}>
+              {c.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      {currentCollection?.builtin && (
+        <label>
+          Region
+          <select
+            value={region}
+            onChange={(e) => {
+              setRegion(e.target.value);
+              setExplored("");
+            }}
+          >
+            {["Welt", ...(currentCollection?.map_viewports || [])].map((r) => (
+              <option key={r}>{r}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      <span className="selection-count">
+        {currentCollection?.items.filter(
+          (item) =>
+            !("continent" in item) ||
+            region === "Welt" ||
+            item.continent === region,
+        ).length || 0}{" "}
+        Lerninhalte
+      </span>
+    </div>
+  );
+  return (
+    <div className={`app-layout${active ? " has-session" : ""}`}>
+      <a className="skip-link" href="#main">
+        Zum Inhalt
+      </a>
+      <aside className="sidebar">
+        <a
+          href="#"
+          className="brand"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate("learn");
+          }}
+        >
+          <span className="brand-mark">
+            r<span>↗</span>
+          </span>
+          <span>
+            revistide
+            <span className="brand-caption">Quiz und Wiederholung</span>
+          </span>
+        </a>
+        <span className="nav-caption">Navigation</span>
+        <nav aria-label="Hauptnavigation">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              aria-current={tab === t.id ? "page" : undefined}
+              onClick={() => navigate(t.id)}
+            >
+              <span className="nav-icon" aria-hidden="true">
+                {t.icon}
+              </span>
+              {t.label}
+              {t.id === "review" && !!progress?.available_reviews && (
+                <span className="nav-badge">{progress.available_reviews}</span>
+              )}
+            </button>
+          ))}
+        </nav>
+        <span className="personal-label">● Persönliche Nutzung</span>
+      </aside>
+      <main id="main">
+        <header className="topbar">
+          <span>{tabs.find((t) => t.id === tab)?.label}</span>
+          <span className="topbar-tag">In deinem Tempo</span>
+        </header>
+        <div className="page-content">
+          <div className="hero">
+            <span className="eyebrow">{headings[tab][0]}</span>
+            <h1>{headings[tab][1]}</h1>
+            <p>{headings[tab][2]}</p>
+          </div>
+          {error && (
+            <div role="alert" className="error">
+              {error}
+              <div className="actions">
+                <button onClick={() => void refresh(true)} disabled={loading}>
+                  Erneut versuchen
+                </button>
+                {tab !== "settings" && (
+                  <button onClick={() => navigate("settings")}>
+                    Verbindung einstellen
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+          {notice && (
+            <p className="notice" role="status">
+              {notice}
+            </p>
+          )}
+          {loading && (
+            <p className="muted" role="status">
+              Die Anwendung lädt deine Inhalte …
+            </p>
+          )}
+          {tab === "learn" && (
+            <>
+              {collections.length > 0 && selectSource}
+              {currentCollection?.builtin ? (
+                <div className="map-explorer">
+                  <WorldMap
+                    countries={countries}
+                    reference={currentCollection.map || undefined}
+                    region={region}
+                    onSelect={setExplored}
+                    selected={explored}
+                  />
+                  <CountryInfo
+                    country={exploredCountry}
+                    onClose={() => setExplored("")}
+                  />
+                </div>
+              ) : currentCollection?.task_type === "map" ? (
+                <MapLearningView
+                  key={currentCollection.id}
+                  items={currentCollection.items as MapItem[]}
+                />
+              ) : currentCollection ? (
+                <div className="learn-list">
+                  {(currentCollection.items as Item[]).map((item, i) => (
+                    <article className="learn-item" key={item.id}>
+                      <span className="item-number">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <h3>{item.question}</h3>
+                        <p>{item.answer}</p>
+                        <ReadingLink url={item.wikipedia_url} />
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : null}
+              <div className="learning-footer">
+                <div>
+                  <h3>Wissen prüfen</h3>
+                  <p>Beantworte eine Frage nach der anderen.</p>
+                </div>
+                <button
+                  className="primary"
+                  disabled={!currentCollection}
+                  onClick={() => navigate("quiz")}
+                >
+                  Zum Quiz
+                </button>
+              </div>
+            </>
+          )}
+          {(tab === "quiz" || tab === "review") && !active && (
+            <>
+              {tab === "quiz" ? (
+                <section className="panel">
+                  {selectSource}
+                  <h2>Quizrunde</h2>
+                  <p>
+                    Eine Runde enthält bis zu zehn Fragen. Du wählst eine
+                    Antwort pro Frage. Die Anwendung speichert Fehler für
+                    spätere Wiederholungen.
+                  </p>
+                  {currentCollection && !currentCollection.quiz_ready && (
+                    <p className="notice">
+                      Diese Liste braucht mindestens zwei unterschiedliche
+                      Antworten. Du kannst sie unter „Meine Listen“ ergänzen.
+                    </p>
+                  )}
+                  <button
+                    className="primary"
+                    disabled={busy || !currentCollection?.quiz_ready}
+                    onClick={() => void start("quiz")}
+                  >
+                    Quiz starten
+                  </button>
+                </section>
+              ) : (
+                <section className="panel">
+                  <div className="review-counts">
+                    <div>
+                      <strong>{progress?.mistakes || 0}</strong>
+                      <span>offene Fehler</span>
+                    </div>
+                    <div>
+                      <strong>{progress?.due || 0}</strong>
+                      <span>fällige Wiederholungen</span>
+                    </div>
+                  </div>
+                  <p>
+                    Korrigiere zuerst offene Fehler. Wiederhole danach fällige
+                    Fragen. Jede Runde enthält bis zu zehn unterschiedliche
+                    Fragen aus deinen Themen.
+                  </p>
+                  <button
+                    className="primary"
+                    disabled={busy || !progress?.available_reviews}
+                    onClick={() => void start("review")}
+                  >
+                    Wiederholung starten
+                  </button>
+                  {!progress?.available_reviews && (
+                    <p className="muted">
+                      Aktuell sind keine Fragen zur Wiederholung verfügbar.{" "}
+                      {progress?.next_due_at
+                        ? `Nächster Termin: ${date(progress.next_due_at)}.`
+                        : "Starte ein Quiz, um deinen Lernstand zu prüfen."}
+                    </p>
+                  )}
+                  {!!progress &&
+                    progress.mistakes + progress.due >
+                      progress.available_reviews && (
+                      <p className="notice">
+                        Ergänze einige Listen um weitere unterschiedliche
+                        Antworten. Danach kannst du ihre Fragen wiederholen.
+                      </p>
+                    )}
+                </section>
+              )}
+              <section className="explanation">
+                <span>↻</span>
+                <div>
+                  <h3>Wiederholung mit Abstand</h3>
+                  <p>
+                    Nach einem Fehler sind zwei richtige Antworten
+                    hintereinander nötig. Danach wiederholst du nach 1, 3, 7,
+                    14, 30, 30 und 30 Tagen. Ein neuer Fehler startet die Folge
+                    neu.
+                  </p>
+                </div>
+              </section>
+            </>
+          )}
+          {active && session.completed && (
+            <section className="panel results">
+              <span className="result-symbol">✦</span>
+              <span className="eyebrow">Runde abgeschlossen</span>
+              <h2>Ergebnis</h2>
+              <p className="result-score">
+                {session.questions.filter((q) => q.response?.correct).length}
+                <span> / {session.questions.length}</span>
+              </p>
+              <p>richtig beantwortet</p>
+              <p className="muted">
+                Deine Antworten sind gespeichert. Fehler und fällige
+                Wiederholungen findest du unter „Wiederholen“.
+              </p>
+              <div className="actions">
+                <button
+                  className="primary"
+                  onClick={() => {
+                    setSession(null);
+                    void refresh();
+                  }}
+                >
+                  Neue Runde
+                </button>
+                <button
+                  onClick={() => {
+                    setSession(null);
+                    navigate("progress");
+                  }}
+                >
+                  Fortschritt ansehen
+                </button>
+              </div>
+            </section>
+          )}
+          {question && session && (
+            <section
+              className={`quiz-area${["country", "map"].includes(question.task_type) ? " country-quiz" : ""}`}
+              aria-label="Aktuelle Frage"
+            >
+              <div className="quiz-header">
+                <div className="round-meta">
+                  <span>
+                    {session.mode === "review" ? "Wiederholung" : "Quizrunde"} ·{" "}
+                    {session.cursor + 1} / {session.questions.length}
+                  </span>
+                  <button
+                    className="text-button"
+                    disabled={busy}
+                    onClick={() => void abandon()}
+                  >
+                    Runde beenden
+                  </button>
+                </div>
+                <div className="round-track">
+                  <span
+                    style={{
+                      width: `${((session.cursor + (question.response ? 1 : 0)) / session.questions.length) * 100}%`,
+                    }}
+                  />
+                </div>
+                <div className="question-heading">
+                  <span className="eyebrow">
+                    {question.task_type === "country"
+                      ? "Länder finden"
+                      : question.task_type === "map"
+                        ? "Auf Karte finden"
+                        : "Fragenliste"}
+                  </span>
+                  <h2 ref={questionHeading} tabIndex={-1}>
+                    {question.prompt}
+                  </h2>
+                  <p>
+                    {question.task_type === "country"
+                      ? "Tippe auf das gesuchte Land."
+                      : question.task_type === "map"
+                        ? "Wähle die gesuchte Fläche oder den gesuchten Punkt."
+                        : "Wähle die richtige Antwort."}
+                  </p>
+                </div>
+                {question.response && (
+                  <div
+                    className={`feedback ${question.response.correct ? "success" : "failure"}`}
+                    role="status"
+                  >
+                    <div>
+                      <strong>
+                        {question.response.correct ? "✓ Richtig" : "Falsch"}
+                      </strong>
+                      <p>
+                        {question.response.correct
+                          ? "Die Antwort ist gespeichert."
+                          : `Die richtige Antwort: ${question.response.answer_label}`}
+                      </p>
+                      <ReadingLink url={question.response.wikipedia_url} />
+                    </div>
+                    <button
+                      className="primary"
+                      disabled={busy}
+                      onClick={() => void next()}
+                    >
+                      {session.cursor + 1 === session.questions.length
+                        ? "Ergebnis ansehen"
+                        : "Weiter"}
+                    </button>
+                  </div>
+                )}
+              </div>
+              <div
+                className={
+                  question.task_type === "country" && question.response
+                    ? "map-explorer"
+                    : undefined
+                }
+              >
+                <TaskView
+                  key={question.id}
+                  question={question}
+                  countries={countries}
+                  region={session.mode === "review" ? "Welt" : session.region}
+                  disabled={busy || !!pending}
+                  pending={pending}
+                  onAnswer={(code) => void submit(code)}
+                  onExplore={setExplored}
+                />
+                {question.task_type === "country" && question.response && (
+                  <CountryInfo
+                    country={exploredCountry}
+                    onClose={() => setExplored("")}
+                  />
+                )}
+              </div>
+              {answerError && (
+                <div className="error" role="alert">
+                  {answerError}
+                  {pending && (
+                    <div className="actions">
+                      <button
+                        disabled={busy}
+                        onClick={() => void submit(pending)}
+                      >
+                        Antwort erneut speichern
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+          )}
+          {tab === "progress" && progress && (
+            <>
+              <div className="stats-grid">
+                <Stat label="Antworten insgesamt" value={progress.attempts} />
+                <Stat
+                  label="Richtige Antworten"
+                  value={`${progress.attempts ? Math.round((progress.correct / progress.attempts) * 100) : 0} %`}
+                />
+                <Stat
+                  label="Lerninhalte mit mindestens einer Antwort"
+                  value={progress.covered}
+                />
+                <Stat label="Aktive Lerninhalte" value={progress.available} />
+              </div>
+              <section className="panel">
+                <h2>Deine letzten 100 Antworten</h2>
+                <p>
+                  {progress.recent_correct} von {progress.recent_attempts}{" "}
+                  richtig beantwortet.
+                </p>
+                <div className="round-track">
+                  <span
+                    style={{
+                      width: `${progress.recent_attempts ? (progress.recent_correct / progress.recent_attempts) * 100 : 0}%`,
+                    }}
+                  />
+                </div>
+              </section>
+              <section className="panel">
+                <h2>Fehler und geplante Wiederholungen</h2>
+                <p className="muted">
+                  {progress.mistakes} offene Fehler · {progress.scheduled}{" "}
+                  geplante Wiederholungen · {progress.due} davon fällig
+                </p>
+                {!progress.reviews.length ? (
+                  <p>
+                    Noch keine offenen Fehler oder geplanten Wiederholungen.
+                  </p>
+                ) : (
+                  <ul className="review-list">
+                    {progress.reviews.map((entry) => (
+                      <li key={entry.task_id}>
+                        <span>{entry.label}</span>
+                        <span className="review-status">
+                          {entry.state.status === "correction"
+                            ? `${entry.state.streak} von 2 richtig`
+                            : `${entry.state.due_at <= progress.server_time ? "Fällig" : date(entry.state.due_at)} · ${entry.state.stage} von 7 geschafft`}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </>
+          )}
+          {tab === "manage" &&
+            (editor ? (
+              <section className="panel">
+                <h2>
+                  {editor === "new" ? "Neue Fragenliste" : "Liste bearbeiten"}
+                </h2>
+                <Editor
+                  key={editor === "new" ? "new" : editor.id}
+                  collection={editor === "new" ? undefined : editor}
+                  onCancel={() => setEditor(null)}
+                  onSaved={() => {
+                    setEditor(null);
+                    setSession(null);
+                    setNotice("Liste gespeichert.");
+                    void refresh();
+                  }}
+                />
+              </section>
+            ) : (
+              <>
+                <div className="manage-toolbar">
+                  <button className="primary" onClick={() => setEditor("new")}>
+                    + Neue Liste
+                  </button>
+                  <button onClick={() => setImportOpen(!importOpen)}>
+                    JSON importieren
+                  </button>
+                  <a
+                    href={`${import.meta.env.BASE_URL}examples/collection.json`}
+                    download
+                  >
+                    Beispiel-JSON herunterladen
+                  </a>
+                  <a
+                    href={`${import.meta.env.BASE_URL}examples/map-collection.json`}
+                    download
+                  >
+                    Kartenfragen-Beispiel herunterladen
+                  </a>
+                </div>
+                {importOpen && (
+                  <section className="panel">
+                    <h2>Fragenliste importieren</h2>
+                    <p>
+                      Wähle eine JSON-Datei oder füge den Inhalt ein. Der Import
+                      erstellt eine neue Liste.
+                    </p>
+                    <label>
+                      JSON-Datei
+                      <input
+                        type="file"
+                        accept=".json,application/json"
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (f) {
+                            if (f.size > 5 * 1024 * 1024) {
+                              setError(
+                                "Die Datei darf maximal 5 MB groß sein.",
+                              );
+                              return;
+                            }
+                            f.text()
+                              .then(setImportText)
+                              .catch(() =>
+                                setError("Datei konnte nicht gelesen werden."),
+                              );
+                          }
+                        }}
+                      />
+                    </label>
+                    <label>
+                      JSON-Inhalt
+                      <textarea
+                        className="json-input"
+                        value={importText}
+                        onChange={(e) => setImportText(e.target.value)}
+                        placeholder={
+                          '{"schema_version": 1, "task_type": "multiple_choice", ...}'
+                        }
+                      />
+                    </label>
+                    <button
+                      className="primary"
+                      disabled={busy || !importText.trim()}
+                      onClick={() => void importCollection()}
+                    >
+                      Liste importieren
+                    </button>
+                  </section>
+                )}
+                {ownCollections.length ? (
+                  <div className="collection-grid">
+                    {ownCollections.map((c) => (
+                      <article className="collection-card" key={c.id}>
+                        <span className="eyebrow">Fragenliste</span>
+                        <h2>{c.title}</h2>
+                        <p>
+                          {c.items.length} Fragen ·{" "}
+                          {c.quiz_ready
+                            ? "Quiz verfügbar"
+                            : "Weitere unterschiedliche Antworten nötig"}
+                        </p>
+                        <div className="actions">
+                          <button
+                            onClick={() => {
+                              setSource(c.id);
+                              navigate("learn");
+                            }}
+                          >
+                            Lernen
+                          </button>
+                          {c.task_type === "multiple_choice" && (
+                            <button onClick={() => setEditor(c)}>
+                              Bearbeiten
+                            </button>
+                          )}
+                          <button onClick={() => void exportList(c)}>
+                            Exportieren
+                          </button>
+                          <button
+                            className="text-button danger"
+                            onClick={() => setDeleteId(c.id)}
+                          >
+                            Löschen
+                          </button>
+                        </div>
+                        {c.task_type === "map" && (
+                          <p className="muted">
+                            Kartenfragen werden über JSON oder die API
+                            bearbeitet.
+                          </p>
+                        )}
+                        {deleteId === c.id && (
+                          <div className="notice">
+                            <p>
+                              „{c.title}“ und ihre aktiven Wiederholungen
+                              löschen? Die bisherige Statistik bleibt erhalten.
+                            </p>
+                            <button
+                              disabled={busy}
+                              onClick={() => void remove(c.id)}
+                            >
+                              Jetzt löschen
+                            </button>
+                            <button onClick={() => setDeleteId(null)}>
+                              Abbrechen
+                            </button>
+                          </div>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <section className="panel empty-state">
+                    <span>☷</span>
+                    <h2>Noch keine Fragenlisten</h2>
+                    <p>
+                      Erstelle eine Fragenliste oder nutze das Beispiel-JSON als
+                      Vorlage für Fragen, die du mit KI erstellst.
+                    </p>
+                    <button onClick={() => setEditor("new")}>
+                      Erste Liste erstellen
+                    </button>
+                  </section>
+                )}
+                <section className="explanation">
+                  <span>✦</span>
+                  <div>
+                    <h3>Mit KI neue Inhalte erstellen</h3>
+                    <p>
+                      Lade das Beispiel-JSON herunter und nutze es als Vorlage.
+                      Bitte deine KI um Fragen und kurze, eindeutige Antworten
+                      zu einem Thema. Importierte Inhalte kannst du anschließend
+                      prüfen und bearbeiten.
+                    </p>
+                    <a
+                      href={`${import.meta.env.BASE_URL}collection.schema.json`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      JSON-Schema öffnen
+                    </a>
+                  </div>
+                </section>
+              </>
+            ))}
+          {tab === "settings" && (
+            <form className="panel connection-form" onSubmit={saveSettings}>
+              <h2>Backend-Verbindung</h2>
+              <p>
+                Der Browser speichert die Adresse und deinen persönlichen
+                API-Token nur lokal. Dein Server speichert die Lerninhalte und
+                deinen Fortschritt.
+              </p>
+              <label>
+                Backend-Adresse
+                <input
+                  type="url"
+                  value={connection.origin}
+                  onChange={(e) =>
+                    setConnection({ ...connection, origin: e.target.value })
+                  }
+                  placeholder="https://revistide-api.example.de"
+                />
+              </label>
+              <p className="field-help">
+                Wenn das Backend unter derselben Adresse über /api erreichbar
+                ist, lass dieses Feld leer.
+              </p>
+              <label>
+                Persönlicher API-Token
+                <input
+                  type="password"
+                  autoComplete="off"
+                  value={connection.token}
+                  onChange={(e) =>
+                    setConnection({ ...connection, token: e.target.value })
+                  }
+                  placeholder="Dein Token vom Server"
+                />
+              </label>
+              <button className="primary" disabled={loading}>
+                Speichern und verbinden
+              </button>
+            </form>
+          )}
+          <footer className="page-footer">
+            <span>revistide · Lernen und Wiederholen</span>
+            <a
+              href={`${import.meta.env.BASE_URL}licenses/ATTRIBUTION.md`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Karte und Datenquellen
+            </a>
+          </footer>
+        </div>
+      </main>
+    </div>
+  );
+}
+function Stat({ label, value }: { label: string; value: string | number }) {
+  return (
+    <article className="stat">
+      <strong>{value}</strong>
+      <span>{label}</span>
+    </article>
+  );
+}

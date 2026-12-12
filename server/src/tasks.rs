@@ -1,0 +1,452 @@
+use rand::seq::SliceRandom;
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::collections::HashSet;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Item {
+    pub id: String,
+    pub question: String,
+    pub answer: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wikipedia_url: Option<String>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CollectionInput {
+    pub schema_version: u32,
+    pub task_type: String,
+    pub title: String,
+    pub items: Vec<Item>,
+}
+impl CollectionInput {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.schema_version != 1 || self.task_type != "multiple_choice" {
+            return Err("Unbekannte Formatversion oder Aufgabenart.".into());
+        }
+        if self.title.trim().is_empty() || self.title.chars().count() > 200 {
+            return Err("Titel muss 1–200 Zeichen enthalten.".into());
+        }
+        if self.items.is_empty() || self.items.len() > 5000 {
+            return Err("Eine Liste benötigt 1–5000 Einträge.".into());
+        }
+        let mut ids = HashSet::new();
+        for (index, item) in self.items.iter().enumerate() {
+            let error = if item.id.is_empty()
+                || item.id.len() > 100
+                || !item
+                    .id
+                    .bytes()
+                    .all(|c| c.is_ascii_alphanumeric() || b"-_".contains(&c))
+            {
+                Some("ID: nur Buchstaben, Zahlen, - und _, maximal 100 Zeichen")
+            } else if !ids.insert(&item.id) {
+                Some("ID doppelt vorhanden")
+            } else if item.question.trim().is_empty() || item.question.chars().count() > 2000 {
+                Some("Frage fehlt oder ist zu lang (maximal 2000 Zeichen)")
+            } else if item.answer.trim().is_empty() || item.answer.chars().count() > 500 {
+                Some("Antwort fehlt oder ist zu lang (maximal 500 Zeichen)")
+            } else if item
+                .wikipedia_url
+                .as_deref()
+                .is_some_and(|s| !valid_wikipedia(s))
+            {
+                Some("Wikipedia-Link muss eine HTTPS-URL zu wikipedia.org sein")
+            } else {
+                None
+            };
+            if let Some(error) = error {
+                return Err(format!("Eintrag {} ({}): {}.", index + 1, item.id, error));
+            }
+        }
+        Ok(())
+    }
+}
+/// Import/export envelope shared by supported collection kinds.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CollectionDocument {
+    pub schema_version: u32,
+    pub task_type: String,
+    pub title: String,
+    pub items: Vec<Value>,
+}
+impl CollectionDocument {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.task_type == "multiple_choice" {
+            let input: CollectionInput =
+                serde_json::from_value(serde_json::to_value(self).unwrap())
+                    .map_err(|e| e.to_string())?;
+            return input.validate();
+        }
+        if self.schema_version != 1 || self.task_type != "map" {
+            return Err("Unbekannte Formatversion oder Aufgabenart.".into());
+        }
+        if self.title.trim().is_empty()
+            || self.title.chars().count() > 200
+            || self.items.is_empty()
+            || self.items.len() > 5000
+        {
+            return Err(
+                "Titel muss 1–200 Zeichen enthalten; eine Liste benötigt 1–5000 Einträge.".into(),
+            );
+        }
+        let mut ids = HashSet::new();
+        for (i, value) in self.items.iter().enumerate() {
+            let item: MapItem = serde_json::from_value(value.clone())
+                .map_err(|e| format!("Eintrag {}: {e}", i + 1))?;
+            if item.id.is_empty()
+                || item.id.len() > 100
+                || !item
+                    .id
+                    .bytes()
+                    .all(|c| c.is_ascii_alphanumeric() || b"-_".contains(&c))
+                || !ids.insert(item.id.clone())
+            {
+                return Err(format!("Eintrag {}: ungültige oder doppelte ID.", i + 1));
+            }
+            MAP.validate(value)
+                .map_err(|e| format!("Eintrag {} ({}): {e}", i + 1, item.id))?;
+        }
+        Ok(())
+    }
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MapItem {
+    pub id: String,
+    pub question: String,
+    pub map_id: String,
+    pub answer_feature_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub viewport_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wikipedia_url: Option<String>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MapReference {
+    pub id: String,
+    pub version: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub viewport_id: Option<String>,
+}
+impl MapReference {
+    pub fn current(id: &str, viewport_id: Option<String>) -> Result<Self, String> {
+        let map = crate::maps::current(id)?;
+        Ok(Self {
+            id: id.into(),
+            version: map.version.clone(),
+            viewport_id,
+        })
+    }
+}
+pub fn valid_wikipedia(s: &str) -> bool {
+    url::Url::parse(s).is_ok_and(|u| {
+        u.scheme() == "https"
+            && u.username().is_empty()
+            && u.password().is_none()
+            && u.host_str()
+                .is_some_and(|h| h == "wikipedia.org" || h.ends_with(".wikipedia.org"))
+    })
+}
+pub fn normalized(s: &str) -> String {
+    s.split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase()
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Task {
+    pub id: String,
+    pub collection_id: String,
+    pub local_id: String,
+    pub kind: String,
+    pub version: i64,
+    pub payload: Value,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OptionChoice {
+    pub id: String,
+    pub label: String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Question {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub map: Option<MapReference>,
+    pub id: String,
+    pub task: Task,
+    pub prompt: String,
+    pub options: Vec<OptionChoice>,
+    pub expected: String,
+    pub answer_label: String,
+    pub wikipedia_url: Option<String>,
+    pub response: Option<Feedback>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Feedback {
+    pub selected: String,
+    pub correct: bool,
+    pub expected: String,
+    pub answer_label: String,
+    pub wikipedia_url: Option<String>,
+}
+/// Each task extension implements content validation, generation and checking.
+/// Scheduling and session persistence depend only on this interface.
+pub trait TaskHandler: Sync {
+    fn validate(&self, payload: &Value) -> Result<(), String>;
+    fn generate(&self, task: &Task, pool: &[Task]) -> Result<Question, String>;
+    fn check(&self, question: &Question, selected: &str) -> Result<bool, String>;
+}
+struct MultipleChoice;
+struct Country;
+struct MapTask;
+static MAP: MapTask = MapTask;
+static MULTIPLE_CHOICE: MultipleChoice = MultipleChoice;
+static COUNTRY: Country = Country;
+pub fn handler(kind: &str) -> Result<&'static dyn TaskHandler, String> {
+    match kind {
+        "multiple_choice" => Ok(&MULTIPLE_CHOICE),
+        "country" => Ok(&COUNTRY),
+        "map" => Ok(&MAP),
+        _ => Err(format!("Unbekannte Aufgabenart: {kind}")),
+    }
+}
+fn text<'a>(payload: &'a Value, key: &str) -> &'a str {
+    payload[key].as_str().unwrap_or_default()
+}
+fn base(task: &Task) -> Question {
+    Question {
+        map: None,
+        id: uuid::Uuid::new_v4().to_string(),
+        task: task.clone(),
+        prompt: String::new(),
+        options: vec![],
+        expected: String::new(),
+        answer_label: String::new(),
+        wikipedia_url: task.payload["wikipedia_url"].as_str().map(String::from),
+        response: None,
+    }
+}
+impl TaskHandler for MultipleChoice {
+    fn validate(&self, payload: &Value) -> Result<(), String> {
+        let _: Item = serde_json::from_value(payload.clone()).map_err(|e| e.to_string())?;
+        if text(payload, "question").trim().is_empty() || text(payload, "answer").trim().is_empty()
+        {
+            return Err("Frage und Antwort fehlen.".into());
+        }
+        Ok(())
+    }
+    fn generate(&self, task: &Task, pool: &[Task]) -> Result<Question, String> {
+        self.validate(&task.payload)?;
+        let answer = text(&task.payload, "answer").trim();
+        let mut seen = HashSet::from([normalized(answer)]);
+        let mut distractors = Vec::new();
+        for other in pool
+            .iter()
+            .filter(|t| t.collection_id == task.collection_id && t.kind == task.kind)
+        {
+            let label = text(&other.payload, "answer").trim();
+            if !label.is_empty() && seen.insert(normalized(label)) {
+                distractors.push(label.to_owned());
+            }
+        }
+        if distractors.is_empty() {
+            return Err(
+                "Für ein Quiz sind mindestens zwei unterschiedliche Antworten nötig.".into(),
+            );
+        }
+        distractors.shuffle(&mut rand::rng());
+        distractors.truncate(3);
+        let mut q = base(task);
+        q.prompt = text(&task.payload, "question").into();
+        q.answer_label = answer.into();
+        q.expected = uuid::Uuid::new_v4().to_string();
+        q.options.push(OptionChoice {
+            id: q.expected.clone(),
+            label: answer.into(),
+        });
+        q.options
+            .extend(distractors.into_iter().map(|label| OptionChoice {
+                id: uuid::Uuid::new_v4().to_string(),
+                label,
+            }));
+        q.options.shuffle(&mut rand::rng());
+        Ok(q)
+    }
+    fn check(&self, question: &Question, selected: &str) -> Result<bool, String> {
+        if !question.options.iter().any(|o| o.id == selected) {
+            return Err("Ungültige Antwortoption.".into());
+        }
+        Ok(selected == question.expected)
+    }
+}
+impl TaskHandler for Country {
+    fn validate(&self, payload: &Value) -> Result<(), String> {
+        if text(payload, "code").is_empty() || text(payload, "name").is_empty() {
+            return Err("Land benötigt Kennung und Namen.".into());
+        }
+        Ok(())
+    }
+    fn generate(&self, task: &Task, _: &[Task]) -> Result<Question, String> {
+        self.validate(&task.payload)?;
+        let mut q = base(task);
+        q.map = Some(MapReference::current("world", None)?);
+        q.prompt = format!("Wo liegt {}?", text(&task.payload, "name"));
+        q.expected = text(&task.payload, "code").into();
+        q.answer_label = text(&task.payload, "name").into();
+        Ok(q)
+    }
+    fn check(&self, question: &Question, selected: &str) -> Result<bool, String> {
+        let fallback;
+        let reference = if let Some(reference) = &question.map {
+            reference
+        } else {
+            fallback = MapReference::current("world", None)?;
+            &fallback
+        };
+        let map = crate::maps::version(&reference.id, &reference.version)?;
+        if map.feature(selected).is_none() {
+            return Err("Unbekanntes Land.".into());
+        }
+        Ok(selected == question.expected)
+    }
+}
+impl TaskHandler for MapTask {
+    fn validate(&self, payload: &Value) -> Result<(), String> {
+        let item: MapItem = serde_json::from_value(payload.clone()).map_err(|e| e.to_string())?;
+        if item.question.trim().is_empty() || item.question.chars().count() > 2000 {
+            return Err("Frage fehlt oder ist zu lang.".into());
+        }
+        if item
+            .wikipedia_url
+            .as_deref()
+            .is_some_and(|s| !valid_wikipedia(s))
+        {
+            return Err("Ungültiger Wikipedia-Link.".into());
+        }
+        let map = crate::maps::current(&item.map_id)?;
+        if map.feature(&item.answer_feature_id).is_none() {
+            return Err("Unbekanntes Kartenmerkmal.".into());
+        }
+        if item
+            .viewport_id
+            .as_ref()
+            .is_some_and(|v| !map.definition.viewports.contains_key(v))
+        {
+            return Err("Unbekannter Kartenausschnitt.".into());
+        }
+        Ok(())
+    }
+    fn generate(&self, task: &Task, _: &[Task]) -> Result<Question, String> {
+        self.validate(&task.payload)?;
+        let item: MapItem =
+            serde_json::from_value(task.payload.clone()).map_err(|e| e.to_string())?;
+        let map = crate::maps::current(&item.map_id)?;
+        let mut q = base(task);
+        q.map = Some(MapReference::current(&item.map_id, item.viewport_id)?);
+        q.prompt = item.question;
+        q.answer_label = map.feature(&item.answer_feature_id).unwrap().label.clone();
+        q.expected = item.answer_feature_id;
+        Ok(q)
+    }
+    fn check(&self, question: &Question, selected: &str) -> Result<bool, String> {
+        let reference = question.map.as_ref().ok_or("Kartenreferenz fehlt.")?;
+        let map = crate::maps::version(&reference.id, &reference.version)?;
+        if map.feature(selected).is_none() {
+            return Err("Unbekanntes Kartenmerkmal.".into());
+        }
+        Ok(selected == question.expected)
+    }
+}
+impl Question {
+    pub fn public(&self) -> Value {
+        let mut value = json!({"id": self.id, "task_type": self.task.kind, "prompt": self.prompt, "options": self.options, "response": self.response});
+        let reference = self.map.clone().or_else(|| {
+            if self.task.kind == "country" {
+                MapReference::current("world", None).ok()
+            } else {
+                None
+            }
+        });
+        if let Some(reference) = reference {
+            value["map"] = json!(reference);
+        }
+        value
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn task(id: &str, answer: &str) -> Task {
+        Task {
+            id: id.into(),
+            collection_id: "a".into(),
+            local_id: id.into(),
+            kind: "multiple_choice".into(),
+            version: 1,
+            payload: json!({"id": id, "question": "Frage?", "answer": answer}),
+        }
+    }
+    #[test]
+    fn options_are_distinct_and_answer_is_checked() {
+        let pool = vec![
+            task("a", "Berlin"),
+            task("b", " berlin "),
+            task("c", "Paris"),
+            task("d", "Rom"),
+            task("e", "Wien"),
+            task("f", "Prag"),
+        ];
+        let q = MULTIPLE_CHOICE.generate(&pool[0], &pool).unwrap();
+        assert_eq!(q.options.len(), 4);
+        assert_eq!(
+            q.options
+                .iter()
+                .map(|o| normalized(&o.label))
+                .collect::<HashSet<_>>()
+                .len(),
+            4
+        );
+        assert!(MULTIPLE_CHOICE.check(&q, &q.expected).unwrap());
+        assert!(MULTIPLE_CHOICE.check(&q, "invalid").is_err());
+        assert!(q.public().get("expected").is_none());
+        assert!(q.public().get("task").is_none());
+    }
+    #[test]
+    fn small_pool() {
+        let pool = vec![task("a", "A"), task("b", "B")];
+        assert_eq!(
+            MULTIPLE_CHOICE
+                .generate(&pool[0], &pool)
+                .unwrap()
+                .options
+                .len(),
+            2
+        );
+        assert!(MULTIPLE_CHOICE.generate(&pool[0], &pool[..1]).is_err());
+    }
+    #[test]
+    fn validates_links_and_duplicate_ids() {
+        assert!(valid_wikipedia("https://de.wikipedia.org/wiki/Erde"));
+        assert!(!valid_wikipedia("https://wikipedia.org.evil.test/"));
+        assert!(!valid_wikipedia("javascript:alert(1)"));
+        let input = CollectionInput {
+            schema_version: 1,
+            task_type: "multiple_choice".into(),
+            title: "A".into(),
+            items: vec![
+                Item {
+                    id: "a".into(),
+                    question: "Q".into(),
+                    answer: "A".into(),
+                    wikipedia_url: None
+                };
+                2
+            ],
+        };
+        assert!(input.validate().unwrap_err().contains("Eintrag 2"));
+    }
+}

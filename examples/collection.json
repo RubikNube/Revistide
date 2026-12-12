@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task_type": "multiple_choice",
+  "title": "Hauptstädte Europas",
+  "items": [
+    {
+      "id": "frankreich",
+      "question": "Was ist die Hauptstadt von Frankreich?",
+      "answer": "Paris",
+      "wikipedia_url": "https://de.wikipedia.org/wiki/Paris"
+    },
+    {
+      "id": "deutschland",
+      "question": "Was ist die Hauptstadt von Deutschland?",
+      "answer": "Berlin",
+      "wikipedia_url": "https://de.wikipedia.org/wiki/Berlin"
+    },
+    {
+      "id": "italien",
+      "question": "Was ist die Hauptstadt von Italien?",
+      "answer": "Rom",
+      "wikipedia_url": "https://de.wikipedia.org/wiki/Rom"
+    },
+    {
+      "id": "spanien",
+      "question": "Was ist die Hauptstadt von Spanien?",
+      "answer": "Madrid",
+      "wikipedia_url": "https://de.wikipedia.org/wiki/Madrid"
+    }
+  ]
+}

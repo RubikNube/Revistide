@@ -1,0 +1,82 @@
+# HTTP API
+
+Die Basis der API ist `/api/v1`. Sende JSON-Anfragen mit `Content-Type: application/json`. Wenn `REVISTIDE_API_TOKEN` gesetzt ist, benötigen alle Endpunkte unter dieser Basis `Authorization: Bearer <token>`.
+
+`GET /api/health` ist öffentlich und enthält keine Lerninhalte. CORS beschränkt Browserzugriffe auf `REVISTIDE_ALLOWED_ORIGINS`.
+
+| Methode | Pfad                       | Verhalten                                                                 |
+| ------- | -------------------------- | ------------------------------------------------------------------------- |
+| GET     | `/collections`             | Aktive Sammlungen einschließlich ihrer Lerninhalte                        |
+| POST    | `/collections`             | Neue Fragenliste im Importformat erstellen                                |
+| POST    | `/collections/import`      | Atomarer Import als neue Sammlung                                         |
+| GET     | `/collections/{id}`        | Sammlung mit `id`, `title`, `builtin`, `task_type`, `items`, `quiz_ready` |
+| PUT     | `/collections/{id}`        | Eigene Liste vollständig ersetzen und stabile Item-IDs erhalten           |
+| DELETE  | `/collections/{id}`        | Eigene Liste und aktive Wiederholungen archivieren. Historie erhalten.    |
+| GET     | `/collections/{id}/export` | Fragenliste im dokumentierten Importformat                                |
+| POST    | `/sessions`                | Runde mit bis zu zehn unterschiedlichen Fragen starten                    |
+| GET     | `/sessions/active`         | Offene Runde oder `null`                                                  |
+| GET     | `/sessions/{id}`           | Runde einschließlich gespeichertem Feedback                               |
+| DELETE  | `/sessions/{id}`           | Runde beenden und bisherige Antworten behalten                            |
+| POST    | `/sessions/{id}/answers`   | Aktuelle Antwort atomar prüfen und speichern                              |
+| POST    | `/sessions/{id}/next`      | Nach einer gespeicherten Antwort weitergehen                              |
+| GET     | `/progress`                | Statistik, offene Fehler, Termine und Serverzeit                          |
+
+## Runde starten
+
+Starte eine Runde mit `{"mode":"quiz","collection_id":"countries","region":"Europa"}` oder `{"mode":"review"}`. Ohne Region gilt `Welt`.
+
+Normale Quizrunden wählen Fragen zufällig aus der Sammlung. Für Wiederholungen gilt diese Reihenfolge:
+
+- Fehler ohne richtige Antwort
+- Fehler mit einer richtigen Antwort
+- Älteste fällige Wiederholungen
+
+Der Server mischt die ausgewählten Fragen. Die Auswahl bleibt während der Runde unverändert. Eine neue Runde beendet die vorherige offene Runde.
+
+Die API-Antwort für eine Runde enthält `id`, `mode`, `region`, `cursor` (ab 0), `completed` und `questions`.
+
+Öffentliche Fragen enthalten `id`, `task_type`, `prompt`, `options` (`id`, `label`) und `response`. Zu Beginn ist dieses Feld `null`.
+
+## Antworten und fortfahren
+
+Sende eine Antwort mit `{"question_id":"...","selected":"..."}`. Bei Multiple Choice enthält `selected` die Options-ID, die der Server erzeugt hat. Bei Ländern enthält es die stabile Länderkennung, z. B. `de`.
+
+Das Feedback enthält `selected`, `correct`, `expected`, `answer_label` und optional `wikipedia_url`. Die API gibt die aktualisierte Runde zurück. Wenn du dieselbe Frage erneut beantwortest, gibt die API das erste Ergebnis zurück. Statistik und Termine bleiben dabei unverändert.
+
+Sende `{"question_id":"..."}`, um fortzufahren. Du kannst dieselbe Anfrage erneut senden, ohne eine weitere Frage zu überspringen. Nach der letzten Frage schließt der Server die Runde ab. Du kannst unbeantwortete Fragen nicht überspringen. Ein Abbruch speichert keine zusätzliche Antwort.
+
+## Termine und Speicherung
+
+Alle Termine sind Unix-Zeitstempel in Millisekunden. Ein Tag dauert 24 Stunden. Der Server entscheidet, wann eine Wiederholung fällig ist.
+
+Der Server speichert Antwort, Inhaltssnapshot, Wiederholungszustand und Rundenfeedback gemeinsam in einer SQLite-Transaktion. Nach einem Fehler kannst du dieselbe Anfrage erneut senden.
+
+## Fehler und Zugriff
+
+| Fehler                                 | HTTP-Status |
+| -------------------------------------- | ----------- |
+| Validierungsfehler                     | 400         |
+| Fehlender oder falscher Token          | 401         |
+| Nicht gefunden                         | 404         |
+| Nicht mehr aktive oder geänderte Frage | 409         |
+| Datenbankfehler                        | 500         |
+
+Fachliche Fehler liefern `{"error":"deutsche Meldung"}`. Das HTTP-Framework weist ungültige JSON-Typen und zu große Request-Bodys zurück. Antworten enthalten keine internen Datenbankfehler oder Tokens.
+
+Authentifizierte Clients können Inhalte und Lösungen im Lernmodus abrufen. Die Anwendung ist für die persönliche Nutzung bestimmt. Es gibt keine Prüfungsaufsicht und keine Mehrbenutzerrollen.
+
+## Versionierte Karten
+
+Alle Kartenendpunkte verwenden dieselbe Bearer-Authentifizierung und CORS-Regelung wie die übrige API.
+
+| Methode | Pfad | Antwort |
+| --- | --- | --- |
+| GET | `/api/v1/maps` | Aktuelle Karten mit `id`, `title`, `version` |
+| GET | `/api/v1/maps/{id}/{version}` | `id`, `title`, `version`, `features`, `viewports` |
+| GET | `/api/v1/maps/{id}/{version}/svg` | `image/svg+xml` |
+
+Die versionierten Endpunkte setzen private, unveränderliche Cache-Header für ein Jahr; unbekannte Karten oder Versionen liefern 404. Der Katalog wird frisch geladen. Sammlungen liefern ihre tatsächliche `task_type`; die Länder-Sammlung liefert außerdem `map` und `map_viewports` für die Lernansicht und Regionsauswahl.
+
+Öffentliche Kartenfragen enthalten zusätzlich `map: { id, version, viewport_id? }`. Das Feld nennt weder die erwartete Feature-ID noch das interne Aufgaben-Payload. Antworten verwenden unverändert `{ question_id, selected }`, wobei `selected` die Feature-ID ist. Feedback enthält `expected` und `answer_label` wie bisher.
+
+Sammlungsendpunkte akzeptieren und exportieren Formatversion 1 mit `task_type: "map"` und den in [CONTENT.md](CONTENT.md#kartenfragen) beschriebenen Einträgen. Der Import ist atomar; unbekannte Karten, Features oder Ausschnitte werden zurückgewiesen. Aufgabenartwechsel über PUT sind unzulässig.

@@ -1,0 +1,1628 @@
+{
+  "id": "world",
+  "title": "Weltkarte",
+  "features": [
+    {
+      "id": "af",
+      "label": "Afghanistan",
+      "anchor": [
+        797.03,
+        147.93
+      ]
+    },
+    {
+      "id": "al",
+      "label": "Albanien",
+      "anchor": [
+        657.4,
+        123.0
+      ]
+    },
+    {
+      "id": "dz",
+      "label": "Algerien",
+      "anchor": [
+        608.59,
+        175.09
+      ]
+    },
+    {
+      "id": "ad",
+      "label": "Andorra",
+      "anchor": [
+        604.23,
+        116.15
+      ]
+    },
+    {
+      "id": "ao",
+      "label": "Angola",
+      "anchor": [
+        657.52,
+        344.85
+      ]
+    },
+    {
+      "id": "ag",
+      "label": "Antigua und Barbuda",
+      "anchor": [
+        404.41,
+        218.32
+      ]
+    },
+    {
+      "id": "ar",
+      "label": "Argentinien",
+      "anchor": [
+        409.2,
+        433.46
+      ]
+    },
+    {
+      "id": "am",
+      "label": "Armenien",
+      "anchor": [
+        728.0,
+        123.73
+      ]
+    },
+    {
+      "id": "az",
+      "label": "Aserbaidschan",
+      "anchor": [
+        734.93,
+        123.94
+      ]
+    },
+    {
+      "id": "au",
+      "label": "Australien",
+      "anchor": [
+        995.06,
+        345.93
+      ]
+    },
+    {
+      "id": "bs",
+      "label": "Bahamas",
+      "anchor": [
+        363.11,
+        179.17
+      ]
+    },
+    {
+      "id": "bh",
+      "label": "Bahrain",
+      "anchor": [
+        755.46,
+        180.82
+      ]
+    },
+    {
+      "id": "bd",
+      "label": "Bangladesch",
+      "anchor": [
+        877.68,
+        188.19
+      ]
+    },
+    {
+      "id": "bb",
+      "label": "Barbados",
+      "anchor": [
+        409.96,
+        234.92
+      ]
+    },
+    {
+      "id": "by",
+      "label": "Belarus",
+      "anchor": [
+        673.36,
+        76.92
+      ]
+    },
+    {
+      "id": "be",
+      "label": "Belgien",
+      "anchor": [
+        612.72,
+        86.92
+      ]
+    },
+    {
+      "id": "bz",
+      "label": "Belize",
+      "anchor": [
+        319.35,
+        217.67
+      ]
+    },
+    {
+      "id": "bj",
+      "label": "Benin",
+      "anchor": [
+        607.54,
+        247.16
+      ]
+    },
+    {
+      "id": "bt",
+      "label": "Bhutan",
+      "anchor": [
+        875.21,
+        174.52
+      ]
+    },
+    {
+      "id": "bo",
+      "label": "Bolivien",
+      "anchor": [
+        395.38,
+        364.05
+      ]
+    },
+    {
+      "id": "ba",
+      "label": "Bosnien und Herzegowina",
+      "anchor": [
+        650.39,
+        110.33
+      ]
+    },
+    {
+      "id": "bw",
+      "label": "Botswana",
+      "anchor": [
+        675.41,
+        387.01
+      ]
+    },
+    {
+      "id": "br",
+      "label": "Brasilien",
+      "anchor": [
+        441.48,
+        344.49
+      ]
+    },
+    {
+      "id": "bn",
+      "label": "Brunei",
+      "anchor": [
+        970.16,
+        272.41
+      ]
+    },
+    {
+      "id": "bg",
+      "label": "Bulgarien",
+      "anchor": [
+        670.92,
+        116.11
+      ]
+    },
+    {
+      "id": "bf",
+      "label": "Burkina Faso",
+      "anchor": [
+        595.64,
+        237.04
+      ]
+    },
+    {
+      "id": "bi",
+      "label": "Burundi",
+      "anchor": [
+        696.64,
+        306.51
+      ]
+    },
+    {
+      "id": "cl",
+      "label": "Chile",
+      "anchor": [
+        390.43,
+        451.53
+      ]
+    },
+    {
+      "id": "cn",
+      "label": "China",
+      "anchor": [
+        917.77,
+        154.52
+      ]
+    },
+    {
+      "id": "cr",
+      "label": "Costa Rica",
+      "anchor": [
+        330.18,
+        248.28
+      ]
+    },
+    {
+      "id": "ci",
+      "label": "Côte d'Ivoire",
+      "anchor": [
+        582.07,
+        259.42
+      ]
+    },
+    {
+      "id": "de",
+      "label": "Deutschland",
+      "anchor": [
+        625.61,
+        86.32
+      ]
+    },
+    {
+      "id": "dm",
+      "label": "Dominica",
+      "anchor": [
+        405.13,
+        225.28
+      ]
+    },
+    {
+      "id": "do",
+      "label": "Dominikanische Republik",
+      "anchor": [
+        377.62,
+        209.6
+      ]
+    },
+    {
+      "id": "dj",
+      "label": "Dschibuti",
+      "anchor": [
+        735.96,
+        240.04
+      ]
+    },
+    {
+      "id": "dk",
+      "label": "Dänemark",
+      "anchor": [
+        622.83,
+        70.13
+      ]
+    },
+    {
+      "id": "ec",
+      "label": "Ecuador",
+      "anchor": [
+        347.25,
+        297.48
+      ]
+    },
+    {
+      "id": "sv",
+      "label": "El Salvador",
+      "anchor": [
+        316.53,
+        232.69
+      ]
+    },
+    {
+      "id": "er",
+      "label": "Eritrea",
+      "anchor": [
+        721.54,
+        223.7
+      ]
+    },
+    {
+      "id": "ee",
+      "label": "Estland",
+      "anchor": [
+        663.8,
+        61.75
+      ]
+    },
+    {
+      "id": "sz",
+      "label": "Eswatini",
+      "anchor": [
+        696.57,
+        405.37
+      ]
+    },
+    {
+      "id": "fj",
+      "label": "Fidschi",
+      "anchor": [
+        1162.14,
+        368.98
+      ]
+    },
+    {
+      "id": "fi",
+      "label": "Finnland",
+      "anchor": [
+        664.27,
+        48.94
+      ]
+    },
+    {
+      "id": "fr",
+      "label": "Frankreich",
+      "anchor": [
+        606.98,
+        101.01
+      ]
+    },
+    {
+      "id": "ga",
+      "label": "Gabun",
+      "anchor": [
+        638.26,
+        293.91
+      ]
+    },
+    {
+      "id": "gm",
+      "label": "Gambia",
+      "anchor": [
+        547.15,
+        233.63
+      ]
+    },
+    {
+      "id": "ge",
+      "label": "Georgien",
+      "anchor": [
+        723.82,
+        118.47
+      ]
+    },
+    {
+      "id": "gh",
+      "label": "Ghana",
+      "anchor": [
+        596.66,
+        258.44
+      ]
+    },
+    {
+      "id": "gd",
+      "label": "Grenada",
+      "anchor": [
+        402.76,
+        239.43
+      ]
+    },
+    {
+      "id": "gr",
+      "label": "Griechenland",
+      "anchor": [
+        662.45,
+        127.37
+      ]
+    },
+    {
+      "id": "gt",
+      "label": "Guatemala",
+      "anchor": [
+        312.19,
+        227.14
+      ]
+    },
+    {
+      "id": "gn",
+      "label": "Guinea",
+      "anchor": [
+        567.88,
+        245.89
+      ]
+    },
+    {
+      "id": "gw",
+      "label": "Guinea-Bissau",
+      "anchor": [
+        553.55,
+        239.23
+      ]
+    },
+    {
+      "id": "gy",
+      "label": "Guyana",
+      "anchor": [
+        409.81,
+        269.7
+      ]
+    },
+    {
+      "id": "ht",
+      "label": "Haiti",
+      "anchor": [
+        372.78,
+        208.93
+      ]
+    },
+    {
+      "id": "hn",
+      "label": "Honduras",
+      "anchor": [
+        323.56,
+        227.94
+      ]
+    },
+    {
+      "id": "in",
+      "label": "Indien",
+      "anchor": [
+        847.02,
+        194.55
+      ]
+    },
+    {
+      "id": "id",
+      "label": "Indonesien",
+      "anchor": [
+        929.39,
+        296.16
+      ]
+    },
+    {
+      "id": "iq",
+      "label": "Irak",
+      "anchor": [
+        728.89,
+        152.15
+      ]
+    },
+    {
+      "id": "ir",
+      "label": "Iran",
+      "anchor": [
+        764.42,
+        155.84
+      ]
+    },
+    {
+      "id": "ie",
+      "label": "Irland",
+      "anchor": [
+        579.74,
+        79.33
+      ]
+    },
+    {
+      "id": "is",
+      "label": "Island",
+      "anchor": [
+        556.7,
+        44.91
+      ]
+    },
+    {
+      "id": "il",
+      "label": "Israel",
+      "anchor": [
+        704.94,
+        160.85
+      ]
+    },
+    {
+      "id": "it",
+      "label": "Italien",
+      "anchor": [
+        630.75,
+        108.01
+      ]
+    },
+    {
+      "id": "jm",
+      "label": "Jamaika",
+      "anchor": [
+        355.49,
+        213.22
+      ]
+    },
+    {
+      "id": "jp",
+      "label": "Japan",
+      "anchor": [
+        1005.84,
+        140.2
+      ]
+    },
+    {
+      "id": "ye",
+      "label": "Jemen",
+      "anchor": [
+        745.78,
+        225.66
+      ]
+    },
+    {
+      "id": "jo",
+      "label": "Jordanien",
+      "anchor": [
+        709.59,
+        161.28
+      ]
+    },
+    {
+      "id": "kh",
+      "label": "Kambodscha",
+      "anchor": [
+        933.93,
+        237.15
+      ]
+    },
+    {
+      "id": "cm",
+      "label": "Kamerun",
+      "anchor": [
+        640.26,
+        272.04
+      ]
+    },
+    {
+      "id": "ca",
+      "label": "Kanada",
+      "anchor": [
+        352.59,
+        57.08
+      ]
+    },
+    {
+      "id": "cv",
+      "label": "Kap Verde",
+      "anchor": [
+        523.85,
+        222.79
+      ]
+    },
+    {
+      "id": "kz",
+      "label": "Kasachstan",
+      "anchor": [
+        784.57,
+        92.8
+      ]
+    },
+    {
+      "id": "qa",
+      "label": "Katar",
+      "anchor": [
+        757.92,
+        182.88
+      ]
+    },
+    {
+      "id": "ke",
+      "label": "Kenia",
+      "anchor": [
+        722.55,
+        289.61
+      ]
+    },
+    {
+      "id": "kg",
+      "label": "Kirgisistan",
+      "anchor": [
+        811.29,
+        119.22
+      ]
+    },
+    {
+      "id": "ki",
+      "label": "Kiribati",
+      "anchor": [
+        1159.21,
+        285.83
+      ]
+    },
+    {
+      "id": "co",
+      "label": "Kolumbien",
+      "anchor": [
+        363.63,
+        277.31
+      ]
+    },
+    {
+      "id": "km",
+      "label": "Komoren",
+      "anchor": [
+        741.52,
+        344.78
+      ]
+    },
+    {
+      "id": "cg",
+      "label": "Kongo",
+      "anchor": [
+        651.4,
+        291.38
+      ]
+    },
+    {
+      "id": "cd",
+      "label": "Kongo (Dem. Rep.)",
+      "anchor": [
+        675.82,
+        300.09
+      ]
+    },
+    {
+      "id": "xk",
+      "label": "Kosovo",
+      "anchor": [
+        659.61,
+        115.53
+      ]
+    },
+    {
+      "id": "hr",
+      "label": "Kroatien",
+      "anchor": [
+        645.1,
+        104.17
+      ]
+    },
+    {
+      "id": "cu",
+      "label": "Kuba",
+      "anchor": [
+        356.2,
+        200.21
+      ]
+    },
+    {
+      "id": "kw",
+      "label": "Kuwait",
+      "anchor": [
+        743.45,
+        166.89
+      ]
+    },
+    {
+      "id": "la",
+      "label": "Laos",
+      "anchor": [
+        922.43,
+        208.22
+      ]
+    },
+    {
+      "id": "ls",
+      "label": "Lesotho",
+      "anchor": [
+        685.62,
+        417.38
+      ]
+    },
+    {
+      "id": "lv",
+      "label": "Lettland",
+      "anchor": [
+        663.8,
+        66.74
+      ]
+    },
+    {
+      "id": "lb",
+      "label": "Libanon",
+      "anchor": [
+        706.36,
+        149.23
+      ]
+    },
+    {
+      "id": "lr",
+      "label": "Liberia",
+      "anchor": [
+        569.51,
+        263.95
+      ]
+    },
+    {
+      "id": "ly",
+      "label": "Libyen",
+      "anchor": [
+        655.25,
+        178.19
+      ]
+    },
+    {
+      "id": "li",
+      "label": "Liechtenstein",
+      "anchor": [
+        625.98,
+        99.0
+      ]
+    },
+    {
+      "id": "lt",
+      "label": "Litauen",
+      "anchor": [
+        661.48,
+        72.84
+      ]
+    },
+    {
+      "id": "lu",
+      "label": "Luxemburg",
+      "anchor": [
+        616.48,
+        90.42
+      ]
+    },
+    {
+      "id": "mg",
+      "label": "Madagaskar",
+      "anchor": [
+        747.2,
+        372.38
+      ]
+    },
+    {
+      "id": "mw",
+      "label": "Malawi",
+      "anchor": [
+        707.24,
+        350.03
+      ]
+    },
+    {
+      "id": "my",
+      "label": "Malaysia",
+      "anchor": [
+        967.85,
+        280.99
+      ]
+    },
+    {
+      "id": "mv",
+      "label": "Malediven",
+      "anchor": [
+        835.82,
+        277.85
+      ]
+    },
+    {
+      "id": "ml",
+      "label": "Mali",
+      "anchor": [
+        593.58,
+        211.34
+      ]
+    },
+    {
+      "id": "mt",
+      "label": "Malta",
+      "anchor": [
+        642.82,
+        141.4
+      ]
+    },
+    {
+      "id": "ma",
+      "label": "Marokko",
+      "anchor": [
+        578.43,
+        157.89
+      ]
+    },
+    {
+      "id": "mh",
+      "label": "Marshallinseln",
+      "anchor": [
+        1139.93,
+        252.88
+      ]
+    },
+    {
+      "id": "mr",
+      "label": "Mauretanien",
+      "anchor": [
+        569.38,
+        207.56
+      ]
+    },
+    {
+      "id": "mu",
+      "label": "Mauritius",
+      "anchor": [
+        780.52,
+        379.37
+      ]
+    },
+    {
+      "id": "mx",
+      "label": "Mexiko",
+      "anchor": [
+        282.96,
+        189.42
+      ]
+    },
+    {
+      "id": "fm",
+      "label": "Mikronesien",
+      "anchor": [
+        1109.83,
+        261.91
+      ]
+    },
+    {
+      "id": "md",
+      "label": "Moldawien",
+      "anchor": [
+        677.52,
+        98.41
+      ]
+    },
+    {
+      "id": "mc",
+      "label": "Monaco",
+      "anchor": [
+        620.69,
+        111.63
+      ]
+    },
+    {
+      "id": "mn",
+      "label": "Mongolei",
+      "anchor": [
+        886.49,
+        103.48
+      ]
+    },
+    {
+      "id": "me",
+      "label": "Montenegro",
+      "anchor": [
+        653.86,
+        115.03
+      ]
+    },
+    {
+      "id": "mz",
+      "label": "Mosambik",
+      "anchor": [
+        720.6,
+        352.42
+      ]
+    },
+    {
+      "id": "mm",
+      "label": "Myanmar",
+      "anchor": [
+        899.31,
+        199.21
+      ]
+    },
+    {
+      "id": "na",
+      "label": "Namibia",
+      "anchor": [
+        653.62,
+        380.6
+      ]
+    },
+    {
+      "id": "nr",
+      "label": "Nauru",
+      "anchor": [
+        1139.62,
+        294.32
+      ]
+    },
+    {
+      "id": "np",
+      "label": "Nepal",
+      "anchor": [
+        854.83,
+        171.41
+      ]
+    },
+    {
+      "id": "nz",
+      "label": "Neuseeland",
+      "anchor": [
+        1095.84,
+        457.64
+      ]
+    },
+    {
+      "id": "ni",
+      "label": "Nicaragua",
+      "anchor": [
+        328.18,
+        237.05
+      ]
+    },
+    {
+      "id": "nl",
+      "label": "Niederlande",
+      "anchor": [
+        614.66,
+        81.48
+      ]
+    },
+    {
+      "id": "ne",
+      "label": "Niger",
+      "anchor": [
+        630.05,
+        216.63
+      ]
+    },
+    {
+      "id": "ng",
+      "label": "Nigeria",
+      "anchor": [
+        624.1,
+        250.98
+      ]
+    },
+    {
+      "id": "kp",
+      "label": "Nordkorea",
+      "anchor": [
+        962.57,
+        125.89
+      ]
+    },
+    {
+      "id": "mk",
+      "label": "Nordmazedonien",
+      "anchor": [
+        661.15,
+        119.63
+      ]
+    },
+    {
+      "id": "no",
+      "label": "Norwegen",
+      "anchor": [
+        623.26,
+        54.15
+      ]
+    },
+    {
+      "id": "om",
+      "label": "Oman",
+      "anchor": [
+        778.81,
+        196.92
+      ]
+    },
+    {
+      "id": "tl",
+      "label": "Osttimor",
+      "anchor": [
+        1004.59,
+        330.27
+      ]
+    },
+    {
+      "id": "pk",
+      "label": "Pakistan",
+      "anchor": [
+        807.91,
+        167.23
+      ]
+    },
+    {
+      "id": "pw",
+      "label": "Palau",
+      "anchor": [
+        1033.05,
+        259.38
+      ]
+    },
+    {
+      "id": "ps",
+      "label": "Palästina",
+      "anchor": [
+        705.5,
+        156.9
+      ]
+    },
+    {
+      "id": "pa",
+      "label": "Panama",
+      "anchor": [
+        341.66,
+        254.09
+      ]
+    },
+    {
+      "id": "pg",
+      "label": "Papua-Neuguinea",
+      "anchor": [
+        1064.15,
+        316.78
+      ]
+    },
+    {
+      "id": "py",
+      "label": "Paraguay",
+      "anchor": [
+        412.15,
+        385.21
+      ]
+    },
+    {
+      "id": "pe",
+      "label": "Peru",
+      "anchor": [
+        367.2,
+        348.27
+      ]
+    },
+    {
+      "id": "ph",
+      "label": "Philippinen",
+      "anchor": [
+        992.31,
+        243.39
+      ]
+    },
+    {
+      "id": "pl",
+      "label": "Polen",
+      "anchor": [
+        651.12,
+        82.9
+      ]
+    },
+    {
+      "id": "pt",
+      "label": "Portugal",
+      "anchor": [
+        576.24,
+        126.94
+      ]
+    },
+    {
+      "id": "rw",
+      "label": "Ruanda",
+      "anchor": [
+        697.3,
+        300.26
+      ]
+    },
+    {
+      "id": "ro",
+      "label": "Rumänien",
+      "anchor": [
+        668.83,
+        104.43
+      ]
+    },
+    {
+      "id": "ru",
+      "label": "Russland",
+      "anchor": [
+        695.44,
+        70.81
+      ]
+    },
+    {
+      "id": "sb",
+      "label": "Salomonen",
+      "anchor": [
+        1112.17,
+        326.91
+      ]
+    },
+    {
+      "id": "zm",
+      "label": "Sambia",
+      "anchor": [
+        684.0,
+        355.49
+      ]
+    },
+    {
+      "id": "ws",
+      "label": "Samoa",
+      "anchor": [
+        50.32,
+        350.87
+      ]
+    },
+    {
+      "id": "sm",
+      "label": "San Marino",
+      "anchor": [
+        634.7,
+        111.51
+      ]
+    },
+    {
+      "id": "sa",
+      "label": "Saudi-Arabien",
+      "anchor": [
+        738.6,
+        189.89
+      ]
+    },
+    {
+      "id": "se",
+      "label": "Schweden",
+      "anchor": [
+        643.6,
+        42.15
+      ]
+    },
+    {
+      "id": "ch",
+      "label": "Schweiz",
+      "anchor": [
+        620.42,
+        100.93
+      ]
+    },
+    {
+      "id": "sn",
+      "label": "Senegal",
+      "anchor": [
+        553.02,
+        226.47
+      ]
+    },
+    {
+      "id": "rs",
+      "label": "Serbien",
+      "anchor": [
+        657.93,
+        109.97
+      ]
+    },
+    {
+      "id": "sc",
+      "label": "Seychellen",
+      "anchor": [
+        779.69,
+        311.95
+      ]
+    },
+    {
+      "id": "sl",
+      "label": "Sierra Leone",
+      "anchor": [
+        562.17,
+        254.54
+      ]
+    },
+    {
+      "id": "zw",
+      "label": "Simbabwe",
+      "anchor": [
+        694.24,
+        373.58
+      ]
+    },
+    {
+      "id": "sg",
+      "label": "Singapur",
+      "anchor": [
+        935.53,
+        286.05
+      ]
+    },
+    {
+      "id": "sk",
+      "label": "Slowakei",
+      "anchor": [
+        651.32,
+        93.9
+      ]
+    },
+    {
+      "id": "si",
+      "label": "Slowenien",
+      "anchor": [
+        641.01,
+        103.26
+      ]
+    },
+    {
+      "id": "so",
+      "label": "Somalia",
+      "anchor": [
+        745.97,
+        276.46
+      ]
+    },
+    {
+      "id": "es",
+      "label": "Spanien",
+      "anchor": [
+        590.08,
+        125.11
+      ]
+    },
+    {
+      "id": "lk",
+      "label": "Sri Lanka",
+      "anchor": [
+        859.82,
+        259.03
+      ]
+    },
+    {
+      "id": "kn",
+      "label": "St. Kitts und Nevis",
+      "anchor": [
+        401.55,
+        217.11
+      ]
+    },
+    {
+      "id": "lc",
+      "label": "St. Lucia",
+      "anchor": [
+        405.66,
+        231.84
+      ]
+    },
+    {
+      "id": "vc",
+      "label": "St. Vincent und die Grenadinen",
+      "anchor": [
+        404.67,
+        234.56
+      ]
+    },
+    {
+      "id": "sd",
+      "label": "Sudan",
+      "anchor": [
+        692.77,
+        221.38
+      ]
+    },
+    {
+      "id": "sr",
+      "label": "Suriname",
+      "anchor": [
+        419.47,
+        273.96
+      ]
+    },
+    {
+      "id": "sy",
+      "label": "Syrien",
+      "anchor": [
+        712.91,
+        144.63
+      ]
+    },
+    {
+      "id": "st",
+      "label": "São Tomé und Príncipe",
+      "anchor": [
+        622.63,
+        287.64
+      ]
+    },
+    {
+      "id": "za",
+      "label": "Südafrika",
+      "anchor": [
+        671.66,
+        418.31
+      ]
+    },
+    {
+      "id": "kr",
+      "label": "Südkorea",
+      "anchor": [
+        975.1,
+        139.26
+      ]
+    },
+    {
+      "id": "ss",
+      "label": "Südsudan",
+      "anchor": [
+        697.88,
+        260.55
+      ]
+    },
+    {
+      "id": "tj",
+      "label": "Tadschikistan",
+      "anchor": [
+        810.28,
+        132.28
+      ]
+    },
+    {
+      "id": "tw",
+      "label": "Taiwan",
+      "anchor": [
+        974.98,
+        190.53
+      ]
+    },
+    {
+      "id": "tz",
+      "label": "Tansania",
+      "anchor": [
+        712.72,
+        318.33
+      ]
+    },
+    {
+      "id": "th",
+      "label": "Thailand",
+      "anchor": [
+        921.1,
+        225.09
+      ]
+    },
+    {
+      "id": "tg",
+      "label": "Togo",
+      "anchor": [
+        603.4,
+        253.72
+      ]
+    },
+    {
+      "id": "to",
+      "label": "Tonga",
+      "anchor": [
+        50.61,
+        378.18
+      ]
+    },
+    {
+      "id": "tt",
+      "label": "Trinidad und Tobago",
+      "anchor": [
+        404.53,
+        244.24
+      ]
+    },
+    {
+      "id": "td",
+      "label": "Tschad",
+      "anchor": [
+        659.28,
+        226.45
+      ]
+    },
+    {
+      "id": "cz",
+      "label": "Tschechien",
+      "anchor": [
+        641.05,
+        89.97
+      ]
+    },
+    {
+      "id": "tn",
+      "label": "Tunesien",
+      "anchor": [
+        626.76,
+        149.81
+      ]
+    },
+    {
+      "id": "tm",
+      "label": "Turkmenistan",
+      "anchor": [
+        768.28,
+        126.0
+      ]
+    },
+    {
+      "id": "tv",
+      "label": "Tuvalu",
+      "anchor": [
+        1172.78,
+        326.78
+      ]
+    },
+    {
+      "id": "tr",
+      "label": "Türkei",
+      "anchor": [
+        699.28,
+        127.93
+      ]
+    },
+    {
+      "id": "ug",
+      "label": "Uganda",
+      "anchor": [
+        706.49,
+        283.41
+      ]
+    },
+    {
+      "id": "ua",
+      "label": "Ukraine",
+      "anchor": [
+        685.9,
+        90.5
+      ]
+    },
+    {
+      "id": "hu",
+      "label": "Ungarn",
+      "anchor": [
+        653.06,
+        99.63
+      ]
+    },
+    {
+      "id": "uy",
+      "label": "Uruguay",
+      "anchor": [
+        433.14,
+        431.32
+      ]
+    },
+    {
+      "id": "uz",
+      "label": "Usbekistan",
+      "anchor": [
+        781.42,
+        119.13
+      ]
+    },
+    {
+      "id": "vu",
+      "label": "Vanuatu",
+      "anchor": [
+        1130.36,
+        358.53
+      ]
+    },
+    {
+      "id": "va",
+      "label": "Vatikanstadt",
+      "anchor": [
+        635.24,
+        118.36
+      ]
+    },
+    {
+      "id": "ve",
+      "label": "Venezuela",
+      "anchor": [
+        391.94,
+        260.76
+      ]
+    },
+    {
+      "id": "ae",
+      "label": "Vereinigte Arabische Emirate",
+      "anchor": [
+        769.34,
+        191.3
+      ]
+    },
+    {
+      "id": "us",
+      "label": "Vereinigte Staaten",
+      "anchor": [
+        319.87,
+        127.2
+      ]
+    },
+    {
+      "id": "gb",
+      "label": "Vereinigtes Königreich",
+      "anchor": [
+        594.56,
+        75.06
+      ]
+    },
+    {
+      "id": "vn",
+      "label": "Vietnam",
+      "anchor": [
+        929.1,
+        198.61
+      ]
+    },
+    {
+      "id": "eh",
+      "label": "Westsahara",
+      "anchor": [
+        560.86,
+        189.22
+      ]
+    },
+    {
+      "id": "cf",
+      "label": "Zentralafrikanische Republik",
+      "anchor": [
+        667.35,
+        261.6
+      ]
+    },
+    {
+      "id": "cy",
+      "label": "Zypern",
+      "anchor": [
+        697.35,
+        144.65
+      ]
+    },
+    {
+      "id": "eg",
+      "label": "Ägypten",
+      "anchor": [
+        690.49,
+        180.05
+      ]
+    },
+    {
+      "id": "gq",
+      "label": "Äquatorialguinea",
+      "anchor": [
+        629.05,
+        281.84
+      ]
+    },
+    {
+      "id": "et",
+      "label": "Äthiopien",
+      "anchor": [
+        725.78,
+        257.07
+      ]
+    },
+    {
+      "id": "at",
+      "label": "Österreich",
+      "anchor": [
+        638.43,
+        98.12
+      ]
+    }
+  ],
+  "viewports": {
+    "Afrika": {
+      "x": 465,
+      "y": 155,
+      "width": 315,
+      "height": 310
+    },
+    "Asien": {
+      "x": 650,
+      "y": 25,
+      "width": 525,
+      "height": 355
+    },
+    "Europa": {
+      "x": 490,
+      "y": 18,
+      "width": 245,
+      "height": 190
+    },
+    "Nordamerika": {
+      "x": 85,
+      "y": 30,
+      "width": 390,
+      "height": 285
+    },
+    "Südamerika": {
+      "x": 260,
+      "y": 275,
+      "width": 265,
+      "height": 275
+    },
+    "Ozeanien": {
+      "x": 860,
+      "y": 285,
+      "width": 325,
+      "height": 220
+    }
+  }
+}

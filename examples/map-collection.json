@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "task_type": "map",
+  "title": "Länder auf der Karte",
+  "items": [
+    {
+      "id": "germany",
+      "question": "Wo liegt Deutschland?",
+      "map_id": "world",
+      "answer_feature_id": "de",
+      "viewport_id": "Europa",
+      "wikipedia_url": "https://de.wikipedia.org/wiki/Deutschland"
+    },
+    {
+      "id": "japan",
+      "question": "Wo liegt Japan?",
+      "map_id": "world",
+      "answer_feature_id": "jp"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import App, { ReadingLink } from "./App";
+import type { Session } from "./types";
+vi.mock("./components/WorldMap", () => ({
+  default: () => <div>Karte</div>,
+  regions: ["Welt", "Europa"],
+}));
+const collections = [
+  {
+    id: "countries",
+    title: "Länder finden",
+    builtin: true,
+    task_type: "country",
+    quiz_ready: true,
+    items: [],
+  },
+  {
+    id: "list",
+    title: "Europa",
+    builtin: false,
+    task_type: "multiple_choice",
+    quiz_ready: true,
+    items: [
+      { id: "fr", question: "Hauptstadt Frankreichs?", answer: "Paris" },
+      { id: "de", question: "Hauptstadt Deutschlands?", answer: "Berlin" },
+    ],
+  },
+];
+const progress = {
+  attempts: 0,
+  correct: 0,
+  covered: 0,
+  available: 2,
+  mistakes: 0,
+  due: 0,
+  scheduled: 0,
+  available_reviews: 0,
+  next_due_at: null,
+  reviews: [],
+  recent_attempts: 0,
+  recent_correct: 0,
+  server_time: 0,
+};
+const session = {
+  id: "session",
+  mode: "quiz",
+  region: "Welt",
+  cursor: 0,
+  completed: false,
+  questions: [
+    {
+      id: "question",
+      task_type: "multiple_choice",
+      prompt: "Hauptstadt Frankreichs?",
+      options: [
+        { id: "a", label: "Paris" },
+        { id: "b", label: "Berlin" },
+      ],
+      response: null,
+    },
+  ],
+};
+function mockBackend(active: unknown = null) {
+  return vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
+    const path = String(url).split("/api/v1")[1];
+    if (path === "/collections") return Response.json(collections);
+    if (path === "/progress") return Response.json(progress);
+    if (path === "/sessions/active") return Response.json(active);
+    return Response.json(session);
+  });
+}
+describe("learning flow", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it.each(["quiz", "review"] as const)(
+    "advances a correct %s answer after 1.6 seconds and shows the final result",
+    async (mode) => {
+      const active: Session = {
+        ...session,
+        mode,
+        questions: [
+          session.questions[0],
+          { ...session.questions[0], id: "second", prompt: "Nächste Frage?" },
+        ],
+      };
+      const fetcher = mockBackend(active);
+      render(<App />);
+      await screen.findByRole("heading", { name: "Hauptstadt Frankreichs?" });
+      vi.useFakeTimers();
+      let current = active;
+      fetcher.mockImplementation(async (url) => {
+        if (String(url).endsWith("/progress")) return Response.json(progress);
+        if (String(url).endsWith("/answers")) {
+          current = {
+            ...current,
+            questions: current.questions.map((q, i) =>
+              i === current.cursor
+                ? {
+                    ...q,
+                    response: {
+                      selected: "a",
+                      correct: true,
+                      expected: "a",
+                      answer_label: "Paris",
+                    },
+                  }
+                : q,
+            ),
+          };
+        } else if (String(url).endsWith("/next")) {
+          current =
+            current.cursor === 0
+              ? { ...current, cursor: 1 }
+              : { ...current, completed: true };
+        }
+        return Response.json(current);
+      });
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: /Paris/ }));
+      });
+      expect(screen.getByText("✓ Richtig")).toBeInTheDocument();
+      await act(() => vi.advanceTimersByTimeAsync(1599));
+      expect(
+        screen.getByRole("heading", { name: "Hauptstadt Frankreichs?" }),
+      ).toBeInTheDocument();
+      await act(() => vi.advanceTimersByTimeAsync(1));
+      expect(
+        screen.getByRole("heading", { name: "Nächste Frage?" }),
+      ).toBeInTheDocument();
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: /Paris/ }));
+      });
+      await act(() => vi.advanceTimersByTimeAsync(1600));
+      expect(
+        screen.getByRole("button", { name: "Neue Runde" }),
+      ).toBeInTheDocument();
+      expect(
+        fetcher.mock.calls.filter(([url]) => String(url).endsWith("/next")),
+      ).toHaveLength(2);
+    },
+  );
+
+  it.each(["wrong", "navigate", "manual", "unmount", "failure"])(
+    "does not auto-advance again after %s",
+    async (action) => {
+      const fetcher = mockBackend({
+        ...session,
+        questions: [
+          {
+            ...session.questions[0],
+            response: {
+              selected: "a",
+              correct: action !== "wrong",
+              expected: "a",
+              answer_label: "Paris",
+            },
+          },
+        ],
+      });
+      const { unmount } = render(<App />);
+      await screen.findByRole("heading", { name: "Hauptstadt Frankreichs?" });
+      // Re-rendering via navigation schedules the timer under the fake clock.
+      await userEvent.click(screen.getByRole("button", { name: /Lernen/ }));
+      vi.useFakeTimers();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Quiz" }),
+      );
+      if (action === "navigate")
+        fireEvent.click(screen.getByRole("button", { name: /Lernen/ }));
+      if (action === "unmount") unmount();
+      if (action === "manual")
+        await act(async () => {
+          fireEvent.click(
+            screen.getByRole("button", { name: "Ergebnis ansehen" }),
+          );
+        });
+      if (action === "failure") {
+        fetcher.mockRejectedValue(new TypeError("network lost"));
+        await act(() => vi.advanceTimersByTimeAsync(1600));
+        expect(screen.getByRole("alert")).toHaveTextContent(
+          "Backend nicht erreichbar",
+        );
+      }
+      await act(() => vi.advanceTimersByTimeAsync(5000));
+      expect(
+        fetcher.mock.calls.filter(([url]) => String(url).endsWith("/next")),
+      ).toHaveLength(action === "manual" || action === "failure" ? 1 : 0);
+    },
+  );
+
+  it("shows list answers and Wikipedia links in learning mode", async () => {
+    mockBackend();
+    render(<App />);
+    await screen.findByRole("combobox", { name: "Thema" });
+    await userEvent.selectOptions(
+      screen.getByRole("combobox", { name: "Thema" }),
+      "list",
+    );
+    expect(screen.getByText("Paris")).toBeInTheDocument();
+    expect(screen.getByText("Hauptstadt Frankreichs?")).toBeInTheDocument();
+  });
+  it("recovers the current question and retries the same answer after a connection error", async () => {
+    const fetcher = mockBackend(session);
+    render(<App />);
+    expect(
+      await screen.findByRole("heading", { name: "Hauptstadt Frankreichs?" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText("Auf Wikipedia weiterlesen"),
+    ).not.toBeInTheDocument();
+    fetcher.mockImplementation(async (url, init) => {
+      const path = String(url).split("/api/v1")[1];
+      if (path === "/progress") return Response.json(progress);
+      if (path?.endsWith("/answers")) {
+        expect(JSON.parse(init?.body as string)).toEqual({
+          question_id: "question",
+          selected: "a",
+        });
+        throw new TypeError("network lost");
+      }
+      return Response.json(null);
+    });
+    await userEvent.click(screen.getByRole("button", { name: /Paris/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Backend nicht erreichbar",
+    );
+    expect(screen.getByRole("button", { name: /Paris/ })).toBeDisabled();
+    fetcher.mockImplementation(async (url) =>
+      String(url).endsWith("/progress")
+        ? Response.json(progress)
+        : Response.json({
+            ...session,
+            questions: [
+              {
+                ...session.questions[0],
+                response: {
+                  selected: "a",
+                  correct: true,
+                  expected: "a",
+                  answer_label: "Paris",
+                  wikipedia_url: "https://de.wikipedia.org/wiki/Paris",
+                },
+              },
+            ],
+          }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Antwort erneut speichern" }),
+    );
+    expect(await screen.findByText("✓ Richtig")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Wikipedia/ })).toHaveAttribute(
+      "href",
+      "https://de.wikipedia.org/wiki/Paris",
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Ergebnis ansehen" }),
+      ).toBeEnabled(),
+    );
+  });
+  it("does not render unsafe reading links", () => {
+    const { rerender } = render(<ReadingLink url="javascript:alert(1)" />);
+    expect(screen.queryByRole("link")).toBeNull();
+    rerender(<ReadingLink url="https://de.wikipedia.org/wiki/Erde" />);
+    expect(screen.getByRole("link")).toHaveAttribute(
+      "rel",
+      "noopener noreferrer",
+    );
+  });
+});

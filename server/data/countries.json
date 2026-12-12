@@ -1,0 +1,4561 @@
+[
+  {
+    "code": "af",
+    "name": "Afghanistan",
+    "capitals": [
+      "Kabul"
+    ],
+    "continent": "Asien",
+    "areaKm2": 652230,
+    "fact": "Afghanistan ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 38041754,
+    "populationYear": 2019,
+    "flag": "assets/flags/af.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Afghanistan",
+    "anchor": [
+      797.03,
+      147.93
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "al",
+    "name": "Albanien",
+    "capitals": [
+      "Tirana"
+    ],
+    "continent": "Europa",
+    "areaKm2": 28748,
+    "fact": "Albanien liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 2854191,
+    "populationYear": 2019,
+    "flag": "assets/flags/al.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Albanien",
+    "anchor": [
+      657.4,
+      123.0
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "dz",
+    "name": "Algerien",
+    "capitals": [
+      "Algier"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 2381741,
+    "fact": "Algerien liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 43053054,
+    "populationYear": 2019,
+    "flag": "assets/flags/dz.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Algerien",
+    "anchor": [
+      608.59,
+      175.09
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ad",
+    "name": "Andorra",
+    "capitals": [
+      "Andorra la Vella"
+    ],
+    "continent": "Europa",
+    "areaKm2": 468,
+    "fact": "Andorra ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 77142,
+    "populationYear": 2019,
+    "flag": "assets/flags/ad.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Andorra",
+    "anchor": [
+      604.23,
+      116.15
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ao",
+    "name": "Angola",
+    "capitals": [
+      "Luanda"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1246700,
+    "fact": "Angola liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 31825295,
+    "populationYear": 2019,
+    "flag": "assets/flags/ao.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Angola",
+    "anchor": [
+      657.52,
+      344.85
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ag",
+    "name": "Antigua und Barbuda",
+    "capitals": [
+      "Saint John's"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 442,
+    "fact": "Antigua und Barbuda ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 97118,
+    "populationYear": 2019,
+    "flag": "assets/flags/ag.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Antigua_und_Barbuda",
+    "anchor": [
+      404.41,
+      218.32
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ar",
+    "name": "Argentinien",
+    "capitals": [
+      "Buenos Aires"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 2780400,
+    "fact": "Die Anden bilden einen großen Teil der Grenze zu Chile.",
+    "population": 44938712,
+    "populationYear": 2019,
+    "flag": "assets/flags/ar.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Argentinien",
+    "anchor": [
+      409.2,
+      433.46
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "am",
+    "name": "Armenien",
+    "capitals": [
+      "Jerewan"
+    ],
+    "continent": "Asien",
+    "areaKm2": 29743,
+    "fact": "Armenien ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 2957731,
+    "populationYear": 2019,
+    "flag": "assets/flags/am.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Armenien",
+    "anchor": [
+      728.0,
+      123.73
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "az",
+    "name": "Aserbaidschan",
+    "capitals": [
+      "Baku"
+    ],
+    "continent": "Asien",
+    "areaKm2": 86600,
+    "fact": "Aserbaidschan ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 10023318,
+    "populationYear": 2019,
+    "flag": "assets/flags/az.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Aserbaidschan",
+    "anchor": [
+      734.93,
+      123.94
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "au",
+    "name": "Australien",
+    "capitals": [
+      "Canberra"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 7692024,
+    "fact": "Das Great Barrier Reef liegt vor der Nordostküste Australiens.",
+    "population": 25364307,
+    "populationYear": 2019,
+    "flag": "assets/flags/au.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Australien",
+    "anchor": [
+      995.06,
+      345.93
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bs",
+    "name": "Bahamas",
+    "capitals": [
+      "Nassau"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 13943,
+    "fact": "Bahamas ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 389482,
+    "populationYear": 2019,
+    "flag": "assets/flags/bs.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bahamas",
+    "anchor": [
+      363.11,
+      179.17
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bh",
+    "name": "Bahrain",
+    "capitals": [
+      "Manama"
+    ],
+    "continent": "Asien",
+    "areaKm2": 765,
+    "fact": "Bahrain ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 1641172,
+    "populationYear": 2019,
+    "flag": "assets/flags/bh.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bahrain",
+    "anchor": [
+      755.46,
+      180.82
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bd",
+    "name": "Bangladesch",
+    "capitals": [
+      "Dhaka"
+    ],
+    "continent": "Asien",
+    "areaKm2": 147570,
+    "fact": "Bangladesch liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 163046161,
+    "populationYear": 2019,
+    "flag": "assets/flags/bd.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bangladesch",
+    "anchor": [
+      877.68,
+      188.19
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bb",
+    "name": "Barbados",
+    "capitals": [
+      "Bridgetown"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 430,
+    "fact": "Barbados ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 287025,
+    "populationYear": 2019,
+    "flag": "assets/flags/bb.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Barbados",
+    "anchor": [
+      409.96,
+      234.92
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "by",
+    "name": "Belarus",
+    "capitals": [
+      "Minsk"
+    ],
+    "continent": "Europa",
+    "areaKm2": 207600,
+    "fact": "Belarus ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 9466856,
+    "populationYear": 2019,
+    "flag": "assets/flags/by.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Belarus",
+    "anchor": [
+      673.36,
+      76.92
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "be",
+    "name": "Belgien",
+    "capitals": [
+      "Brüssel"
+    ],
+    "continent": "Europa",
+    "areaKm2": 30528,
+    "fact": "Belgien liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 11484055,
+    "populationYear": 2019,
+    "flag": "assets/flags/be.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Belgien",
+    "anchor": [
+      612.72,
+      86.92
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bz",
+    "name": "Belize",
+    "capitals": [
+      "Belmopan"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 22966,
+    "fact": "Belize liegt in Nordamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 390353,
+    "populationYear": 2019,
+    "flag": "assets/flags/bz.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Belize",
+    "anchor": [
+      319.35,
+      217.67
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bj",
+    "name": "Benin",
+    "capitals": [
+      "Porto-Novo"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 112622,
+    "fact": "Benin liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 11801151,
+    "populationYear": 2019,
+    "flag": "assets/flags/bj.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Benin",
+    "anchor": [
+      607.54,
+      247.16
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bt",
+    "name": "Bhutan",
+    "capitals": [
+      "Thimphu"
+    ],
+    "continent": "Asien",
+    "areaKm2": 38394,
+    "fact": "Bhutan ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 763092,
+    "populationYear": 2019,
+    "flag": "assets/flags/bt.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bhutan",
+    "anchor": [
+      875.21,
+      174.52
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bo",
+    "name": "Bolivien",
+    "capitals": [
+      "Sucre (Hauptstadt)",
+      "La Paz (Regierungssitz)"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 1098581,
+    "fact": "Bolivien ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 11513100,
+    "populationYear": 2019,
+    "flag": "assets/flags/bo.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bolivien",
+    "anchor": [
+      395.38,
+      364.05
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ba",
+    "name": "Bosnien und Herzegowina",
+    "capitals": [
+      "Sarajevo"
+    ],
+    "continent": "Europa",
+    "areaKm2": 51209,
+    "fact": "Bosnien und Herzegowina liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 3301000,
+    "populationYear": 2019,
+    "flag": "assets/flags/ba.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bosnien_und_Herzegowina",
+    "anchor": [
+      650.39,
+      110.33
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bw",
+    "name": "Botswana",
+    "capitals": [
+      "Gaborone"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 582000,
+    "fact": "Botswana ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 2303697,
+    "populationYear": 2019,
+    "flag": "assets/flags/bw.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Botswana",
+    "anchor": [
+      675.41,
+      387.01
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "br",
+    "name": "Brasilien",
+    "capitals": [
+      "Brasília"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 8515767,
+    "fact": "Ein großer Teil des Amazonas-Regenwaldes liegt in Brasilien.",
+    "population": 211049527,
+    "populationYear": 2019,
+    "flag": "assets/flags/br.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Brasilien",
+    "anchor": [
+      441.48,
+      344.49
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bn",
+    "name": "Brunei",
+    "capitals": [
+      "Bandar Seri Begawan"
+    ],
+    "continent": "Asien",
+    "areaKm2": 5765,
+    "fact": "Brunei liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 433285,
+    "populationYear": 2019,
+    "flag": "assets/flags/bn.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Brunei",
+    "anchor": [
+      970.16,
+      272.41
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bg",
+    "name": "Bulgarien",
+    "capitals": [
+      "Sofia"
+    ],
+    "continent": "Europa",
+    "areaKm2": 110879,
+    "fact": "Bulgarien liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 6975761,
+    "populationYear": 2019,
+    "flag": "assets/flags/bg.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bulgarien",
+    "anchor": [
+      670.92,
+      116.11
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bf",
+    "name": "Burkina Faso",
+    "capitals": [
+      "Ouagadougou"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 272967,
+    "fact": "Burkina Faso ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 20321378,
+    "populationYear": 2019,
+    "flag": "assets/flags/bf.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Burkina_Faso",
+    "anchor": [
+      595.64,
+      237.04
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "bi",
+    "name": "Burundi",
+    "capitals": [
+      "Gitega"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 27834,
+    "fact": "Burundi ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 11530580,
+    "populationYear": 2019,
+    "flag": "assets/flags/bi.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Burundi",
+    "anchor": [
+      696.64,
+      306.51
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cl",
+    "name": "Chile",
+    "capitals": [
+      "Santiago"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 756102,
+    "fact": "Chile erstreckt sich als langes, schmales Land entlang der Westküste Südamerikas.",
+    "population": 18952038,
+    "populationYear": 2019,
+    "flag": "assets/flags/cl.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Chile",
+    "anchor": [
+      390.43,
+      451.53
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cn",
+    "name": "China",
+    "capitals": [
+      "Peking"
+    ],
+    "continent": "Asien",
+    "areaKm2": 9706961,
+    "fact": "Die Große Mauer besteht aus zahlreichen, zu unterschiedlichen Zeiten errichteten Abschnitten.",
+    "population": 1397715000,
+    "populationYear": 2019,
+    "flag": "assets/flags/cn.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/China",
+    "anchor": [
+      917.77,
+      154.52
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cr",
+    "name": "Costa Rica",
+    "capitals": [
+      "San José"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 51100,
+    "fact": "Costa Rica liegt in Nordamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 5047561,
+    "populationYear": 2019,
+    "flag": "assets/flags/cr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Costa_Rica",
+    "anchor": [
+      330.18,
+      248.28
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ci",
+    "name": "Côte d'Ivoire",
+    "capitals": [
+      "Yamoussoukro"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 322463,
+    "fact": "Côte d'Ivoire liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 25716544,
+    "populationYear": 2019,
+    "flag": "assets/flags/ci.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/C%C3%B4te_d%27Ivoire",
+    "anchor": [
+      582.07,
+      259.42
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "de",
+    "name": "Deutschland",
+    "capitals": [
+      "Berlin"
+    ],
+    "continent": "Europa",
+    "areaKm2": 357114,
+    "fact": "Deutschland besteht aus 16 Bundesländern.",
+    "population": 83132799,
+    "populationYear": 2019,
+    "flag": "assets/flags/de.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Deutschland",
+    "anchor": [
+      625.61,
+      86.32
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "dm",
+    "name": "Dominica",
+    "capitals": [
+      "Roseau"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 751,
+    "fact": "Dominica ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 71808,
+    "populationYear": 2019,
+    "flag": "assets/flags/dm.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Dominica",
+    "anchor": [
+      405.13,
+      225.28
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "do",
+    "name": "Dominikanische Republik",
+    "capitals": [
+      "Santo Domingo"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 48671,
+    "fact": "Dominikanische Republik liegt in Nordamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 10738958,
+    "populationYear": 2019,
+    "flag": "assets/flags/do.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Dominikanische_Republik",
+    "anchor": [
+      377.62,
+      209.6
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "dj",
+    "name": "Dschibuti",
+    "capitals": [
+      "Dschibuti"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 23200,
+    "fact": "Dschibuti liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 973560,
+    "populationYear": 2019,
+    "flag": "assets/flags/dj.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Dschibuti",
+    "anchor": [
+      735.96,
+      240.04
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "dk",
+    "name": "Dänemark",
+    "capitals": [
+      "Kopenhagen"
+    ],
+    "continent": "Europa",
+    "areaKm2": 43094,
+    "fact": "Dänemark liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 5818553,
+    "populationYear": 2019,
+    "flag": "assets/flags/dk.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/D%C3%A4nemark",
+    "anchor": [
+      622.83,
+      70.13
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ec",
+    "name": "Ecuador",
+    "capitals": [
+      "Quito"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 276841,
+    "fact": "Ecuador liegt in Südamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 17373662,
+    "populationYear": 2019,
+    "flag": "assets/flags/ec.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ecuador",
+    "anchor": [
+      347.25,
+      297.48
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sv",
+    "name": "El Salvador",
+    "capitals": [
+      "San Salvador"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 21041,
+    "fact": "El Salvador liegt in Nordamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 6453553,
+    "populationYear": 2019,
+    "flag": "assets/flags/sv.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/El_Salvador",
+    "anchor": [
+      316.53,
+      232.69
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "er",
+    "name": "Eritrea",
+    "capitals": [
+      "Asmara"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 117600,
+    "fact": "Eritrea liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 6081196,
+    "populationYear": 2020,
+    "flag": "assets/flags/er.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Eritrea",
+    "anchor": [
+      721.54,
+      223.7
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ee",
+    "name": "Estland",
+    "capitals": [
+      "Tallinn"
+    ],
+    "continent": "Europa",
+    "areaKm2": 45227,
+    "fact": "Estland liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 1326590,
+    "populationYear": 2019,
+    "flag": "assets/flags/ee.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Estland",
+    "anchor": [
+      663.8,
+      61.75
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sz",
+    "name": "Eswatini",
+    "capitals": [
+      "Mbabane (Verwaltung)",
+      "Lobamba (Parlament und Königssitz)"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 17364,
+    "fact": "Eswatini ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 1148130,
+    "populationYear": 2019,
+    "flag": "assets/flags/sz.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Eswatini",
+    "anchor": [
+      696.57,
+      405.37
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "fj",
+    "name": "Fidschi",
+    "capitals": [
+      "Suva"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 18272,
+    "fact": "Fidschi liegt nahe der Datumsgrenze im südlichen Pazifik.",
+    "population": 889953,
+    "populationYear": 2019,
+    "flag": "assets/flags/fj.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Fidschi",
+    "anchor": [
+      1162.14,
+      368.98
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "fi",
+    "name": "Finnland",
+    "capitals": [
+      "Helsinki"
+    ],
+    "continent": "Europa",
+    "areaKm2": 338424,
+    "fact": "Finnland besitzt zahlreiche Seen und große Waldflächen.",
+    "population": 5520314,
+    "populationYear": 2019,
+    "flag": "assets/flags/fi.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Finnland",
+    "anchor": [
+      664.27,
+      48.94
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "fr",
+    "name": "Frankreich",
+    "capitals": [
+      "Paris"
+    ],
+    "continent": "Europa",
+    "areaKm2": 551695,
+    "fact": "Zu Frankreich gehören auch Gebiete außerhalb Europas, etwa Französisch-Guayana.",
+    "population": 67059887,
+    "populationYear": 2019,
+    "flag": "assets/flags/fr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Frankreich",
+    "anchor": [
+      606.98,
+      101.01
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ga",
+    "name": "Gabun",
+    "capitals": [
+      "Libreville"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 267668,
+    "fact": "Gabun liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 2172579,
+    "populationYear": 2019,
+    "flag": "assets/flags/ga.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Gabun",
+    "anchor": [
+      638.26,
+      293.91
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gm",
+    "name": "Gambia",
+    "capitals": [
+      "Banjul"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 10689,
+    "fact": "Gambia liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 2347706,
+    "populationYear": 2019,
+    "flag": "assets/flags/gm.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Gambia",
+    "anchor": [
+      547.15,
+      233.63
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ge",
+    "name": "Georgien",
+    "capitals": [
+      "Tbilisi"
+    ],
+    "continent": "Asien",
+    "areaKm2": 69700,
+    "fact": "Georgien liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 3720382,
+    "populationYear": 2019,
+    "flag": "assets/flags/ge.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Georgien",
+    "anchor": [
+      723.82,
+      118.47
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gh",
+    "name": "Ghana",
+    "capitals": [
+      "Accra"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 238533,
+    "fact": "Ghana liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 30417856,
+    "populationYear": 2019,
+    "flag": "assets/flags/gh.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ghana",
+    "anchor": [
+      596.66,
+      258.44
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gd",
+    "name": "Grenada",
+    "capitals": [
+      "St. George's"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 344,
+    "fact": "Grenada ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 112003,
+    "populationYear": 2019,
+    "flag": "assets/flags/gd.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Grenada",
+    "anchor": [
+      402.76,
+      239.43
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gr",
+    "name": "Griechenland",
+    "capitals": [
+      "Athen"
+    ],
+    "continent": "Europa",
+    "areaKm2": 131990,
+    "fact": "Zu Griechenland gehören zahlreiche Inseln im Mittelmeer.",
+    "population": 10716322,
+    "populationYear": 2019,
+    "flag": "assets/flags/gr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Griechenland",
+    "anchor": [
+      662.45,
+      127.37
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gt",
+    "name": "Guatemala",
+    "capitals": [
+      "Guatemala-Stadt"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 108889,
+    "fact": "Guatemala liegt in Nordamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 16604026,
+    "populationYear": 2019,
+    "flag": "assets/flags/gt.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Guatemala",
+    "anchor": [
+      312.19,
+      227.14
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gn",
+    "name": "Guinea",
+    "capitals": [
+      "Conakry"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 245857,
+    "fact": "Guinea liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 12771246,
+    "populationYear": 2019,
+    "flag": "assets/flags/gn.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Guinea",
+    "anchor": [
+      567.88,
+      245.89
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gw",
+    "name": "Guinea-Bissau",
+    "capitals": [
+      "Bissau"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 36125,
+    "fact": "Guinea-Bissau liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 1920922,
+    "populationYear": 2019,
+    "flag": "assets/flags/gw.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Guinea-Bissau",
+    "anchor": [
+      553.55,
+      239.23
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gy",
+    "name": "Guyana",
+    "capitals": [
+      "Georgetown"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 214969,
+    "fact": "Guyana liegt in Südamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 782766,
+    "populationYear": 2019,
+    "flag": "assets/flags/gy.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Guyana",
+    "anchor": [
+      409.81,
+      269.7
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ht",
+    "name": "Haiti",
+    "capitals": [
+      "Port-au-Prince"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 27750,
+    "fact": "Haiti liegt in Nordamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 11263077,
+    "populationYear": 2019,
+    "flag": "assets/flags/ht.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Haiti",
+    "anchor": [
+      372.78,
+      208.93
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "hn",
+    "name": "Honduras",
+    "capitals": [
+      "Tegucigalpa"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 112492,
+    "fact": "Honduras liegt in Nordamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 9746117,
+    "populationYear": 2019,
+    "flag": "assets/flags/hn.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Honduras",
+    "anchor": [
+      323.56,
+      227.94
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "in",
+    "name": "Indien",
+    "capitals": [
+      "New Delhi"
+    ],
+    "continent": "Asien",
+    "areaKm2": 3287590,
+    "fact": "Der Himalaya bildet einen Teil der nördlichen Landschaft Indiens.",
+    "population": 1366417754,
+    "populationYear": 2019,
+    "flag": "assets/flags/in.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Indien",
+    "anchor": [
+      847.02,
+      194.55
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "id",
+    "name": "Indonesien",
+    "capitals": [
+      "Jakarta"
+    ],
+    "continent": "Asien",
+    "areaKm2": 1904569,
+    "fact": "Indonesien erstreckt sich über Tausende Inseln beiderseits des Äquators.",
+    "population": 270625568,
+    "populationYear": 2019,
+    "flag": "assets/flags/id.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Indonesien",
+    "anchor": [
+      929.39,
+      296.16
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "iq",
+    "name": "Irak",
+    "capitals": [
+      "Baghdad"
+    ],
+    "continent": "Asien",
+    "areaKm2": 438317,
+    "fact": "Irak liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 39309783,
+    "populationYear": 2019,
+    "flag": "assets/flags/iq.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Irak",
+    "anchor": [
+      728.89,
+      152.15
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ir",
+    "name": "Iran",
+    "capitals": [
+      "Teheran"
+    ],
+    "continent": "Asien",
+    "areaKm2": 1648195,
+    "fact": "Iran liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 82913906,
+    "populationYear": 2019,
+    "flag": "assets/flags/ir.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Iran",
+    "anchor": [
+      764.42,
+      155.84
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ie",
+    "name": "Irland",
+    "capitals": [
+      "Dublin"
+    ],
+    "continent": "Europa",
+    "areaKm2": 70273,
+    "fact": "Irland liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 4941444,
+    "populationYear": 2019,
+    "flag": "assets/flags/ie.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Irland",
+    "anchor": [
+      579.74,
+      79.33
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "is",
+    "name": "Island",
+    "capitals": [
+      "Reykjavik"
+    ],
+    "continent": "Europa",
+    "areaKm2": 103000,
+    "fact": "Island liegt auf dem Mittelatlantischen Rücken und ist vulkanisch aktiv.",
+    "population": 361313,
+    "populationYear": 2019,
+    "flag": "assets/flags/is.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Island",
+    "anchor": [
+      556.7,
+      44.91
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "il",
+    "name": "Israel",
+    "capitals": [
+      "Jerusalem (Status international umstritten)"
+    ],
+    "continent": "Asien",
+    "areaKm2": 20770,
+    "fact": "Israel liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 9053300,
+    "populationYear": 2019,
+    "flag": "assets/flags/il.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Israel",
+    "anchor": [
+      704.94,
+      160.85
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "it",
+    "name": "Italien",
+    "capitals": [
+      "Rom"
+    ],
+    "continent": "Europa",
+    "areaKm2": 301336,
+    "fact": "Die Halbinsel Italiens wird oft mit der Form eines Stiefels verglichen.",
+    "population": 60297396,
+    "populationYear": 2019,
+    "flag": "assets/flags/it.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Italien",
+    "anchor": [
+      630.75,
+      108.01
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "jm",
+    "name": "Jamaika",
+    "capitals": [
+      "Kingston"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 10991,
+    "fact": "Jamaika ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 2948279,
+    "populationYear": 2019,
+    "flag": "assets/flags/jm.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Jamaika",
+    "anchor": [
+      355.49,
+      213.22
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "jp",
+    "name": "Japan",
+    "capitals": [
+      "Tokyo"
+    ],
+    "continent": "Asien",
+    "areaKm2": 377930,
+    "fact": "Hokkaidō, Honshū, Shikoku und Kyūshū sind die vier größten Inseln Japans.",
+    "population": 126264931,
+    "populationYear": 2019,
+    "flag": "assets/flags/jp.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Japan",
+    "anchor": [
+      1005.84,
+      140.2
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ye",
+    "name": "Jemen",
+    "capitals": [
+      "Sanaa"
+    ],
+    "continent": "Asien",
+    "areaKm2": 527968,
+    "fact": "Jemen liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 29161922,
+    "populationYear": 2019,
+    "flag": "assets/flags/ye.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Jemen",
+    "anchor": [
+      745.78,
+      225.66
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "jo",
+    "name": "Jordanien",
+    "capitals": [
+      "Amman"
+    ],
+    "continent": "Asien",
+    "areaKm2": 89342,
+    "fact": "Jordanien liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 10101694,
+    "populationYear": 2019,
+    "flag": "assets/flags/jo.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Jordanien",
+    "anchor": [
+      709.59,
+      161.28
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "kh",
+    "name": "Kambodscha",
+    "capitals": [
+      "Phnom Penh"
+    ],
+    "continent": "Asien",
+    "areaKm2": 181035,
+    "fact": "Kambodscha liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 16486542,
+    "populationYear": 2019,
+    "flag": "assets/flags/kh.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kambodscha",
+    "anchor": [
+      933.93,
+      237.15
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cm",
+    "name": "Kamerun",
+    "capitals": [
+      "Yaoundé"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 475442,
+    "fact": "Kamerun liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 25876380,
+    "populationYear": 2019,
+    "flag": "assets/flags/cm.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kamerun",
+    "anchor": [
+      640.26,
+      272.04
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ca",
+    "name": "Kanada",
+    "capitals": [
+      "Ottawa"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 9984670,
+    "fact": "Kanada grenzt an den Atlantischen, Pazifischen und Arktischen Ozean.",
+    "population": 37589262,
+    "populationYear": 2019,
+    "flag": "assets/flags/ca.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kanada",
+    "anchor": [
+      352.59,
+      57.08
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cv",
+    "name": "Kap Verde",
+    "capitals": [
+      "Praia"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 4033,
+    "fact": "Kap Verde ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 549935,
+    "populationYear": 2019,
+    "flag": "assets/flags/cv.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kap_Verde",
+    "anchor": [
+      523.85,
+      222.79
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "kz",
+    "name": "Kasachstan",
+    "capitals": [
+      "Astana"
+    ],
+    "continent": "Asien",
+    "areaKm2": 2724900,
+    "fact": "Kasachstan ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 18513930,
+    "populationYear": 2019,
+    "flag": "assets/flags/kz.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kasachstan",
+    "anchor": [
+      784.57,
+      92.8
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "qa",
+    "name": "Katar",
+    "capitals": [
+      "Doha"
+    ],
+    "continent": "Asien",
+    "areaKm2": 11586,
+    "fact": "Katar liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 2832067,
+    "populationYear": 2019,
+    "flag": "assets/flags/qa.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Katar",
+    "anchor": [
+      757.92,
+      182.88
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ke",
+    "name": "Kenia",
+    "capitals": [
+      "Nairobi"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 580367,
+    "fact": "Der Äquator verläuft durch Kenia.",
+    "population": 52573973,
+    "populationYear": 2019,
+    "flag": "assets/flags/ke.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kenia",
+    "anchor": [
+      722.55,
+      289.61
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "kg",
+    "name": "Kirgisistan",
+    "capitals": [
+      "Bischkek"
+    ],
+    "continent": "Asien",
+    "areaKm2": 199951,
+    "fact": "Kirgisistan ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 6456900,
+    "populationYear": 2019,
+    "flag": "assets/flags/kg.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kirgisistan",
+    "anchor": [
+      811.29,
+      119.22
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ki",
+    "name": "Kiribati",
+    "capitals": [
+      "Süd-Tarawa"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 811,
+    "fact": "Die Inseln Kiribatis liegen beiderseits des Äquators und des 180. Längengrades.",
+    "population": 117606,
+    "populationYear": 2019,
+    "flag": "assets/flags/ki.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kiribati",
+    "anchor": [
+      1159.21,
+      285.83
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "co",
+    "name": "Kolumbien",
+    "capitals": [
+      "Bogotá"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 1141748,
+    "fact": "Kolumbien liegt in Südamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 50339443,
+    "populationYear": 2019,
+    "flag": "assets/flags/co.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kolumbien",
+    "anchor": [
+      363.63,
+      277.31
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "km",
+    "name": "Komoren",
+    "capitals": [
+      "Moroni"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1862,
+    "fact": "Komoren ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 850886,
+    "populationYear": 2019,
+    "flag": "assets/flags/km.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Komoren",
+    "anchor": [
+      741.52,
+      344.78
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cg",
+    "name": "Kongo",
+    "capitals": [
+      "Brazzaville"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 342000,
+    "fact": "Kongo liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 5380508,
+    "populationYear": 2019,
+    "flag": "assets/flags/cg.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Republik_Kongo",
+    "anchor": [
+      651.4,
+      291.38
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cd",
+    "name": "Kongo (Dem. Rep.)",
+    "capitals": [
+      "Kinshasa"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 2344858,
+    "fact": "Kongo (Dem. Rep.) liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 86790567,
+    "populationYear": 2019,
+    "flag": "assets/flags/cd.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Demokratische_Republik_Kongo",
+    "anchor": [
+      675.82,
+      300.09
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "xk",
+    "name": "Kosovo",
+    "capitals": [
+      "Pristina"
+    ],
+    "continent": "Europa",
+    "areaKm2": 10908,
+    "fact": "Kosovo erklärte 2008 seine Unabhängigkeit; seine staatliche Anerkennung ist international umstritten.",
+    "population": 1794248,
+    "populationYear": 2019,
+    "flag": "assets/flags/xk.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kosovo",
+    "anchor": [
+      659.61,
+      115.53
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "hr",
+    "name": "Kroatien",
+    "capitals": [
+      "Zagreb"
+    ],
+    "continent": "Europa",
+    "areaKm2": 56594,
+    "fact": "Kroatien liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 4067500,
+    "populationYear": 2019,
+    "flag": "assets/flags/hr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kroatien",
+    "anchor": [
+      645.1,
+      104.17
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cu",
+    "name": "Kuba",
+    "capitals": [
+      "Havana"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 109884,
+    "fact": "Kuba ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 11333483,
+    "populationYear": 2019,
+    "flag": "assets/flags/cu.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kuba",
+    "anchor": [
+      356.2,
+      200.21
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "kw",
+    "name": "Kuwait",
+    "capitals": [
+      "Kuwait City"
+    ],
+    "continent": "Asien",
+    "areaKm2": 17818,
+    "fact": "Kuwait liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 4207083,
+    "populationYear": 2019,
+    "flag": "assets/flags/kw.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kuwait",
+    "anchor": [
+      743.45,
+      166.89
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "la",
+    "name": "Laos",
+    "capitals": [
+      "Vientiane"
+    ],
+    "continent": "Asien",
+    "areaKm2": 236800,
+    "fact": "Laos ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 7169455,
+    "populationYear": 2019,
+    "flag": "assets/flags/la.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Laos",
+    "anchor": [
+      922.43,
+      208.22
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ls",
+    "name": "Lesotho",
+    "capitals": [
+      "Maseru"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 30355,
+    "fact": "Lesotho ist vollständig von Südafrika umgeben.",
+    "population": 2125268,
+    "populationYear": 2019,
+    "flag": "assets/flags/ls.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lesotho",
+    "anchor": [
+      685.62,
+      417.38
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "lv",
+    "name": "Lettland",
+    "capitals": [
+      "Riga"
+    ],
+    "continent": "Europa",
+    "areaKm2": 64559,
+    "fact": "Lettland liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 1912789,
+    "populationYear": 2019,
+    "flag": "assets/flags/lv.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lettland",
+    "anchor": [
+      663.8,
+      66.74
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "lb",
+    "name": "Libanon",
+    "capitals": [
+      "Beirut"
+    ],
+    "continent": "Asien",
+    "areaKm2": 10452,
+    "fact": "Libanon liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 6855713,
+    "populationYear": 2019,
+    "flag": "assets/flags/lb.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Libanon",
+    "anchor": [
+      706.36,
+      149.23
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "lr",
+    "name": "Liberia",
+    "capitals": [
+      "Monrovia"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 111369,
+    "fact": "Liberia liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 4937374,
+    "populationYear": 2019,
+    "flag": "assets/flags/lr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Liberia",
+    "anchor": [
+      569.51,
+      263.95
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ly",
+    "name": "Libyen",
+    "capitals": [
+      "Tripoli"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1759540,
+    "fact": "Libyen liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 6777452,
+    "populationYear": 2019,
+    "flag": "assets/flags/ly.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Libyen",
+    "anchor": [
+      655.25,
+      178.19
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "li",
+    "name": "Liechtenstein",
+    "capitals": [
+      "Vaduz"
+    ],
+    "continent": "Europa",
+    "areaKm2": 160,
+    "fact": "Liechtenstein ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 38019,
+    "populationYear": 2019,
+    "flag": "assets/flags/li.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Liechtenstein",
+    "anchor": [
+      625.98,
+      99.0
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "lt",
+    "name": "Litauen",
+    "capitals": [
+      "Vilnius"
+    ],
+    "continent": "Europa",
+    "areaKm2": 65300,
+    "fact": "Litauen liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 2786844,
+    "populationYear": 2019,
+    "flag": "assets/flags/lt.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Litauen",
+    "anchor": [
+      661.48,
+      72.84
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "lu",
+    "name": "Luxemburg",
+    "capitals": [
+      "Luxemburg"
+    ],
+    "continent": "Europa",
+    "areaKm2": 2586,
+    "fact": "Luxemburg ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 619896,
+    "populationYear": 2019,
+    "flag": "assets/flags/lu.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Luxemburg",
+    "anchor": [
+      616.48,
+      90.42
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mg",
+    "name": "Madagaskar",
+    "capitals": [
+      "Antananarivo"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 587041,
+    "fact": "Viele Tier- und Pflanzenarten Madagaskars kommen nur dort vor.",
+    "population": 26969307,
+    "populationYear": 2019,
+    "flag": "assets/flags/mg.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Madagaskar",
+    "anchor": [
+      747.2,
+      372.38
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mw",
+    "name": "Malawi",
+    "capitals": [
+      "Lilongwe"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 118484,
+    "fact": "Malawi ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 18628747,
+    "populationYear": 2019,
+    "flag": "assets/flags/mw.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Malawi",
+    "anchor": [
+      707.24,
+      350.03
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "my",
+    "name": "Malaysia",
+    "capitals": [
+      "Kuala Lumpur"
+    ],
+    "continent": "Asien",
+    "areaKm2": 330803,
+    "fact": "Malaysia liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 31949777,
+    "populationYear": 2019,
+    "flag": "assets/flags/my.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Malaysia",
+    "anchor": [
+      967.85,
+      280.99
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mv",
+    "name": "Malediven",
+    "capitals": [
+      "Malé"
+    ],
+    "continent": "Asien",
+    "areaKm2": 300,
+    "fact": "Malediven ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 530953,
+    "populationYear": 2019,
+    "flag": "assets/flags/mv.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Malediven",
+    "anchor": [
+      835.82,
+      277.85
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ml",
+    "name": "Mali",
+    "capitals": [
+      "Bamako"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1240192,
+    "fact": "Mali ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 19658031,
+    "populationYear": 2019,
+    "flag": "assets/flags/ml.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mali",
+    "anchor": [
+      593.58,
+      211.34
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mt",
+    "name": "Malta",
+    "capitals": [
+      "Valletta"
+    ],
+    "continent": "Europa",
+    "areaKm2": 316,
+    "fact": "Malta ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 502653,
+    "populationYear": 2019,
+    "flag": "assets/flags/mt.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Malta",
+    "anchor": [
+      642.82,
+      141.4
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ma",
+    "name": "Marokko",
+    "capitals": [
+      "Rabat"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 446550,
+    "fact": "Das Atlasgebirge erstreckt sich durch Marokko.",
+    "population": 36471769,
+    "populationYear": 2019,
+    "flag": "assets/flags/ma.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Marokko",
+    "anchor": [
+      578.43,
+      157.89
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mh",
+    "name": "Marshallinseln",
+    "capitals": [
+      "Majuro"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 181,
+    "fact": "Marshallinseln ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 58791,
+    "populationYear": 2019,
+    "flag": "assets/flags/mh.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Marshallinseln",
+    "anchor": [
+      1139.93,
+      252.88
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mr",
+    "name": "Mauretanien",
+    "capitals": [
+      "Nouakchott"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1030700,
+    "fact": "Mauretanien liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 4525696,
+    "populationYear": 2019,
+    "flag": "assets/flags/mr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mauretanien",
+    "anchor": [
+      569.38,
+      207.56
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mu",
+    "name": "Mauritius",
+    "capitals": [
+      "Port Louis"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 2040,
+    "fact": "Mauritius ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 1265711,
+    "populationYear": 2019,
+    "flag": "assets/flags/mu.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mauritius",
+    "anchor": [
+      780.52,
+      379.37
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mx",
+    "name": "Mexiko",
+    "capitals": [
+      "Mexiko-Stadt"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 1964375,
+    "fact": "Mexiko liegt zwischen dem Pazifik und dem Golf von Mexiko.",
+    "population": 127575529,
+    "populationYear": 2019,
+    "flag": "assets/flags/mx.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mexiko",
+    "anchor": [
+      282.96,
+      189.42
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "fm",
+    "name": "Mikronesien",
+    "capitals": [
+      "Palikir"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 702,
+    "fact": "Mikronesien ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 113815,
+    "populationYear": 2019,
+    "flag": "assets/flags/fm.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/F%C3%B6derierte_Staaten_von_Mikronesien",
+    "anchor": [
+      1109.83,
+      261.91
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "md",
+    "name": "Moldawien",
+    "capitals": [
+      "Chișinău"
+    ],
+    "continent": "Europa",
+    "areaKm2": 33846,
+    "fact": "Moldawien ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 2657637,
+    "populationYear": 2019,
+    "flag": "assets/flags/md.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Moldawien",
+    "anchor": [
+      677.52,
+      98.41
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mc",
+    "name": "Monaco",
+    "capitals": [
+      "Monaco"
+    ],
+    "continent": "Europa",
+    "areaKm2": 2.02,
+    "fact": "Monaco liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 38964,
+    "populationYear": 2019,
+    "flag": "assets/flags/mc.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Monaco",
+    "anchor": [
+      620.69,
+      111.63
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mn",
+    "name": "Mongolei",
+    "capitals": [
+      "Ulaanbaatar"
+    ],
+    "continent": "Asien",
+    "areaKm2": 1564110,
+    "fact": "Die Wüste Gobi erstreckt sich über Teile der Mongolei und Chinas.",
+    "population": 3225167,
+    "populationYear": 2019,
+    "flag": "assets/flags/mn.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mongolei",
+    "anchor": [
+      886.49,
+      103.48
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "me",
+    "name": "Montenegro",
+    "capitals": [
+      "Podgorica"
+    ],
+    "continent": "Europa",
+    "areaKm2": 13812,
+    "fact": "Montenegro liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 622137,
+    "populationYear": 2019,
+    "flag": "assets/flags/me.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Montenegro",
+    "anchor": [
+      653.86,
+      115.03
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mz",
+    "name": "Mosambik",
+    "capitals": [
+      "Maputo"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 801590,
+    "fact": "Mosambik liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 30366036,
+    "populationYear": 2019,
+    "flag": "assets/flags/mz.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mosambik",
+    "anchor": [
+      720.6,
+      352.42
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mm",
+    "name": "Myanmar",
+    "capitals": [
+      "Naypyidaw"
+    ],
+    "continent": "Asien",
+    "areaKm2": 676578,
+    "fact": "Myanmar liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 54045420,
+    "populationYear": 2019,
+    "flag": "assets/flags/mm.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Myanmar",
+    "anchor": [
+      899.31,
+      199.21
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "na",
+    "name": "Namibia",
+    "capitals": [
+      "Windhoek"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 825615,
+    "fact": "Namibia liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 2494530,
+    "populationYear": 2019,
+    "flag": "assets/flags/na.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Namibia",
+    "anchor": [
+      653.62,
+      380.6
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "nr",
+    "name": "Nauru",
+    "capitals": [
+      "Yaren (Regierungssitz)"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 21,
+    "fact": "Nauru hat keine offizielle Hauptstadt; der Regierungssitz liegt im Distrikt Yaren.",
+    "population": 12581,
+    "populationYear": 2019,
+    "flag": "assets/flags/nr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Nauru",
+    "anchor": [
+      1139.62,
+      294.32
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "np",
+    "name": "Nepal",
+    "capitals": [
+      "Kathmandu"
+    ],
+    "continent": "Asien",
+    "areaKm2": 147181,
+    "fact": "Der Mount Everest liegt an der Grenze zwischen Nepal und China.",
+    "population": 28608710,
+    "populationYear": 2019,
+    "flag": "assets/flags/np.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Nepal",
+    "anchor": [
+      854.83,
+      171.41
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "nz",
+    "name": "Neuseeland",
+    "capitals": [
+      "Wellington"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 270467,
+    "fact": "Die Nordinsel und die Südinsel sind die beiden größten Inseln Neuseelands.",
+    "population": 4917000,
+    "populationYear": 2019,
+    "flag": "assets/flags/nz.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Neuseeland",
+    "anchor": [
+      1095.84,
+      457.64
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ni",
+    "name": "Nicaragua",
+    "capitals": [
+      "Managua"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 130373,
+    "fact": "Nicaragua liegt in Nordamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 6545502,
+    "populationYear": 2019,
+    "flag": "assets/flags/ni.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Nicaragua",
+    "anchor": [
+      328.18,
+      237.05
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "nl",
+    "name": "Niederlande",
+    "capitals": [
+      "Amsterdam"
+    ],
+    "continent": "Europa",
+    "areaKm2": 41850,
+    "fact": "Amsterdam ist die Hauptstadt; die Regierung hat ihren Sitz in Den Haag.",
+    "population": 17332850,
+    "populationYear": 2019,
+    "flag": "assets/flags/nl.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Niederlande",
+    "anchor": [
+      614.66,
+      81.48
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ne",
+    "name": "Niger",
+    "capitals": [
+      "Niamey"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1267000,
+    "fact": "Niger ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 23310715,
+    "populationYear": 2019,
+    "flag": "assets/flags/ne.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Niger",
+    "anchor": [
+      630.05,
+      216.63
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ng",
+    "name": "Nigeria",
+    "capitals": [
+      "Abuja"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 923768,
+    "fact": "Nigeria liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 200963599,
+    "populationYear": 2019,
+    "flag": "assets/flags/ng.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Nigeria",
+    "anchor": [
+      624.1,
+      250.98
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "kp",
+    "name": "Nordkorea",
+    "capitals": [
+      "Pjöngjang"
+    ],
+    "continent": "Asien",
+    "areaKm2": 120538,
+    "fact": "Nordkorea liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 25666161,
+    "populationYear": 2019,
+    "flag": "assets/flags/kp.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Nordkorea",
+    "anchor": [
+      962.57,
+      125.89
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "mk",
+    "name": "Nordmazedonien",
+    "capitals": [
+      "Skopje"
+    ],
+    "continent": "Europa",
+    "areaKm2": 25713,
+    "fact": "Nordmazedonien ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 2083459,
+    "populationYear": 2019,
+    "flag": "assets/flags/mk.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Nordmazedonien",
+    "anchor": [
+      661.15,
+      119.63
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "no",
+    "name": "Norwegen",
+    "capitals": [
+      "Oslo"
+    ],
+    "continent": "Europa",
+    "areaKm2": 323802,
+    "fact": "Die norwegische Küste ist von zahlreichen Fjorden geprägt.",
+    "population": 5347896,
+    "populationYear": 2019,
+    "flag": "assets/flags/no.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Norwegen",
+    "anchor": [
+      623.26,
+      54.15
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "om",
+    "name": "Oman",
+    "capitals": [
+      "Muscat"
+    ],
+    "continent": "Asien",
+    "areaKm2": 309500,
+    "fact": "Oman liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 4974986,
+    "populationYear": 2019,
+    "flag": "assets/flags/om.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Oman",
+    "anchor": [
+      778.81,
+      196.92
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tl",
+    "name": "Osttimor",
+    "capitals": [
+      "Dili"
+    ],
+    "continent": "Asien",
+    "areaKm2": 14874,
+    "fact": "Osttimor liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 1293119,
+    "populationYear": 2019,
+    "flag": "assets/flags/tl.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Osttimor",
+    "anchor": [
+      1004.59,
+      330.27
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "pk",
+    "name": "Pakistan",
+    "capitals": [
+      "Islamabad"
+    ],
+    "continent": "Asien",
+    "areaKm2": 881912,
+    "fact": "Pakistan liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 216565318,
+    "populationYear": 2019,
+    "flag": "assets/flags/pk.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Pakistan",
+    "anchor": [
+      807.91,
+      167.23
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "pw",
+    "name": "Palau",
+    "capitals": [
+      "Ngerulmud"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 459,
+    "fact": "Palau ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 18008,
+    "populationYear": 2019,
+    "flag": "assets/flags/pw.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Palau",
+    "anchor": [
+      1033.05,
+      259.38
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ps",
+    "name": "Palästina",
+    "capitals": [
+      "Ostjerusalem (beansprucht)",
+      "Ramallah (Verwaltungssitz)"
+    ],
+    "continent": "Asien",
+    "areaKm2": 6220,
+    "fact": "Palästina hat bei den Vereinten Nationen den Status eines Beobachterstaates.",
+    "population": 4685306,
+    "populationYear": 2019,
+    "flag": "assets/flags/ps.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Pal%C3%A4stina_%28Staat%29",
+    "anchor": [
+      705.5,
+      156.9
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "pa",
+    "name": "Panama",
+    "capitals": [
+      "Panama City"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 75417,
+    "fact": "Der Panamakanal verbindet den Atlantischen mit dem Pazifischen Ozean.",
+    "population": 4246439,
+    "populationYear": 2019,
+    "flag": "assets/flags/pa.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Panama",
+    "anchor": [
+      341.66,
+      254.09
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "pg",
+    "name": "Papua-Neuguinea",
+    "capitals": [
+      "Port Moresby"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 462840,
+    "fact": "Papua-Neuguinea liegt in Ozeanien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 8776109,
+    "populationYear": 2019,
+    "flag": "assets/flags/pg.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Papua-Neuguinea",
+    "anchor": [
+      1064.15,
+      316.78
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "py",
+    "name": "Paraguay",
+    "capitals": [
+      "Asunción"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 406752,
+    "fact": "Paraguay ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 7044636,
+    "populationYear": 2019,
+    "flag": "assets/flags/py.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Paraguay",
+    "anchor": [
+      412.15,
+      385.21
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "pe",
+    "name": "Peru",
+    "capitals": [
+      "Lima"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 1285216,
+    "fact": "Die Inka-Stätte Machu Picchu liegt in den peruanischen Anden.",
+    "population": 32510453,
+    "populationYear": 2019,
+    "flag": "assets/flags/pe.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Peru",
+    "anchor": [
+      367.2,
+      348.27
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ph",
+    "name": "Philippinen",
+    "capitals": [
+      "Manila"
+    ],
+    "continent": "Asien",
+    "areaKm2": 342353,
+    "fact": "Philippinen ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 108116615,
+    "populationYear": 2019,
+    "flag": "assets/flags/ph.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Philippinen",
+    "anchor": [
+      992.31,
+      243.39
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "pl",
+    "name": "Polen",
+    "capitals": [
+      "Warsaw"
+    ],
+    "continent": "Europa",
+    "areaKm2": 312679,
+    "fact": "Polen liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 37970874,
+    "populationYear": 2019,
+    "flag": "assets/flags/pl.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Polen",
+    "anchor": [
+      651.12,
+      82.9
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "pt",
+    "name": "Portugal",
+    "capitals": [
+      "Lisbon"
+    ],
+    "continent": "Europa",
+    "areaKm2": 92090,
+    "fact": "Portugal liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 10269417,
+    "populationYear": 2019,
+    "flag": "assets/flags/pt.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Portugal",
+    "anchor": [
+      576.24,
+      126.94
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "rw",
+    "name": "Ruanda",
+    "capitals": [
+      "Kigali"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 26338,
+    "fact": "Ruanda ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 12626950,
+    "populationYear": 2019,
+    "flag": "assets/flags/rw.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ruanda",
+    "anchor": [
+      697.3,
+      300.26
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ro",
+    "name": "Rumänien",
+    "capitals": [
+      "Bukarest"
+    ],
+    "continent": "Europa",
+    "areaKm2": 238391,
+    "fact": "Rumänien liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 19356544,
+    "populationYear": 2019,
+    "flag": "assets/flags/ro.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Rum%C3%A4nien",
+    "anchor": [
+      668.83,
+      104.43
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ru",
+    "name": "Russland",
+    "capitals": [
+      "Moskau"
+    ],
+    "continent": "Europa",
+    "areaKm2": 17098242,
+    "fact": "Russland erstreckt sich über Europa und Asien; hier ist es Europa zugeordnet.",
+    "population": 144373535,
+    "populationYear": 2019,
+    "flag": "assets/flags/ru.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Russland",
+    "anchor": [
+      695.44,
+      70.81
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sb",
+    "name": "Salomonen",
+    "capitals": [
+      "Honiara"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 28896,
+    "fact": "Salomonen ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 669823,
+    "populationYear": 2019,
+    "flag": "assets/flags/sb.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Salomonen",
+    "anchor": [
+      1112.17,
+      326.91
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "zm",
+    "name": "Sambia",
+    "capitals": [
+      "Lusaka"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 752612,
+    "fact": "Sambia ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 17861030,
+    "populationYear": 2019,
+    "flag": "assets/flags/zm.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sambia",
+    "anchor": [
+      684.0,
+      355.49
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ws",
+    "name": "Samoa",
+    "capitals": [
+      "Apia"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 2842,
+    "fact": "Samoa ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 197097,
+    "populationYear": 2019,
+    "flag": "assets/flags/ws.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Samoa",
+    "anchor": [
+      50.32,
+      350.87
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sm",
+    "name": "San Marino",
+    "capitals": [
+      "San Marino"
+    ],
+    "continent": "Europa",
+    "areaKm2": 61,
+    "fact": "San Marino ist vollständig von Italien umgeben.",
+    "population": 33860,
+    "populationYear": 2019,
+    "flag": "assets/flags/sm.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/San_Marino",
+    "anchor": [
+      634.7,
+      111.51
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sa",
+    "name": "Saudi-Arabien",
+    "capitals": [
+      "Riad"
+    ],
+    "continent": "Asien",
+    "areaKm2": 2149690,
+    "fact": "Saudi-Arabien liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 34268528,
+    "populationYear": 2019,
+    "flag": "assets/flags/sa.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Saudi-Arabien",
+    "anchor": [
+      738.6,
+      189.89
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "se",
+    "name": "Schweden",
+    "capitals": [
+      "Stockholm"
+    ],
+    "continent": "Europa",
+    "areaKm2": 450295,
+    "fact": "Schweden liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 10285453,
+    "populationYear": 2019,
+    "flag": "assets/flags/se.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Schweden",
+    "anchor": [
+      643.6,
+      42.15
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ch",
+    "name": "Schweiz",
+    "capitals": [
+      "Bern (Bundesstadt)"
+    ],
+    "continent": "Europa",
+    "areaKm2": 41284,
+    "fact": "Die Schweiz hat vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch.",
+    "population": 8574832,
+    "populationYear": 2019,
+    "flag": "assets/flags/ch.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Schweiz",
+    "anchor": [
+      620.42,
+      100.93
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sn",
+    "name": "Senegal",
+    "capitals": [
+      "Dakar"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 196722,
+    "fact": "Senegal liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 16296364,
+    "populationYear": 2019,
+    "flag": "assets/flags/sn.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Senegal",
+    "anchor": [
+      553.02,
+      226.47
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "rs",
+    "name": "Serbien",
+    "capitals": [
+      "Belgrad"
+    ],
+    "continent": "Europa",
+    "areaKm2": 88361,
+    "fact": "Serbien ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 6944975,
+    "populationYear": 2019,
+    "flag": "assets/flags/rs.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Serbien",
+    "anchor": [
+      657.93,
+      109.97
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sc",
+    "name": "Seychellen",
+    "capitals": [
+      "Victoria"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 452,
+    "fact": "Seychellen ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 97625,
+    "populationYear": 2019,
+    "flag": "assets/flags/sc.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Seychellen",
+    "anchor": [
+      779.69,
+      311.95
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sl",
+    "name": "Sierra Leone",
+    "capitals": [
+      "Freetown"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 71740,
+    "fact": "Sierra Leone liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 7813215,
+    "populationYear": 2019,
+    "flag": "assets/flags/sl.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sierra_Leone",
+    "anchor": [
+      562.17,
+      254.54
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "zw",
+    "name": "Simbabwe",
+    "capitals": [
+      "Harare"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 390757,
+    "fact": "Simbabwe ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 14645468,
+    "populationYear": 2019,
+    "flag": "assets/flags/zw.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Simbabwe",
+    "anchor": [
+      694.24,
+      373.58
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sg",
+    "name": "Singapur",
+    "capitals": [
+      "Singapore"
+    ],
+    "continent": "Asien",
+    "areaKm2": 710,
+    "fact": "Singapur ist ein Stadtstaat an der Südspitze der Malaiischen Halbinsel.",
+    "population": 5703569,
+    "populationYear": 2019,
+    "flag": "assets/flags/sg.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Singapur",
+    "anchor": [
+      935.53,
+      286.05
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sk",
+    "name": "Slowakei",
+    "capitals": [
+      "Bratislava"
+    ],
+    "continent": "Europa",
+    "areaKm2": 49037,
+    "fact": "Slowakei ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 5454073,
+    "populationYear": 2019,
+    "flag": "assets/flags/sk.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Slowakei",
+    "anchor": [
+      651.32,
+      93.9
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "si",
+    "name": "Slowenien",
+    "capitals": [
+      "Ljubljana"
+    ],
+    "continent": "Europa",
+    "areaKm2": 20273,
+    "fact": "Slowenien liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 2087946,
+    "populationYear": 2019,
+    "flag": "assets/flags/si.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Slowenien",
+    "anchor": [
+      641.01,
+      103.26
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "so",
+    "name": "Somalia",
+    "capitals": [
+      "Mogadishu"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 637657,
+    "fact": "Somalia liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 10192317,
+    "populationYear": 2019,
+    "flag": "assets/flags/so.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Somalia",
+    "anchor": [
+      745.97,
+      276.46
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "es",
+    "name": "Spanien",
+    "capitals": [
+      "Madrid"
+    ],
+    "continent": "Europa",
+    "areaKm2": 505992,
+    "fact": "Spanien liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 47076781,
+    "populationYear": 2019,
+    "flag": "assets/flags/es.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Spanien",
+    "anchor": [
+      590.08,
+      125.11
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "lk",
+    "name": "Sri Lanka",
+    "capitals": [
+      "Sri Jayewardenepura Kotte"
+    ],
+    "continent": "Asien",
+    "areaKm2": 65610,
+    "fact": "Sri Jayewardenepura Kotte ist die Hauptstadt; Colombo ist ein wichtiges Verwaltungszentrum.",
+    "population": 21803000,
+    "populationYear": 2019,
+    "flag": "assets/flags/lk.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sri_Lanka",
+    "anchor": [
+      859.82,
+      259.03
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "kn",
+    "name": "St. Kitts und Nevis",
+    "capitals": [
+      "Basseterre"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 261,
+    "fact": "St. Kitts und Nevis ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 52834,
+    "populationYear": 2019,
+    "flag": "assets/flags/kn.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/St._Kitts_und_Nevis",
+    "anchor": [
+      401.55,
+      217.11
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "lc",
+    "name": "St. Lucia",
+    "capitals": [
+      "Castries"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 616,
+    "fact": "St. Lucia ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 182790,
+    "populationYear": 2019,
+    "flag": "assets/flags/lc.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/St._Lucia",
+    "anchor": [
+      405.66,
+      231.84
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "vc",
+    "name": "St. Vincent und die Grenadinen",
+    "capitals": [
+      "Kingstown"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 389,
+    "fact": "St. Vincent und die Grenadinen ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 110589,
+    "populationYear": 2019,
+    "flag": "assets/flags/vc.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/St._Vincent_und_die_Grenadinen",
+    "anchor": [
+      404.67,
+      234.56
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sd",
+    "name": "Sudan",
+    "capitals": [
+      "Khartoum"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1886068,
+    "fact": "Sudan liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 42813238,
+    "populationYear": 2019,
+    "flag": "assets/flags/sd.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sudan",
+    "anchor": [
+      692.77,
+      221.38
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sr",
+    "name": "Suriname",
+    "capitals": [
+      "Paramaribo"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 163820,
+    "fact": "Suriname liegt in Südamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 581363,
+    "populationYear": 2019,
+    "flag": "assets/flags/sr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Suriname",
+    "anchor": [
+      419.47,
+      273.96
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "sy",
+    "name": "Syrien",
+    "capitals": [
+      "Damaskus"
+    ],
+    "continent": "Asien",
+    "areaKm2": 185180,
+    "fact": "Syrien liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 17070135,
+    "populationYear": 2019,
+    "flag": "assets/flags/sy.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Syrien",
+    "anchor": [
+      712.91,
+      144.63
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "st",
+    "name": "São Tomé und Príncipe",
+    "capitals": [
+      "São Tomé"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 964,
+    "fact": "São Tomé und Príncipe ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 215056,
+    "populationYear": 2019,
+    "flag": "assets/flags/st.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_und_Pr%C3%ADncipe",
+    "anchor": [
+      622.63,
+      287.64
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "za",
+    "name": "Südafrika",
+    "capitals": [
+      "Pretoria",
+      "Kapstadt",
+      "Bloemfontein"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1221037,
+    "fact": "Die Aufgaben der Hauptstadt sind auf Pretoria, Kapstadt und Bloemfontein verteilt.",
+    "population": 58558270,
+    "populationYear": 2019,
+    "flag": "assets/flags/za.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/S%C3%BCdafrika",
+    "anchor": [
+      671.66,
+      418.31
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "kr",
+    "name": "Südkorea",
+    "capitals": [
+      "Seoul"
+    ],
+    "continent": "Asien",
+    "areaKm2": 100210,
+    "fact": "Südkorea liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 51709098,
+    "populationYear": 2019,
+    "flag": "assets/flags/kr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/S%C3%BCdkorea",
+    "anchor": [
+      975.1,
+      139.26
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ss",
+    "name": "Südsudan",
+    "capitals": [
+      "Juba"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 619745,
+    "fact": "Südsudan ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 11062113,
+    "populationYear": 2019,
+    "flag": "assets/flags/ss.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/S%C3%BCdsudan",
+    "anchor": [
+      697.88,
+      260.55
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tj",
+    "name": "Tadschikistan",
+    "capitals": [
+      "Duschanbe"
+    ],
+    "continent": "Asien",
+    "areaKm2": 143100,
+    "fact": "Tadschikistan ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 9321018,
+    "populationYear": 2019,
+    "flag": "assets/flags/tj.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tadschikistan",
+    "anchor": [
+      810.28,
+      132.28
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tw",
+    "name": "Taiwan",
+    "capitals": [
+      "Taipeh"
+    ],
+    "continent": "Asien",
+    "areaKm2": 36193,
+    "fact": "Taiwan besitzt eine eigene Regierung; sein politischer Status ist international umstritten.",
+    "population": 23568378,
+    "populationYear": 2020,
+    "flag": "assets/flags/tw.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Republik_China_%28Taiwan%29",
+    "anchor": [
+      974.98,
+      190.53
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tz",
+    "name": "Tansania",
+    "capitals": [
+      "Dodoma"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 945087,
+    "fact": "Tansania liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 58005463,
+    "populationYear": 2019,
+    "flag": "assets/flags/tz.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tansania",
+    "anchor": [
+      712.72,
+      318.33
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "th",
+    "name": "Thailand",
+    "capitals": [
+      "Bangkok"
+    ],
+    "continent": "Asien",
+    "areaKm2": 513120,
+    "fact": "Thailand liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 69625582,
+    "populationYear": 2019,
+    "flag": "assets/flags/th.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Thailand",
+    "anchor": [
+      921.1,
+      225.09
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tg",
+    "name": "Togo",
+    "capitals": [
+      "Lomé"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 56785,
+    "fact": "Togo liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 8082366,
+    "populationYear": 2019,
+    "flag": "assets/flags/tg.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Togo",
+    "anchor": [
+      603.4,
+      253.72
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "to",
+    "name": "Tonga",
+    "capitals": [
+      "Nuku'alofa"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 747,
+    "fact": "Tonga ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 104494,
+    "populationYear": 2019,
+    "flag": "assets/flags/to.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tonga",
+    "anchor": [
+      50.61,
+      378.18
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tt",
+    "name": "Trinidad und Tobago",
+    "capitals": [
+      "Port of Spain"
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 5130,
+    "fact": "Trinidad und Tobago ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 1394973,
+    "populationYear": 2019,
+    "flag": "assets/flags/tt.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Trinidad_und_Tobago",
+    "anchor": [
+      404.53,
+      244.24
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "td",
+    "name": "Tschad",
+    "capitals": [
+      "N’Djamena"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1284000,
+    "fact": "Tschad ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 15946876,
+    "populationYear": 2019,
+    "flag": "assets/flags/td.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tschad",
+    "anchor": [
+      659.28,
+      226.45
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cz",
+    "name": "Tschechien",
+    "capitals": [
+      "Prag"
+    ],
+    "continent": "Europa",
+    "areaKm2": 78865,
+    "fact": "Tschechien ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 10669709,
+    "populationYear": 2019,
+    "flag": "assets/flags/cz.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tschechien",
+    "anchor": [
+      641.05,
+      89.97
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tn",
+    "name": "Tunesien",
+    "capitals": [
+      "Tunis"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 163610,
+    "fact": "Tunesien liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 11694719,
+    "populationYear": 2019,
+    "flag": "assets/flags/tn.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tunesien",
+    "anchor": [
+      626.76,
+      149.81
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tm",
+    "name": "Turkmenistan",
+    "capitals": [
+      "Ashgabat"
+    ],
+    "continent": "Asien",
+    "areaKm2": 488100,
+    "fact": "Turkmenistan ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 5942089,
+    "populationYear": 2019,
+    "flag": "assets/flags/tm.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Turkmenistan",
+    "anchor": [
+      768.28,
+      126.0
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tv",
+    "name": "Tuvalu",
+    "capitals": [
+      "Funafuti"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 26,
+    "fact": "Tuvalu ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 11646,
+    "populationYear": 2019,
+    "flag": "assets/flags/tv.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tuvalu",
+    "anchor": [
+      1172.78,
+      326.78
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "tr",
+    "name": "Türkei",
+    "capitals": [
+      "Ankara"
+    ],
+    "continent": "Asien",
+    "areaKm2": 783562,
+    "fact": "Die Türkei liegt in Asien und Europa; hier ist sie Asien zugeordnet.",
+    "population": 83429615,
+    "populationYear": 2019,
+    "flag": "assets/flags/tr.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/T%C3%BCrkei",
+    "anchor": [
+      699.28,
+      127.93
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ug",
+    "name": "Uganda",
+    "capitals": [
+      "Kampala"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 241550,
+    "fact": "Uganda ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 44269594,
+    "populationYear": 2019,
+    "flag": "assets/flags/ug.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Uganda",
+    "anchor": [
+      706.49,
+      283.41
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ua",
+    "name": "Ukraine",
+    "capitals": [
+      "Kyjiw"
+    ],
+    "continent": "Europa",
+    "areaKm2": 603500,
+    "fact": "Ukraine liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 44385155,
+    "populationYear": 2019,
+    "flag": "assets/flags/ua.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ukraine",
+    "anchor": [
+      685.9,
+      90.5
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "hu",
+    "name": "Ungarn",
+    "capitals": [
+      "Budapest"
+    ],
+    "continent": "Europa",
+    "areaKm2": 93028,
+    "fact": "Ungarn ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 9769949,
+    "populationYear": 2019,
+    "flag": "assets/flags/hu.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ungarn",
+    "anchor": [
+      653.06,
+      99.63
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "uy",
+    "name": "Uruguay",
+    "capitals": [
+      "Montevideo"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 181034,
+    "fact": "Uruguay liegt in Südamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 3461734,
+    "populationYear": 2019,
+    "flag": "assets/flags/uy.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Uruguay",
+    "anchor": [
+      433.14,
+      431.32
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "uz",
+    "name": "Usbekistan",
+    "capitals": [
+      "Taschkent"
+    ],
+    "continent": "Asien",
+    "areaKm2": 447400,
+    "fact": "Usbekistan ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 33580650,
+    "populationYear": 2019,
+    "flag": "assets/flags/uz.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Usbekistan",
+    "anchor": [
+      781.42,
+      119.13
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "vu",
+    "name": "Vanuatu",
+    "capitals": [
+      "Port Vila"
+    ],
+    "continent": "Ozeanien",
+    "areaKm2": 12189,
+    "fact": "Vanuatu ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 299882,
+    "populationYear": 2019,
+    "flag": "assets/flags/vu.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Vanuatu",
+    "anchor": [
+      1130.36,
+      358.53
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "va",
+    "name": "Vatikanstadt",
+    "capitals": [
+      "Vatikanstadt"
+    ],
+    "continent": "Europa",
+    "areaKm2": 0.44,
+    "fact": "Vatikanstadt ist flächenmäßig der kleinste Staat der Welt und liegt innerhalb Roms.",
+    "population": 825,
+    "populationYear": 2019,
+    "flag": "assets/flags/va.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Vatikanstadt",
+    "anchor": [
+      635.24,
+      118.36
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ve",
+    "name": "Venezuela",
+    "capitals": [
+      "Caracas"
+    ],
+    "continent": "Südamerika",
+    "areaKm2": 916445,
+    "fact": "Venezuela liegt in Südamerika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 28515829,
+    "populationYear": 2019,
+    "flag": "assets/flags/ve.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Venezuela",
+    "anchor": [
+      391.94,
+      260.76
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "ae",
+    "name": "Vereinigte Arabische Emirate",
+    "capitals": [
+      "Abu Dhabi"
+    ],
+    "continent": "Asien",
+    "areaKm2": 83600,
+    "fact": "Vereinigte Arabische Emirate liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 9770529,
+    "populationYear": 2019,
+    "flag": "assets/flags/ae.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Vereinigte_Arabische_Emirate",
+    "anchor": [
+      769.34,
+      191.3
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "us",
+    "name": "Vereinigte Staaten",
+    "capitals": [
+      "Washington, D.C."
+    ],
+    "continent": "Nordamerika",
+    "areaKm2": 9372610,
+    "fact": "Die Vereinigten Staaten bestehen aus 50 Bundesstaaten.",
+    "population": 328239523,
+    "populationYear": 2019,
+    "flag": "assets/flags/us.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Vereinigte_Staaten",
+    "anchor": [
+      319.87,
+      127.2
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gb",
+    "name": "Vereinigtes Königreich",
+    "capitals": [
+      "London"
+    ],
+    "continent": "Europa",
+    "areaKm2": 242900,
+    "fact": "Vereinigtes Königreich liegt in Europa und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 66834405,
+    "populationYear": 2019,
+    "flag": "assets/flags/gb.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Vereinigtes_K%C3%B6nigreich",
+    "anchor": [
+      594.56,
+      75.06
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "vn",
+    "name": "Vietnam",
+    "capitals": [
+      "Hanoi"
+    ],
+    "continent": "Asien",
+    "areaKm2": 331212,
+    "fact": "Vietnam liegt in Asien und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 96462106,
+    "populationYear": 2019,
+    "flag": "assets/flags/vn.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Vietnam",
+    "anchor": [
+      929.1,
+      198.61
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "eh",
+    "name": "Westsahara",
+    "capitals": [
+      "El Aaiún (beansprucht)"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 266000,
+    "fact": "Westsahara wird von den Vereinten Nationen als Gebiet ohne Selbstregierung geführt; sein endgültiger Status ist ungeklärt.",
+    "population": 603253,
+    "populationYear": 2017,
+    "flag": "assets/flags/eh.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Westsahara",
+    "anchor": [
+      560.86,
+      189.22
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cf",
+    "name": "Zentralafrikanische Republik",
+    "capitals": [
+      "Bangui"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 622984,
+    "fact": "Zentralafrikanische Republik ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 4745185,
+    "populationYear": 2019,
+    "flag": "assets/flags/cf.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Zentralafrikanische_Republik",
+    "anchor": [
+      667.35,
+      261.6
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "cy",
+    "name": "Zypern",
+    "capitals": [
+      "Nikosia"
+    ],
+    "continent": "Europa",
+    "areaKm2": 9251,
+    "fact": "Zypern ist ein Inselstaat ohne Landgrenzen zu anderen Staaten.",
+    "population": 1198575,
+    "populationYear": 2019,
+    "flag": "assets/flags/cy.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Zypern",
+    "anchor": [
+      697.35,
+      144.65
+    ],
+    "marker": true,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "eg",
+    "name": "Ägypten",
+    "capitals": [
+      "Kairo"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1002450,
+    "fact": "Der Nil durchquert Ägypten von Süden nach Norden.",
+    "population": 100388073,
+    "populationYear": 2019,
+    "flag": "assets/flags/eg.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/%C3%84gypten",
+    "anchor": [
+      690.49,
+      180.05
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "gq",
+    "name": "Äquatorialguinea",
+    "capitals": [
+      "Ciudad de la Paz"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 28051,
+    "fact": "Äquatorialguinea liegt in Afrika und besitzt sowohl eine Meeresküste als auch Landgrenzen.",
+    "population": 1355986,
+    "populationYear": 2019,
+    "flag": "assets/flags/gq.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/%C3%84quatorialguinea",
+    "anchor": [
+      629.05,
+      281.84
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "et",
+    "name": "Äthiopien",
+    "capitals": [
+      "Addis Abeba"
+    ],
+    "continent": "Afrika",
+    "areaKm2": 1104300,
+    "fact": "Äthiopien ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 112078730,
+    "populationYear": 2019,
+    "flag": "assets/flags/et.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/%C3%84thiopien",
+    "anchor": [
+      725.78,
+      257.07
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  },
+  {
+    "code": "at",
+    "name": "Österreich",
+    "capitals": [
+      "Wien"
+    ],
+    "continent": "Europa",
+    "areaKm2": 83871,
+    "fact": "Österreich ist ein Binnenstaat und hat keinen direkten Zugang zum offenen Meer.",
+    "population": 8877067,
+    "populationYear": 2019,
+    "flag": "assets/flags/at.svg",
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/%C3%96sterreich",
+    "anchor": [
+      638.43,
+      98.12
+    ],
+    "marker": false,
+    "sourceUrls": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ]
+  }
+]

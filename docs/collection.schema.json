@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Revistide Fragenliste, Version 1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/multiple_choice"
+    },
+    {
+      "$ref": "#/$defs/map"
+    }
+  ],
+  "$defs": {
+    "multiple_choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "task_type",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "task_type": {
+          "const": "multiple_choice"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "question",
+              "answer"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S"
+              },
+              "wikipedia_url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://([a-z0-9-]+\\.)*wikipedia\\.org/"
+              }
+            }
+          }
+        }
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "task_type",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "task_type": {
+          "const": "map"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "question",
+              "map_id",
+              "answer_feature_id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "wikipedia_url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://([a-z0-9-]+\\.)*wikipedia\\.org/"
+              },
+              "map_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "answer_feature_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "viewport_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "IDs must be unique within a collection. The backend validates shipped map, feature and viewport references and Wikipedia hosts. Map collections need one question; multiple-choice quizzes need two distinct answers."
+}
