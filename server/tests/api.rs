@@ -676,3 +676,168 @@ async fn legacy_country_sessions_load_without_map_reference() {
     .await;
     assert_eq!(answered["questions"][0]["response"]["correct"], true);
 }
+
+#[tokio::test]
+async fn covers_round_trip_for_both_collection_kinds_and_updates_are_atomic() {
+    let (_, app) = setup().await;
+    for mut document in [content(), map_collection()] {
+        document["cover_image"] = json!("https://images.example.org/cover.webp");
+        let (status, collection) =
+            request(&app, "POST", "/collections/import", Some(document.clone())).await;
+        assert_eq!(status, StatusCode::CREATED, "{collection}");
+        let id = collection["id"].as_str().unwrap();
+        let path = format!("/collections/{id}");
+        assert_eq!(
+            request(&app, "GET", &path, None).await.1["cover_image"],
+            document["cover_image"]
+        );
+        let exported = request(&app, "GET", &format!("{path}/export"), None)
+            .await
+            .1;
+        assert_eq!(exported, document);
+        assert_eq!(
+            request(&app, "POST", "/collections/import", Some(exported))
+                .await
+                .0,
+            StatusCode::CREATED
+        );
+        let mut invalid = document.clone();
+        invalid["cover_image"] = json!("javascript:alert(1)");
+        assert_eq!(
+            request(&app, "PUT", &path, Some(invalid)).await.0,
+            StatusCode::BAD_REQUEST
+        );
+        assert_eq!(request(&app, "GET", &path, None).await.1, collection);
+        document.as_object_mut().unwrap().remove("cover_image");
+        assert_eq!(
+            request(&app, "PUT", &path, Some(document)).await.1["cover_image"],
+            Value::Null
+        );
+    }
+}
+
+#[tokio::test]
+async fn cover_endpoint_preserves_progress_task_versions_and_active_sessions() {
+    use base64::{Engine, engine::general_purpose::STANDARD};
+    let (state, app) = setup().await;
+    let id = create(&app).await;
+    let session = quiz(&app, &id).await;
+    let sid = session["id"].as_str().unwrap();
+    let answer = expected(&state, sid, 0).await;
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("/sessions/{sid}/answers"),
+            Some(json!({"question_id":session["questions"][0]["id"],"selected":answer}))
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    let progress = request(&app, "GET", "/progress", None).await.1;
+    let active = request(&app, "GET", "/sessions/active", None).await.1;
+    let tasks: Vec<(String, i64, String)> =
+        sqlx::query_as("SELECT id,version,payload FROM tasks ORDER BY id")
+            .fetch_all(&state.db)
+            .await
+            .unwrap();
+    let mut bytes = std::io::Cursor::new(Vec::new());
+    image::DynamicImage::new_rgb8(64, 32)
+        .write_to(&mut bytes, image::ImageFormat::Png)
+        .unwrap();
+    let embedded = format!(
+        "data:image/png;base64,{}",
+        STANDARD.encode(bytes.into_inner())
+    );
+    let path = format!("/collections/{id}/cover");
+    let mut cover_only = content();
+    cover_only["cover_image"] = json!("https://images.example.org/from-editor.png");
+    assert_eq!(
+        request(&app, "PUT", &format!("/collections/{id}"), Some(cover_only))
+            .await
+            .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        request(&app, "GET", "/sessions/active", None).await.1,
+        active
+    );
+    for cover in [
+        json!(embedded),
+        json!("https://images.example.org/replacement.jpg"),
+        Value::Null,
+    ] {
+        let (status, updated) =
+            request(&app, "PUT", &path, Some(json!({"cover_image":cover}))).await;
+        assert_eq!(status, StatusCode::OK, "{updated}");
+        assert_eq!(updated["cover_image"], cover);
+        assert_eq!(
+            request(&app, "GET", "/sessions/active", None).await.1,
+            active
+        );
+        let mut current_progress = request(&app, "GET", "/progress", None).await.1;
+        current_progress["server_time"] = progress["server_time"].clone();
+        assert_eq!(current_progress, progress);
+        let current: Vec<(String, i64, String)> =
+            sqlx::query_as("SELECT id,version,payload FROM tasks ORDER BY id")
+                .fetch_all(&state.db)
+                .await
+                .unwrap();
+        assert_eq!(current, tasks);
+        let export = request(&app, "GET", &format!("/collections/{id}/export"), None)
+            .await
+            .1;
+        assert_eq!(export["cover_image"], cover);
+        let (_, other_app) = setup().await;
+        assert_eq!(
+            request(&other_app, "POST", "/collections/import", Some(export))
+                .await
+                .0,
+            StatusCode::CREATED
+        );
+    }
+    for invalid in [
+        json!({"cover_image":"data:image/png;base64,bm90LWltYWdl"}),
+        json!({"cover_image":12}),
+    ] {
+        assert_eq!(
+            request(&app, "PUT", &path, Some(invalid)).await.0,
+            StatusCode::BAD_REQUEST
+        );
+    }
+    assert!(
+        !request(&app, "PUT", &path, Some(json!({})))
+            .await
+            .0
+            .is_success()
+    );
+    assert_eq!(
+        request(
+            &app,
+            "PUT",
+            "/collections/countries/cover",
+            Some(json!({"cover_image":null}))
+        )
+        .await
+        .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        request(
+            &app,
+            "PUT",
+            "/collections/missing/cover",
+            Some(json!({"cover_image":null}))
+        )
+        .await
+        .0,
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(
+        request(&app, "GET", &format!("/collections/{id}"), None)
+            .await
+            .1["cover_image"],
+        Value::Null
+    );
+}

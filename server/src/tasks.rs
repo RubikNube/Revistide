@@ -17,11 +17,14 @@ pub struct Item {
 pub struct CollectionInput {
     pub schema_version: u32,
     pub task_type: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cover_image: Option<String>,
     pub title: String,
     pub items: Vec<Item>,
 }
 impl CollectionInput {
     pub fn validate(&self) -> Result<(), String> {
+        crate::covers::validate(self.cover_image.as_deref())?;
         if self.schema_version != 1 || self.task_type != "multiple_choice" {
             return Err("Unbekannte Formatversion oder Aufgabenart.".into());
         }
@@ -69,11 +72,14 @@ impl CollectionInput {
 pub struct CollectionDocument {
     pub schema_version: u32,
     pub task_type: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cover_image: Option<String>,
     pub title: String,
     pub items: Vec<Value>,
 }
 impl CollectionDocument {
     pub fn validate(&self) -> Result<(), String> {
+        crate::covers::validate(self.cover_image.as_deref())?;
         if self.task_type == "multiple_choice" {
             let input: CollectionInput =
                 serde_json::from_value(serde_json::to_value(self).unwrap())
@@ -434,6 +440,7 @@ mod tests {
         assert!(!valid_wikipedia("https://wikipedia.org.evil.test/"));
         assert!(!valid_wikipedia("javascript:alert(1)"));
         let input = CollectionInput {
+            cover_image: None,
             schema_version: 1,
             task_type: "multiple_choice".into(),
             title: "A".into(),

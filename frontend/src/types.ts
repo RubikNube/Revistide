@@ -47,6 +47,7 @@ export interface Country {
   fact: string;
 }
 export interface Collection {
+  cover_image?: string | null;
   id: string;
   title: string;
   builtin: boolean;
@@ -57,12 +58,14 @@ export interface Collection {
   quiz_ready: boolean;
 }
 export interface MultipleChoiceInput {
+  cover_image?: string | null;
   schema_version: 1;
   task_type: "multiple_choice";
   title: string;
   items: Item[];
 }
 export interface MapCollectionInput {
+  cover_image?: string | null;
   schema_version: 1;
   task_type: "map";
   title: string;

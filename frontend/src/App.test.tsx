@@ -170,9 +170,7 @@ describe("learning flow", () => {
       // Re-rendering via navigation schedules the timer under the fake clock.
       await userEvent.click(screen.getByRole("button", { name: /Lernen/ }));
       vi.useFakeTimers();
-      fireEvent.click(
-        screen.getByRole("button", { name: "Quiz" }),
-      );
+      fireEvent.click(screen.getByRole("button", { name: "Quiz" }));
       if (action === "navigate")
         fireEvent.click(screen.getByRole("button", { name: /Lernen/ }));
       if (action === "unmount") unmount();

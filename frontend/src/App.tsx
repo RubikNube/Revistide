@@ -13,6 +13,8 @@ import WorldMap from "./components/WorldMap";
 import TaskView from "./components/TaskView";
 import { ReadingLink } from "./components/ReadingLink";
 export { ReadingLink } from "./components/ReadingLink";
+import CoverImage from "./components/CoverImage";
+import CoverDialog from "./components/CoverDialog";
 import Editor from "./components/Editor";
 import MapLearningView from "./components/MapLearningView";
 const countryNumber = new Intl.NumberFormat("de-DE");
@@ -155,6 +157,9 @@ export default function App() {
     [importText, setImportText] = useState(""),
     [importOpen, setImportOpen] = useState(false),
     [deleteId, setDeleteId] = useState<string | null>(null);
+  const [coverCollection, setCoverCollection] = useState<Collection | null>(
+    null,
+  );
   const [notice, setNotice] = useState("");
   const [connection, setConnection] = useState(loadConnection);
   const requestBusy = useRef(false);
@@ -937,8 +942,26 @@ export default function App() {
                 )}
                 {ownCollections.length ? (
                   <div className="collection-grid">
+                    {coverCollection && (
+                      <CoverDialog
+                        key={coverCollection.id}
+                        collection={coverCollection}
+                        onClose={() => setCoverCollection(null)}
+                        onSaved={(updated) => {
+                          setCollections((previous) =>
+                            previous.map((collection) =>
+                              collection.id === updated.id
+                                ? updated
+                                : collection,
+                            ),
+                          );
+                          setCoverCollection(null);
+                        }}
+                      />
+                    )}
                     {ownCollections.map((c) => (
                       <article className="collection-card" key={c.id}>
+                        <CoverImage key={c.cover_image} src={c.cover_image} />
                         <span className="eyebrow">Fragenliste</span>
                         <h2>{c.title}</h2>
                         <p>
@@ -961,6 +984,9 @@ export default function App() {
                               Bearbeiten
                             </button>
                           )}
+                          <button onClick={() => setCoverCollection(c)}>
+                            Titelbild
+                          </button>
                           <button onClick={() => void exportList(c)}>
                             Exportieren
                           </button>

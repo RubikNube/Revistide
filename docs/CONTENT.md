@@ -16,7 +16,7 @@ Für Importe gelten diese Grenzen:
 
 ## Beispiel-Prompt für KI
 
-> Erstelle eine deutsche Fragenliste zu [THEMA] als JSON nach dem beigefügten Revistide-Schema. Jeder Eintrag benötigt eine eindeutige stabile ID, eine eindeutige Frage, eine kurze richtige Antwort und optional einen passenden HTTPS-Wikipedia-Link. Falsche Antwortoptionen werden von der Anwendung aus den Antworten der anderen Fragen gewählt. Verwende deshalb möglichst Antworten derselben Kategorie und keine mehrdeutigen Fragen. Erzeuge mindestens vier unterschiedliche Antworten. Gib ausschließlich JSON aus.
+> Erstelle eine deutsche Fragenliste zu [THEMA] als JSON nach dem beigefügten Revistide-Schema. Jeder Eintrag benötigt eine eindeutige stabile ID, eine eindeutige Frage, eine kurze richtige Antwort und optional einen passenden HTTPS-Wikipedia-Link. Falsche Antwortoptionen werden von der Anwendung aus den Antworten der anderen Fragen gewählt. Verwende deshalb möglichst Antworten derselben Kategorie und keine mehrdeutigen Fragen. Erzeuge mindestens vier unterschiedliche Antworten. Du kannst auf Sammlungsebene optional `cover_image` mit einer direkten HTTPS-URL zu einem passenden, frei nutzbaren Bild ergänzen. Erfinde keine Bild-URLs; lasse das Feld weg, wenn keine verlässliche URL bekannt ist. Gib ausschließlich JSON aus.
 
 Prüfe vor dem Lernen die fachliche Richtigkeit und die Wikipedia-Links. Revistide führt keine KI-Aufrufe aus und lädt keine Wikipedia-Inhalte. Links öffnen einen neuen Tab. Während einer Quizfrage erscheinen sie erst nach der Antwort.
 
@@ -69,3 +69,13 @@ Die Paketversion ist der SHA-256-Hash aus den JSON- und SVG-Bytes. Änderungen a
 Neue Fragen verwenden die erste registrierte Version einer Karten-ID. Gespeicherte Runden behalten ihre Version. Wenn bestehende Runden weiter funktionieren sollen, behalte ältere SVG-/JSON-Paare registriert und stelle die neueste Version voran. Fehlende Versionen liefern 404; der Browser ersetzt sie nicht stillschweigend. Alte Länder-Runden ohne Kartenreferenz verwenden die aktuelle Weltkarte; Länder-IDs, Lernstände und Versuche bleiben erhalten.
 
 Kartenmetadaten und SVGs werden authentifiziert mit `Cache-Control: private, max-age=31536000, immutable` ausgeliefert. Der Browser darf sie über Seitenaufrufe hinweg cachen. Der Frontend-Lader bündelt parallele Anforderungen und trennt seinen Speicher nach Backend-Verbindung und Version. Dies ermöglicht keine Offline-Quizrunden.
+
+## Titelbilder
+
+Jede eigene Sammlung kann ein optionales `cover_image` auf Sammlungsebene besitzen, sowohl bei Multiple Choice als auch bei Kartenfragen. Es erscheint über dem Titel unter **Meine Listen**, über die gesamte Kartenbreite und 160 Pixel hoch. Die Anzeige schneidet bei Bedarf mittig zu; die gespeicherte Datei behält ihre Proportionen.
+
+Eine KI kann eine direkte HTTPS-Bild-URL ergänzen, zum Beispiel `"cover_image": "https://images.example.org/europa.webp"` (Beispieladresse durch eine echte Bild-URL ersetzen). Nutze Bilder mit passenden Nutzungsrechten. Verlinkte Bilder benötigen eine Internetverbindung; Revistide lädt sie direkt im Browser ohne Referrer und kopiert sie nicht auf den Server.
+
+Über **Titelbild** kannst du eine URL eingeben, ein Bild hochladen, ersetzen oder entfernen. PNG, JPEG und WebP bis 10 MiB sind möglich. Uploads werden im Browser ohne Vergrößerung auf höchstens 1024 Pixel an der längsten Seite reduziert und als WebP, ersatzweise JPEG, mit höchstens 512 KiB gespeichert. Transparenz wird bei JPEG weiß hinterlegt. Speichern übernimmt das Bild, Abbrechen verwirft Änderungen. Im Frageneditor gibt es dieselben Bildfelder.
+
+Uploads werden als Bild-Daten-URL mit der Sammlung in SQLite gespeichert und beim JSON-Export eingebettet. Dadurch bleiben sie beim Übertragen der JSON-Datei erhalten. Bildänderungen über **Titelbild** erhalten Lernstand und laufende Runden. Ältere JSON-Dateien ohne Bild bleiben gültig; vollständiges Ersetzen über die API ohne `cover_image` entfernt ein vorhandenes Bild.

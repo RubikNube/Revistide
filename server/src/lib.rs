@@ -1,4 +1,5 @@
 pub mod api;
+pub mod covers;
 pub mod maps;
 pub mod review;
 pub mod tasks;

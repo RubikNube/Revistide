@@ -1353,3 +1353,39 @@ main {
 .map-feature * {
   -webkit-tap-highlight-color: transparent;
 }
+
+.collection-card {
+  overflow: hidden;
+}
+.collection-cover {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: center;
+}
+.collection-card > .collection-cover {
+  width: calc(100% + 48px);
+  max-width: none;
+  margin: -24px -24px 24px;
+}
+.cover-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 24px;
+}
+.cover-dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+.cover-input {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+.cover-input input {
+  max-width: 100%;
+}

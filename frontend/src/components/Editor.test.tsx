@@ -6,6 +6,7 @@ import type { Collection } from "../types";
 const collection: Collection = {
   id: "list",
   title: "Europa",
+  cover_image: "https://images.example.org/europa.webp",
   builtin: false,
   task_type: "multiple_choice",
   quiz_ready: true,
@@ -30,6 +31,7 @@ describe("list editor", () => {
     await user.click(screen.getByRole("button", { name: "Liste speichern" }));
     await waitFor(() => expect(saved).toHaveBeenCalledOnce());
     const body = JSON.parse(fetcher.mock.calls[0][1]!.body as string);
+    expect(body.cover_image).toBe(collection.cover_image);
     expect(body.items[1]).toEqual({
       id: "de",
       question: "Hauptstadt Deutschlands?",

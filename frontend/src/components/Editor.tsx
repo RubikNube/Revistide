@@ -1,4 +1,5 @@
 import { useState } from "react";
+import CoverInput from "./CoverInput";
 import { api } from "../api";
 import type { Collection, CollectionInput, Item } from "../types";
 const newItem = (): Item => ({
@@ -15,6 +16,8 @@ export default function Editor({
   onSaved: () => void;
   onCancel: () => void;
 }) {
+  const [cover, setCover] = useState(collection?.cover_image || "");
+  const [processingCover, setProcessingCover] = useState(false);
   const [title, setTitle] = useState(collection?.title || "");
   const [items, setItems] = useState<Item[]>(
     collection ? (collection.items as Item[]) : [newItem(), newItem()],
@@ -28,12 +31,14 @@ export default function Editor({
   }
   async function save(event: React.FormEvent) {
     event.preventDefault();
+    if (busy || processingCover) return;
     setBusy(true);
     setError("");
     const input: CollectionInput = {
       schema_version: 1,
       task_type: "multiple_choice",
       title,
+      cover_image: cover.trim() || undefined,
       items: items.map((item) => ({
         ...item,
         wikipedia_url: item.wikipedia_url?.trim() || undefined,
@@ -64,6 +69,12 @@ export default function Editor({
           placeholder="z. B. Hauptstädte Europas"
         />
       </label>
+      <CoverInput
+        value={cover}
+        onChange={setCover}
+        disabled={busy || processingCover}
+        onBusyChange={setProcessingCover}
+      />
       <p className="muted">
         Die Anwendung wählt falsche Antwortoptionen aus den anderen Antworten
         dieser Liste. Für ein Quiz braucht die Liste mindestens zwei
@@ -120,7 +131,7 @@ export default function Editor({
       ))}
       <button
         type="button"
-        disabled={busy}
+        disabled={busy || processingCover}
         onClick={() => setItems([...items, newItem()])}
       >
         + Frage hinzufügen
@@ -131,10 +142,14 @@ export default function Editor({
         </p>
       )}
       <div className="actions">
-        <button className="primary" disabled={busy}>
+        <button className="primary" disabled={busy || processingCover}>
           {busy ? "Die Anwendung speichert die Liste …" : "Liste speichern"}
         </button>
-        <button type="button" disabled={busy} onClick={onCancel}>
+        <button
+          type="button"
+          disabled={busy || processingCover}
+          onClick={onCancel}
+        >
           Abbrechen
         </button>
       </div>

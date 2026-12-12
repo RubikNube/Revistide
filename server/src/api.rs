@@ -80,6 +80,7 @@ pub fn router(state: AppState, origins: Vec<HeaderValue>) -> Router {
                         .delete(delete_collection),
                 )
                 .route("/collections/{id}/export", get(export_collection))
+                .route("/collections/{id}/cover", axum::routing::put(update_cover))
                 .route("/sessions", post(create_session))
                 .route("/sessions/active", get(active_session))
                 .route("/sessions/{id}", get(get_session).delete(abandon_session))
@@ -201,7 +202,7 @@ async fn collection_value(state: &AppState, id: &str) -> Result<Value> {
         .collect::<HashSet<_>>()
         .len();
     Ok(
-        json!({"id": id, "title": row.get::<String,_>("title"), "builtin": builtin, "task_type": kind, "items": tasks.iter().map(|t| t.payload.clone()).collect::<Vec<_>>(), "quiz_ready": !tasks.is_empty() && (kind != "multiple_choice" || distinct >= 2), "map": if builtin { Some(tasks::MapReference::current("world", None).map_err(bad)?) } else { None }, "map_viewports": if builtin { crate::maps::current("world").map_err(bad)?.definition.viewports.keys().cloned().collect::<Vec<_>>() } else { vec![] } }),
+        json!({"id": id, "title": row.get::<String,_>("title"), "builtin": builtin, "cover_image": row.get::<Option<String>,_>("cover_image"), "task_type": kind, "items": tasks.iter().map(|t| t.payload.clone()).collect::<Vec<_>>(), "quiz_ready": !tasks.is_empty() && (kind != "multiple_choice" || distinct >= 2), "map": if builtin { Some(tasks::MapReference::current("world", None).map_err(bad)?) } else { None }, "map_viewports": if builtin { crate::maps::current("world").map_err(bad)?.definition.viewports.keys().cloned().collect::<Vec<_>>() } else { vec![] } }),
     )
 }
 async fn collections(State(state): State<AppState>) -> Result<Json<Value>> {
@@ -228,9 +229,10 @@ async fn create_collection(
     let _guard = state.writes.lock().await;
     let id = uuid::Uuid::new_v4().to_string();
     let mut tx = state.db.begin().await?;
-    sqlx::query("INSERT INTO collections(id,title) VALUES(?,?)")
+    sqlx::query("INSERT INTO collections(id,title,cover_image) VALUES(?,?,?)")
         .bind(&id)
         .bind(&input.title)
+        .bind(&input.cover_image)
         .execute(&mut *tx)
         .await?;
     for item in &input.items {
@@ -306,9 +308,26 @@ async fn update_collection(
         .filter(|t| t.collection_id == id)
         .map(|t| (t.local_id.clone(), t))
         .collect::<HashMap<_, _>>();
+    // Saving only a cover through the full editor also leaves sessions intact.
+    if current["title"].as_str() == Some(input.title.as_str())
+        && existing.len() == input.items.len()
+        && input.items.iter().all(|item| {
+            existing
+                .get(item["id"].as_str().unwrap())
+                .is_some_and(|task| task.payload == *item)
+        })
+    {
+        sqlx::query("UPDATE collections SET cover_image=? WHERE id=?")
+            .bind(&input.cover_image)
+            .bind(&id)
+            .execute(&state.db)
+            .await?;
+        return Ok(Json(collection_value(&state, &id).await?));
+    }
     let mut tx = state.db.begin().await?;
-    sqlx::query("UPDATE collections SET title = ? WHERE id = ?")
+    sqlx::query("UPDATE collections SET title = ?, cover_image = ? WHERE id = ?")
         .bind(&input.title)
+        .bind(&input.cover_image)
         .bind(&id)
         .execute(&mut *tx)
         .await?;
@@ -372,6 +391,37 @@ async fn delete_collection(
     tx.commit().await?;
     Ok(StatusCode::NO_CONTENT)
 }
+// A required JSON value distinguishes explicit removal from a missing field.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CoverUpdate {
+    cover_image: Value,
+}
+async fn update_cover(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+    Json(input): Json<CoverUpdate>,
+) -> Result<Json<Value>> {
+    let cover = match &input.cover_image {
+        Value::Null => None,
+        Value::String(value) => Some(value.as_str()),
+        _ => return Err(bad("Titelbild muss eine URL oder null sein.")),
+    };
+    crate::covers::validate(cover).map_err(bad)?;
+    let _guard = state.writes.lock().await;
+    if collection_value(&state, &id).await?["builtin"] == true {
+        return Err(bad(
+            "Die eingebaute Länder-Sammlung kann nicht bearbeitet werden.",
+        ));
+    }
+    sqlx::query("UPDATE collections SET cover_image=? WHERE id=? AND deleted=0")
+        .bind(cover)
+        .bind(&id)
+        .execute(&state.db)
+        .await?;
+    Ok(Json(collection_value(&state, &id).await?))
+}
+
 async fn export_collection(
     State(state): State<AppState>,
     Path(id): Path<String>,
@@ -382,9 +432,11 @@ async fn export_collection(
             "Der JSON-Export ist für eigene Fragenlisten vorgesehen.",
         ));
     }
-    Ok(Json(
-        json!({"schema_version": 1, "task_type": c["task_type"], "title": c["title"], "items": c["items"]}),
-    ))
+    let mut document = json!({"schema_version": 1, "task_type": c["task_type"], "title": c["title"], "items": c["items"]});
+    if !c["cover_image"].is_null() {
+        document["cover_image"] = c["cover_image"].clone();
+    }
+    Ok(Json(document))
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

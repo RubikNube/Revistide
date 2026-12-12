@@ -70,6 +70,15 @@
               }
             }
           }
+        },
+        "cover_image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optionales Titelbild: HTTPS-URL oder eingebettetes PNG/JPEG/WebP (max. 1024 Pixel, 512 KiB).",
+          "maxLength": 699075,
+          "pattern": "^(https://[^\\s]+|data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2})$"
         }
       }
     },
@@ -140,6 +149,15 @@
               }
             }
           }
+        },
+        "cover_image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optionales Titelbild: HTTPS-URL oder eingebettetes PNG/JPEG/WebP (max. 1024 Pixel, 512 KiB).",
+          "maxLength": 699075,
+          "pattern": "^(https://[^\\s]+|data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2})$"
         }
       }
     }

@@ -12,6 +12,7 @@ Die Basis der API ist `/api/v1`. Sende JSON-Anfragen mit `Content-Type: applicat
 | GET     | `/collections/{id}`        | Sammlung mit `id`, `title`, `builtin`, `task_type`, `items`, `quiz_ready` |
 | PUT     | `/collections/{id}`        | Eigene Liste vollständig ersetzen und stabile Item-IDs erhalten           |
 | DELETE  | `/collections/{id}`        | Eigene Liste und aktive Wiederholungen archivieren. Historie erhalten.    |
+| PUT     | `/collections/{id}/cover` | Nur das Titelbild ändern; Lernstand und laufende Runden erhalten |
 | GET     | `/collections/{id}/export` | Fragenliste im dokumentierten Importformat                                |
 | POST    | `/sessions`                | Runde mit bis zu zehn unterschiedlichen Fragen starten                    |
 | GET     | `/sessions/active`         | Offene Runde oder `null`                                                  |
@@ -80,3 +81,11 @@ Die versionierten Endpunkte setzen private, unveränderliche Cache-Header für e
 Öffentliche Kartenfragen enthalten zusätzlich `map: { id, version, viewport_id? }`. Das Feld nennt weder die erwartete Feature-ID noch das interne Aufgaben-Payload. Antworten verwenden unverändert `{ question_id, selected }`, wobei `selected` die Feature-ID ist. Feedback enthält `expected` und `answer_label` wie bisher.
 
 Sammlungsendpunkte akzeptieren und exportieren Formatversion 1 mit `task_type: "map"` und den in [CONTENT.md](CONTENT.md#kartenfragen) beschriebenen Einträgen. Der Import ist atomar; unbekannte Karten, Features oder Ausschnitte werden zurückgewiesen. Aufgabenartwechsel über PUT sind unzulässig.
+
+## Titelbilder
+
+Sammlungsantworten enthalten `cover_image` als Zeichenkette oder `null`. Im Importformat Version 1 ist das Feld optional; Exporte lassen es bei fehlendem Bild weg. Erlaubt sind HTTPS-URLs ohne Zugangsdaten (maximal 4096 Zeichen) und Base64-Daten-URLs für PNG, JPEG oder WebP mit höchstens 1024 Pixeln pro Seite und 512 KiB decodierten Dateibytes. Der Server prüft Bildformat und decodierbaren Inhalt. Er lädt keine entfernten Bilder herunter.
+
+`PUT /collections/{id}/cover` erwartet `{"cover_image":"https://images.example.org/europa.webp"}` oder zum Entfernen `{"cover_image":null}` und liefert die aktualisierte Sammlung. Das Feld ist erforderlich. Dieser Endpunkt ändert ausschließlich das Titelbild; Aufgaben, Wiederholungen und Runden bleiben erhalten. Eingebaute Sammlungen sind nicht bearbeitbar. Es gelten dieselben Authentifizierungsregeln wie für die anderen API-Endpunkte.
+
+`POST /collections`, Import und vollständiges `PUT /collections/{id}` akzeptieren ebenfalls `cover_image`. Beim vollständigen Ersetzen wird ein ausgelassenes Feld wie `null` behandelt. Die vorhandene Grenze von 5 MiB für den gesamten JSON-Request gilt weiterhin.
