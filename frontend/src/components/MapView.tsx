@@ -322,11 +322,6 @@ export default function MapView({
         tabIndex={0}
         aria-label="Karte: mit Plus und Minus zoomen, mit Pfeiltasten verschieben"
       />
-      <p className="map-hint">
-        Tippe auf eine Fläche oder einen Punkt, um eine Auswahl zu treffen.
-        Zoome mit zwei Fingern. Wenn die Karte vergrößert ist, ziehe sie zum
-        Verschieben.
-      </p>
     </section>
   );
 }

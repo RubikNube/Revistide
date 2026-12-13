@@ -634,13 +634,6 @@ main {
 .marker.is-wrong .marker-dot {
   fill: var(--marker-wrong);
 }
-.map-hint {
-  text-align: center;
-  font-size: 0.62rem;
-  color: var(--map-hint);
-  padding: 12px;
-  margin: 0;
-}
 .map-loading {
   position: absolute;
   left: 20px;
@@ -739,6 +732,7 @@ main {
 }
 .page-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   border-top: 1px solid var(--border);
   padding-top: 22px;
@@ -749,6 +743,21 @@ main {
 }
 .page-footer a {
   color: var(--footer-link);
+}
+.map-help {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  color: var(--map-hint);
+}
+.map-help summary {
+  cursor: pointer;
+  text-align: center;
+  padding: 10px;
+  min-height: 44px;
+}
+.map-help p {
+  max-width: 650px;
+  margin: 0 auto 12px;
 }
 .learn-list {
   border: 1px solid var(--border);
@@ -1324,10 +1333,6 @@ main {
   .map-toolbar button {
     padding: 4px 8px;
   }
-  .map-hint {
-    font-size: 0.56rem;
-    padding: 11px 9px;
-  }
   .learning-footer {
     flex-direction: column;
     align-items: stretch;
@@ -1476,8 +1481,7 @@ main {
     overflow-wrap: anywhere;
   }
   .country-quiz .question-heading .eyebrow,
-  .country-quiz .question-heading p,
-  .country-quiz .map-hint {
+  .country-quiz .question-heading p {
     position: absolute;
     width: 1px;
     height: 1px;

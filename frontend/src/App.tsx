@@ -1231,6 +1231,14 @@ export default function App() {
             </>
           )}
           <footer className="page-footer">
+            <details className="map-help">
+              <summary>Kartenhilfe</summary>
+              <p>
+                Tippe auf eine Fläche oder einen Punkt, um eine Auswahl zu
+                treffen. Zoome mit zwei Fingern. Wenn die Karte vergrößert ist,
+                ziehe sie zum Verschieben.
+              </p>
+            </details>
             <span>revistide · Lernen und Wiederholen</span>
             <a
               href={`${import.meta.env.BASE_URL}licenses/ATTRIBUTION.md`}
