@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTheme, type ThemePreference } from "./theme";
 import { api, download, loadConnection, saveConnection } from "./api";
 import type {
   Collection,
@@ -56,8 +57,8 @@ const headings: Record<Tab, [string, string, string]> = {
   ],
   settings: [
     "Einstellungen",
-    "Server verbinden",
-    "Verbinde die Anwendung mit deinem persönlichen Revistide-Server.",
+    "Darstellung und Verbindung",
+    "Wähle deine Darstellung und verbinde die Anwendung mit deinem persönlichen Revistide-Server.",
   ],
 };
 function message(error: unknown) {
@@ -141,6 +142,7 @@ function CountryInfo({
   );
 }
 export default function App() {
+  const [theme, changeTheme] = useTheme();
   const [tab, setTab] = useState<Tab>("learn");
   const [collections, setCollections] = useState<Collection[]>([]),
     [progress, setProgress] = useState<Progress | null>(null);
@@ -1058,44 +1060,69 @@ export default function App() {
               </>
             ))}
           {tab === "settings" && (
-            <form className="panel connection-form" onSubmit={saveSettings}>
-              <h2>Backend-Verbindung</h2>
-              <p>
-                Der Browser speichert die Adresse und deinen persönlichen
-                API-Token nur lokal. Dein Server speichert die Lerninhalte und
-                deinen Fortschritt.
-              </p>
-              <label>
-                Backend-Adresse
-                <input
-                  type="url"
-                  value={connection.origin}
-                  onChange={(e) =>
-                    setConnection({ ...connection, origin: e.target.value })
-                  }
-                  placeholder="https://revistide-api.example.de"
-                />
-              </label>
-              <p className="field-help">
-                Wenn das Backend unter derselben Adresse über /api erreichbar
-                ist, lass dieses Feld leer.
-              </p>
-              <label>
-                Persönlicher API-Token
-                <input
-                  type="password"
-                  autoComplete="off"
-                  value={connection.token}
-                  onChange={(e) =>
-                    setConnection({ ...connection, token: e.target.value })
-                  }
-                  placeholder="Dein Token vom Server"
-                />
-              </label>
-              <button className="primary" disabled={loading}>
-                Speichern und verbinden
-              </button>
-            </form>
+            <>
+              <section
+                className="panel appearance-panel"
+                aria-labelledby="appearance-heading"
+              >
+                <h2 id="appearance-heading">Darstellung</h2>
+                <p>
+                  Wähle Hell oder Dunkel. Mit System folgt die Darstellung den
+                  Einstellungen deines Geräts.
+                </p>
+                <label>
+                  Farbschema
+                  <select
+                    value={theme}
+                    onChange={(event) =>
+                      changeTheme(event.target.value as ThemePreference)
+                    }
+                  >
+                    <option value="light">Hell</option>
+                    <option value="dark">Dunkel</option>
+                    <option value="system">System</option>
+                  </select>
+                </label>
+              </section>
+              <form className="panel connection-form" onSubmit={saveSettings}>
+                <h2>Backend-Verbindung</h2>
+                <p>
+                  Der Browser speichert die Adresse und deinen persönlichen
+                  API-Token nur lokal. Dein Server speichert die Lerninhalte und
+                  deinen Fortschritt.
+                </p>
+                <label>
+                  Backend-Adresse
+                  <input
+                    type="url"
+                    value={connection.origin}
+                    onChange={(e) =>
+                      setConnection({ ...connection, origin: e.target.value })
+                    }
+                    placeholder="https://revistide-api.example.de"
+                  />
+                </label>
+                <p className="field-help">
+                  Wenn das Backend unter derselben Adresse über /api erreichbar
+                  ist, lass dieses Feld leer.
+                </p>
+                <label>
+                  Persönlicher API-Token
+                  <input
+                    type="password"
+                    autoComplete="off"
+                    value={connection.token}
+                    onChange={(e) =>
+                      setConnection({ ...connection, token: e.target.value })
+                    }
+                    placeholder="Dein Token vom Server"
+                  />
+                </label>
+                <button className="primary" disabled={loading}>
+                  Speichern und verbinden
+                </button>
+              </form>
+            </>
           )}
           <footer className="page-footer">
             <span>revistide · Lernen und Wiederholen</span>

@@ -1,2 +1,39 @@
 <!doctype html>
-<html lang="de"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="theme-color" content="#174c42" /><meta name="description" content="Lerne mit Fragenlisten und Länderquiz. Wiederhole Fehler und fällige Fragen." /><title>Revistide · Lernen und Wiederholen</title><link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" /></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#174c42" />
+    <meta
+      name="description"
+      content="Lerne mit Fragenlisten und Länderquiz. Wiederhole Fehler und fällige Fragen."
+    />
+    <title>Revistide · Lernen und Wiederholen</title>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <script>
+      // Keep this first-paint initialization aligned with src/theme.ts.
+      (function () {
+        var preference = "system";
+        try {
+          var saved = localStorage.getItem("revistide.theme");
+          if (saved === "light" || saved === "dark") preference = saved;
+        } catch (error) {}
+        var dark =
+          preference === "dark" ||
+          (preference === "system" &&
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var theme = dark ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]').content = dark
+          ? "#161a1c"
+          : "#174c42";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
