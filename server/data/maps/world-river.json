@@ -1,0 +1,349 @@
+{
+  "id": "world-river",
+  "title": "Flüsse",
+  "selection": "river",
+  "features": [
+    {
+      "id": "river-nil",
+      "label": "Nil",
+      "anchor": [
+        706.08,
+        228.13
+      ]
+    },
+    {
+      "id": "river-kongo",
+      "label": "Kongo",
+      "anchor": [
+        652.05,
+        307.43
+      ]
+    },
+    {
+      "id": "river-niger",
+      "label": "Niger",
+      "anchor": [
+        608.14,
+        237.76
+      ]
+    },
+    {
+      "id": "river-sambesi",
+      "label": "Sambesi",
+      "anchor": [
+        693.95,
+        359.74
+      ]
+    },
+    {
+      "id": "river-oranje",
+      "label": "Oranje",
+      "anchor": [
+        669.77,
+        417.13
+      ]
+    },
+    {
+      "id": "river-limpopo",
+      "label": "Limpopo",
+      "anchor": [
+        694.53,
+        388.02
+      ]
+    },
+    {
+      "id": "river-jangtsekiang",
+      "label": "Jangtsekiang",
+      "anchor": [
+        918.58,
+        169.26
+      ]
+    },
+    {
+      "id": "river-huang-he",
+      "label": "Huang He",
+      "anchor": [
+        920.62,
+        133.22
+      ]
+    },
+    {
+      "id": "river-mekong",
+      "label": "Mekong",
+      "anchor": [
+        936.96,
+        229.08
+      ]
+    },
+    {
+      "id": "river-ganges",
+      "label": "Ganges",
+      "anchor": [
+        859.15,
+        181.86
+      ]
+    },
+    {
+      "id": "river-indus",
+      "label": "Indus",
+      "anchor": [
+        814.33,
+        165.1
+      ]
+    },
+    {
+      "id": "river-jenissei",
+      "label": "Jenissei",
+      "anchor": [
+        816.86,
+        55.59
+      ]
+    },
+    {
+      "id": "river-ob",
+      "label": "Ob",
+      "anchor": [
+        787.17,
+        56.18
+      ]
+    },
+    {
+      "id": "river-lena",
+      "label": "Lena",
+      "anchor": [
+        890.19,
+        57.25
+      ]
+    },
+    {
+      "id": "river-donau",
+      "label": "Donau",
+      "anchor": [
+        651.82,
+        102.13
+      ]
+    },
+    {
+      "id": "river-rhein",
+      "label": "Rhein",
+      "anchor": [
+        621.16,
+        94.16
+      ]
+    },
+    {
+      "id": "river-wolga",
+      "label": "Wolga",
+      "anchor": [
+        720.94,
+        85.21
+      ]
+    },
+    {
+      "id": "river-elbe",
+      "label": "Elbe",
+      "anchor": [
+        633.69,
+        83.75
+      ]
+    },
+    {
+      "id": "river-seine",
+      "label": "Seine",
+      "anchor": [
+        607.05,
+        94.63
+      ]
+    },
+    {
+      "id": "river-themse",
+      "label": "Themse",
+      "anchor": [
+        597.96,
+        84.34
+      ]
+    },
+    {
+      "id": "river-po",
+      "label": "Po",
+      "anchor": [
+        627.23,
+        106.81
+      ]
+    },
+    {
+      "id": "river-dnepr",
+      "label": "Dnepr",
+      "anchor": [
+        683.84,
+        89.57
+      ]
+    },
+    {
+      "id": "river-mississippi",
+      "label": "Mississippi",
+      "anchor": [
+        338.28,
+        132.26
+      ]
+    },
+    {
+      "id": "river-missouri",
+      "label": "Missouri",
+      "anchor": [
+        321.9,
+        112.58
+      ]
+    },
+    {
+      "id": "river-mackenzie",
+      "label": "Mackenzie",
+      "anchor": [
+        310.13,
+        45.09
+      ]
+    },
+    {
+      "id": "river-yukon",
+      "label": "Yukon",
+      "anchor": [
+        240.89,
+        44.65
+      ]
+    },
+    {
+      "id": "river-sankt-lorenz",
+      "label": "Sankt-Lorenz-Strom",
+      "anchor": [
+        391.24,
+        107.54
+      ]
+    },
+    {
+      "id": "river-rio-grande",
+      "label": "Rio Grande",
+      "anchor": [
+        290.43,
+        164.95
+      ]
+    },
+    {
+      "id": "river-amazonas",
+      "label": "Amazonas",
+      "anchor": [
+        398.43,
+        308.09
+      ]
+    },
+    {
+      "id": "river-parana",
+      "label": "Paraná",
+      "anchor": [
+        431.54,
+        405.95
+      ]
+    },
+    {
+      "id": "river-orinoco",
+      "label": "Orinoco",
+      "anchor": [
+        391.28,
+        258.69
+      ]
+    },
+    {
+      "id": "river-sao-francisco",
+      "label": "São Francisco",
+      "anchor": [
+        461.39,
+        350.63
+      ]
+    },
+    {
+      "id": "river-uruguay",
+      "label": "Uruguay",
+      "anchor": [
+        430.39,
+        413.0
+      ]
+    },
+    {
+      "id": "river-magdalena",
+      "label": "Magdalena",
+      "anchor": [
+        359.61,
+        264.85
+      ]
+    },
+    {
+      "id": "river-murray",
+      "label": "Murray",
+      "anchor": [
+        1022.77,
+        440.75
+      ]
+    },
+    {
+      "id": "river-darling",
+      "label": "Darling",
+      "anchor": [
+        1032.36,
+        425.2
+      ]
+    },
+    {
+      "id": "river-sepik",
+      "label": "Sepik",
+      "anchor": [
+        1060.96,
+        310.55
+      ]
+    },
+    {
+      "id": "river-waikato",
+      "label": "Waikato",
+      "anchor": [
+        1108.98,
+        451.53
+      ]
+    }
+  ],
+  "viewports": {
+    "Afrika": {
+      "x": 465,
+      "y": 155,
+      "width": 315,
+      "height": 310
+    },
+    "Asien": {
+      "x": 650,
+      "y": 25,
+      "width": 525,
+      "height": 355
+    },
+    "Europa": {
+      "x": 490,
+      "y": 18,
+      "width": 245,
+      "height": 190
+    },
+    "Nordamerika": {
+      "x": 85,
+      "y": 30,
+      "width": 390,
+      "height": 285
+    },
+    "Südamerika": {
+      "x": 260,
+      "y": 275,
+      "width": 265,
+      "height": 275
+    },
+    "Ozeanien": {
+      "x": 860,
+      "y": 285,
+      "width": 325,
+      "height": 220
+    }
+  }
+}

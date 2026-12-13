@@ -7,10 +7,13 @@ import type {
   Country,
   Item,
   MapItem,
+  PointItem,
+  GeoDocument,
   Progress,
   Session,
 } from "./types";
-import WorldMap from "./components/WorldMap";
+import WorldLearningView from "./components/WorldLearningView";
+import CountryInfo from "./components/CountryInfo";
 import TaskView from "./components/TaskView";
 import { ReadingLink } from "./components/ReadingLink";
 export { ReadingLink } from "./components/ReadingLink";
@@ -18,7 +21,14 @@ import CoverImage from "./components/CoverImage";
 import CoverDialog from "./components/CoverDialog";
 import Editor from "./components/Editor";
 import MapLearningView from "./components/MapLearningView";
-const countryNumber = new Intl.NumberFormat("de-DE");
+import PointLearningView from "./components/PointLearningView";
+import GeographicLearningView from "./components/GeographicLearningView";
+import GeoDetails from "./components/GeoDetails";
+import GeoImport from "./components/GeoImport";
+import GeoCollectionTools, {
+  ArchivedGeography,
+} from "./components/GeoCollectionTools";
+import { continents } from "./components/PointEditor";
 
 type Tab = "learn" | "quiz" | "review" | "progress" | "manage" | "settings";
 const tabs: { id: Tab; label: string; icon: string }[] = [
@@ -74,73 +84,6 @@ function date(value: number | null) {
         timeStyle: "short",
       }).format(value);
 }
-function CountryInfo({
-  country,
-  onClose,
-}: {
-  country?: Country;
-  onClose: () => void;
-}) {
-  const details = country;
-  return (
-    <aside
-      className="country-info"
-      aria-label="Länderinformationen"
-      aria-live="polite"
-    >
-      {country ? (
-        <article className="country-card" key={country.code}>
-          <button
-            className="country-close"
-            aria-label="Länderinformationen schließen"
-            onClick={onClose}
-          >
-            ×
-          </button>
-          <div className="country-header">
-            {details && (
-              <img
-                className="country-flag"
-                src={`${import.meta.env.BASE_URL}${details.flag}`}
-                alt={`Flagge: ${country.name}`}
-              />
-            )}
-            <div className="country-identity">
-              <span className="eyebrow">{country.continent}</span>
-              <h3>{country.name}</h3>
-            </div>
-          </div>
-          {details && (
-            <>
-              <dl className="country-details">
-                <dt>Hauptstadt</dt>
-                <dd>{details.capitals.join(" · ") || "Keine Hauptstadt"}</dd>
-                <dt>Fläche</dt>
-                <dd>ca. {countryNumber.format(details.areaKm2)} km²</dd>
-                <dt>Einwohnerzahl</dt>
-                <dd>
-                  ca. {countryNumber.format(details.population)} (
-                  {details.populationYear})
-                </dd>
-              </dl>
-              <p className="country-fact">{details.fact}</p>
-            </>
-          )}
-          <ReadingLink url={country.wikipedia_url} />
-        </article>
-      ) : (
-        <div className="country-card">
-          <span className="eyebrow">Die Welt entdecken</span>
-          <h3>Welches Land interessiert dich?</h3>
-          <p>
-            Tippe auf ein Land oder einen kleinen Länderpunkt, um mehr zu
-            erfahren.
-          </p>
-        </div>
-      )}
-    </aside>
-  );
-}
 export default function App() {
   const [theme, changeTheme] = useTheme();
   const [tab, setTab] = useState<Tab>("learn");
@@ -149,6 +92,8 @@ export default function App() {
   const [source, setSource] = useState("countries"),
     [region, setRegion] = useState("Welt"),
     [explored, setExplored] = useState("");
+  const [topic, setTopic] = useState("country");
+  const [learningEnabled, setLearningEnabled] = useState(["world:country"]);
   const [session, setSession] = useState<Session | null>(null),
     [pending, setPending] = useState<string | null>(null);
   const [loading, setLoading] = useState(true),
@@ -163,16 +108,19 @@ export default function App() {
     null,
   );
   const [notice, setNotice] = useState("");
+  const [geoImport, setGeoImport] = useState<unknown>(null);
+  const [geoDocument, setGeoDocument] = useState<GeoDocument | undefined>();
   const [connection, setConnection] = useState(loadConnection);
   const requestBusy = useRef(false);
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const countries = useMemo(
-    () => (collections.find((c) => c.builtin)?.items || []) as Country[],
+    () =>
+      (collections.find((c) => c.id === "countries")?.items || []) as Country[],
     [collections],
   );
   const currentCollection =
     collections.find((c) => c.id === source) || collections[0];
-  const ownCollections = collections.filter((c) => !c.builtin);
+  const ownCollections = collections.filter((c) => c.editable ?? !c.builtin);
   const refresh = useCallback(async (resume = false) => {
     setError("");
     setLoading(true);
@@ -186,7 +134,12 @@ export default function App() {
       if (resume) {
         const active = await api<Session | null>("/sessions/active");
         setSession(active);
-        if (active) setTab(active.mode === "review" ? "review" : "quiz");
+        if (active) {
+          setTab(active.mode === "review" ? "review" : "quiz");
+          if (active.topic) setTopic(active.topic);
+          if (active.collection_id) setSource(active.collection_id);
+          setRegion(active.region);
+        }
       }
     } catch (e) {
       setError(message(e));
@@ -197,6 +150,11 @@ export default function App() {
   useEffect(() => {
     void refresh(true);
   }, [refresh]);
+  useEffect(() => {
+    const topics = collections.find((c) => c.id === "countries")?.quiz_topics;
+    if (topics?.length && !topics.some((t) => t.id === topic))
+      setTopic("country");
+  }, [collections, topic]);
   useEffect(() => {
     const update = () => {
       if (!document.hidden)
@@ -238,7 +196,13 @@ export default function App() {
         await api<Session>("/sessions", "POST", {
           mode,
           collection_id: currentCollection?.id,
-          region,
+          region:
+            currentCollection?.id === "countries" &&
+            currentCollection.quiz_topics?.find((t) => t.id === topic)
+              ?.worldwide
+              ? "Welt"
+              : region,
+          topic: currentCollection?.id === "countries" ? topic : undefined,
         }),
       );
     } catch (e) {
@@ -317,6 +281,16 @@ export default function App() {
     setError("");
     try {
       const input = content ?? JSON.parse(importText);
+      if (
+        input &&
+        typeof input === "object" &&
+        "type" in input &&
+        input.type === "FeatureCollection"
+      ) {
+        setGeoImport(input);
+        setImportOpen(false);
+        return;
+      }
       await api("/collections/import", "POST", input);
       setImportText("");
       setImportOpen(false);
@@ -409,31 +383,68 @@ export default function App() {
           ))}
         </select>
       </label>
-      {currentCollection?.builtin && (
-        <label>
-          Region
-          <select
-            value={region}
-            onChange={(e) => {
-              setRegion(e.target.value);
-              setExplored("");
-            }}
-          >
-            {["Welt", ...(currentCollection?.map_viewports || [])].map((r) => (
-              <option key={r}>{r}</option>
-            ))}
-          </select>
-        </label>
+      {tab === "quiz" &&
+        currentCollection?.id === "countries" &&
+        currentCollection.quiz_topics && (
+          <label>
+            Spielmodus
+            <select
+              value={topic}
+              onChange={(event) => setTopic(event.target.value)}
+            >
+              {currentCollection.quiz_topics.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      {(currentCollection?.id === "countries" ||
+        ["point_location", "geographic"].includes(
+          currentCollection?.task_type || "",
+        )) &&
+        !(
+          (tab === "quiz" &&
+            currentCollection?.id === "countries" &&
+            currentCollection.quiz_topics?.find((t) => t.id === topic)
+              ?.worldwide) ||
+          (tab === "quiz" && currentCollection?.geography?.worldwide)
+        ) && (
+          <label>
+            Region
+            <select
+              value={region}
+              onChange={(e) => {
+                setRegion(e.target.value);
+                setExplored("");
+              }}
+            >
+              {[
+                "Welt",
+                ...(currentCollection?.id === "countries"
+                  ? currentCollection.map_viewports || []
+                  : continents),
+              ].map((r) => (
+                <option key={r}>{r}</option>
+              ))}
+            </select>
+          </label>
+        )}
+      {!(currentCollection?.id === "countries") && (
+        <span className="selection-count">
+          {currentCollection?.items.filter(
+            (item) =>
+              region === "Welt" ||
+              ("properties" in item
+                ? item.properties.region === region
+                : "continent" in item
+                  ? item.continent === region
+                  : true),
+          ).length || 0}{" "}
+          Lerninhalte
+        </span>
       )}
-      <span className="selection-count">
-        {currentCollection?.items.filter(
-          (item) =>
-            !("continent" in item) ||
-            region === "Welt" ||
-            item.continent === region,
-        ).length || 0}{" "}
-        Lerninhalte
-      </span>
     </div>
   );
   return (
@@ -517,20 +528,27 @@ export default function App() {
           {tab === "learn" && (
             <>
               {collections.length > 0 && selectSource}
-              {currentCollection?.builtin ? (
-                <div className="map-explorer">
-                  <WorldMap
-                    countries={countries}
-                    reference={currentCollection.map || undefined}
-                    region={region}
-                    onSelect={setExplored}
-                    selected={explored}
-                  />
-                  <CountryInfo
-                    country={exploredCountry}
-                    onClose={() => setExplored("")}
-                  />
-                </div>
+              {currentCollection?.id === "countries" ? (
+                <WorldLearningView
+                  countries={countries}
+                  reference={currentCollection.map || undefined}
+                  region={region}
+                  collections={collections}
+                  enabled={learningEnabled}
+                  onEnabledChange={setLearningEnabled}
+                />
+              ) : currentCollection?.task_type === "geographic" ? (
+                <GeographicLearningView
+                  key={currentCollection.id}
+                  collection={currentCollection}
+                  region={region}
+                />
+              ) : currentCollection?.task_type === "point_location" ? (
+                <PointLearningView
+                  key={currentCollection.id}
+                  items={currentCollection.items as PointItem[]}
+                  region={region}
+                />
               ) : currentCollection?.task_type === "map" ? (
                 <MapLearningView
                   key={currentCollection.id}
@@ -580,8 +598,9 @@ export default function App() {
                   </p>
                   {currentCollection && !currentCollection.quiz_ready && (
                     <p className="notice">
-                      Diese Liste braucht mindestens zwei unterschiedliche
-                      Antworten. Du kannst sie unter „Meine Listen“ ergänzen.
+                      {currentCollection.task_type === "geographic"
+                        ? "Füge mindestens einen Ort oder eine Form hinzu."
+                        : "Diese Liste braucht mindestens zwei unterschiedliche Antworten. Du kannst sie unter „Meine Listen“ ergänzen."}
                     </p>
                   )}
                   <button
@@ -685,7 +704,7 @@ export default function App() {
           )}
           {question && session && (
             <section
-              className={`quiz-area${["country", "map"].includes(question.task_type) ? " country-quiz" : ""}`}
+              className={`quiz-area${["country", "capital", "flag", "map", "point_location", "geographic"].includes(question.task_type) ? " country-quiz" : ""}`}
               aria-label="Aktuelle Frage"
             >
               <div className="quiz-header">
@@ -711,19 +730,35 @@ export default function App() {
                 </div>
                 <div className="question-heading">
                   <span className="eyebrow">
-                    {question.task_type === "country"
-                      ? "Länder finden"
-                      : question.task_type === "map"
-                        ? "Auf Karte finden"
-                        : "Fragenliste"}
+                    {question.topic_label ||
+                      collections
+                        .find((c) => c.id === "countries")
+                        ?.quiz_topics?.find((t) => t.id === question.topic)
+                        ?.label ||
+                      (question.task_type === "point_location"
+                        ? "Orte finden"
+                        : question.task_type === "map"
+                          ? "Auf Karte finden"
+                          : question.task_type === "country"
+                            ? "Länder finden"
+                            : "Fragenliste")}
                   </span>
                   <h2 ref={questionHeading} tabIndex={-1}>
                     {question.prompt}
                   </h2>
+                  {question.flag && (
+                    <img
+                      className="quiz-flag"
+                      src={`${import.meta.env.BASE_URL}${question.flag}`}
+                      alt="Gesuchte Flagge"
+                    />
+                  )}
                   <p>
-                    {question.task_type === "country"
+                    {["country", "capital", "flag"].includes(question.task_type)
                       ? "Tippe auf das gesuchte Land."
-                      : question.task_type === "map"
+                      : ["map", "point_location", "geographic"].includes(
+                            question.task_type,
+                          )
                         ? "Wähle die gesuchte Fläche oder den gesuchten Punkt."
                         : question.answer_style === "typed"
                           ? "Gib die richtige Antwort ein."
@@ -741,11 +776,16 @@ export default function App() {
                       </strong>
                       <p>
                         {question.response.correct
-                          ? question.answer_style === "typed"
+                          ? question.answer_style === "typed" ||
+                            (question.topic && question.topic !== "country")
                             ? `Die richtige Antwort: ${question.response.answer_label}`
                             : "Die Antwort ist gespeichert."
                           : `Die richtige Antwort: ${question.response.answer_label}`}
                       </p>
+                      {question.response.description && (
+                        <p>{question.response.description}</p>
+                      )}
+                      <GeoDetails details={question.response.details} />
                       <ReadingLink url={question.response.wikipedia_url} />
                     </div>
                     <button
@@ -762,7 +802,8 @@ export default function App() {
               </div>
               <div
                 className={
-                  question.task_type === "country" && question.response
+                  ["country", "capital", "flag"].includes(question.task_type) &&
+                  question.response
                     ? "map-explorer"
                     : undefined
                 }
@@ -777,12 +818,13 @@ export default function App() {
                   onAnswer={(code) => void submit(code)}
                   onExplore={setExplored}
                 />
-                {question.task_type === "country" && question.response && (
-                  <CountryInfo
-                    country={exploredCountry}
-                    onClose={() => setExplored("")}
-                  />
-                )}
+                {["country", "capital", "flag"].includes(question.task_type) &&
+                  question.response && (
+                    <CountryInfo
+                      country={exploredCountry}
+                      onClose={() => setExplored("")}
+                    />
+                  )}
               </div>
               {answerError && (
                 <div className="error" role="alert">
@@ -857,7 +899,17 @@ export default function App() {
             </>
           )}
           {tab === "manage" &&
-            (editor ? (
+            (geoImport ? (
+              <GeoImport
+                data={geoImport}
+                onCancel={() => setGeoImport(null)}
+                onMapped={(document) => {
+                  setGeoImport(null);
+                  setGeoDocument(document);
+                  setEditor("new");
+                }}
+              />
+            ) : editor ? (
               <section className="panel">
                 <h2>
                   {editor === "new" ? "Neue Fragenliste" : "Liste bearbeiten"}
@@ -865,9 +917,14 @@ export default function App() {
                 <Editor
                   key={editor === "new" ? "new" : editor.id}
                   collection={editor === "new" ? undefined : editor}
-                  onCancel={() => setEditor(null)}
+                  initialDocument={geoDocument}
+                  onCancel={() => {
+                    setEditor(null);
+                    setGeoDocument(undefined);
+                  }}
                   onSaved={() => {
                     setEditor(null);
+                    setGeoDocument(undefined);
                     setSession(null);
                     setNotice("Liste gespeichert.");
                     void refresh();
@@ -877,7 +934,13 @@ export default function App() {
             ) : (
               <>
                 <div className="manage-toolbar">
-                  <button className="primary" onClick={() => setEditor("new")}>
+                  <button
+                    className="primary"
+                    onClick={() => {
+                      setGeoDocument(undefined);
+                      setEditor("new");
+                    }}
+                  >
                     + Neue Liste
                   </button>
                   <button onClick={() => setImportOpen(!importOpen)}>
@@ -888,6 +951,18 @@ export default function App() {
                     download
                   >
                     Beispiel-JSON herunterladen
+                  </a>
+                  <a
+                    href={`${import.meta.env.BASE_URL}examples/geographic-collection.json`}
+                    download
+                  >
+                    GeoJSON-Listen-Beispiel herunterladen
+                  </a>
+                  <a
+                    href={`${import.meta.env.BASE_URL}examples/point-collection.json`}
+                    download
+                  >
+                    Ortslisten-Beispiel herunterladen
                   </a>
                   <a
                     href={`${import.meta.env.BASE_URL}examples/map-collection.json`}
@@ -968,7 +1043,13 @@ export default function App() {
                     {ownCollections.map((c) => (
                       <article className="collection-card" key={c.id}>
                         <CoverImage key={c.cover_image} src={c.cover_image} />
-                        <span className="eyebrow">Fragenliste</span>
+                        <span className="eyebrow">
+                          {c.task_type === "geographic"
+                            ? c.origin
+                              ? "Gebündelte geografische Liste"
+                              : "Geografische Liste"
+                            : "Fragenliste"}
+                        </span>
                         <h2>{c.title}</h2>
                         <p>
                           {c.items.length} Fragen ·{" "}
@@ -985,7 +1066,11 @@ export default function App() {
                           >
                             Lernen
                           </button>
-                          {c.task_type === "multiple_choice" && (
+                          {[
+                            "multiple_choice",
+                            "point_location",
+                            "geographic",
+                          ].includes(c.task_type) && (
                             <button onClick={() => setEditor(c)}>
                               Bearbeiten
                             </button>
@@ -996,11 +1081,22 @@ export default function App() {
                           <button onClick={() => void exportList(c)}>
                             Exportieren
                           </button>
+                          {c.task_type === "geographic" && (
+                            <GeoCollectionTools
+                              collection={c}
+                              onUpdated={() => {
+                                setSession(null);
+                                void refresh();
+                              }}
+                            />
+                          )}
                           <button
                             className="text-button danger"
                             onClick={() => setDeleteId(c.id)}
                           >
-                            Löschen
+                            {c.task_type === "geographic"
+                              ? "Archivieren"
+                              : "Löschen"}
                           </button>
                         </div>
                         {c.task_type === "map" && (
@@ -1013,13 +1109,18 @@ export default function App() {
                           <div className="notice">
                             <p>
                               „{c.title}“ und ihre aktiven Wiederholungen
-                              löschen? Die bisherige Statistik bleibt erhalten.
+                              {c.task_type === "geographic"
+                                ? "archivieren?"
+                                : "löschen?"}{" "}
+                              Die bisherige Statistik bleibt erhalten.
                             </p>
                             <button
                               disabled={busy}
                               onClick={() => void remove(c.id)}
                             >
-                              Jetzt löschen
+                              {c.task_type === "geographic"
+                                ? "Jetzt archivieren"
+                                : "Jetzt löschen"}
                             </button>
                             <button onClick={() => setDeleteId(null)}>
                               Abbrechen
@@ -1042,6 +1143,7 @@ export default function App() {
                     </button>
                   </section>
                 )}
+                <ArchivedGeography onUpdated={() => void refresh()} />
                 <section className="explanation">
                   <span>✦</span>
                   <div>

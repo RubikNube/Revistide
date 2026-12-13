@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "task_type": "point_location",
+  "title": "Sehenswürdigkeiten",
+  "items": [
+    {
+      "id": "eiffelturm",
+      "name": "Eiffelturm",
+      "latitude": 48.8584,
+      "longitude": 2.2945,
+      "continent": "Europa",
+      "description": "Der Eiffelturm steht in Paris.",
+      "wikipedia_url": "https://de.wikipedia.org/wiki/Eiffelturm"
+    },
+    {
+      "id": "freiheitsstatue",
+      "name": "Freiheitsstatue",
+      "latitude": 40.6892,
+      "longitude": -74.0445,
+      "continent": "Nordamerika"
+    }
+  ]
+}

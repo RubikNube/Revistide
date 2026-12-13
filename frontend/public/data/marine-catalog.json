@@ -1,0 +1,2240 @@
+[
+  {
+    "code": "marine-pacific",
+    "name": "Pazifischer Ozean",
+    "kind": "ocean",
+    "sourceFeatureIds": [
+      1159115079,
+      1159115099
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Pazifischer_Ozean",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Pazifischer_Ozean",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -140,
+      20
+    ],
+    "fact": "Ein Teil des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159116643,
+      1159116679,
+      1159117203,
+      1159117409,
+      1159117489,
+      1159117867,
+      1159117901,
+      1159118133,
+      1159118151,
+      1159118589,
+      1159118817,
+      1159119343,
+      1159119367,
+      1159119383,
+      1159119407,
+      1159119435,
+      1159119901,
+      1159119915,
+      1159119925,
+      1159120235,
+      1159120441,
+      1159120451,
+      1159120473,
+      1159120685,
+      1159120705,
+      1159115729
+    ]
+  },
+  {
+    "code": "marine-atlantic",
+    "name": "Atlantischer Ozean",
+    "kind": "ocean",
+    "sourceFeatureIds": [
+      1159115057,
+      1159115149
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Atlantischer_Ozean",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Atlantischer_Ozean",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -35,
+      25
+    ],
+    "fact": "Ein Teil des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159116797,
+      1159116815,
+      1159117021,
+      1159117043,
+      1159117077,
+      1159117445,
+      1159117463,
+      1159117475,
+      1159117597,
+      1159118573,
+      1159118629,
+      1159118925,
+      1159119037,
+      1159119247,
+      1159119271,
+      1159119293,
+      1159119313,
+      1159119327,
+      1159120537,
+      1159120555,
+      1159120573,
+      1159120591,
+      1159115891
+    ]
+  },
+  {
+    "code": "marine-indian",
+    "name": "Indischer Ozean",
+    "kind": "ocean",
+    "sourceFeatureIds": [
+      1159115123
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Indischer_Ozean",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Indischer_Ozean",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      75,
+      -20
+    ],
+    "fact": "Ein Teil des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117955,
+      1159118321,
+      1159118761,
+      1159120135
+    ]
+  },
+  {
+    "code": "marine-arctic",
+    "name": "Arktischer Ozean",
+    "kind": "ocean",
+    "sourceFeatureIds": [
+      1159115017
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Arktischer_Ozean",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Arktischer_Ozean",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      0,
+      84
+    ],
+    "fact": "Ein Teil des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159116661,
+      1159119625,
+      1159120519,
+      1159118085,
+      1159119669,
+      1159119727,
+      1159119689
+    ]
+  },
+  {
+    "code": "marine-southern",
+    "name": "Südlicher Ozean",
+    "kind": "ocean",
+    "sourceFeatureIds": [
+      1159115037
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/S%C3%BCdlicher_Ozean",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/S%C3%BCdlicher_Ozean",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      80,
+      -65
+    ],
+    "fact": "Ein Teil des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117561,
+      1159118669,
+      1159118705,
+      1159118743,
+      1159115811,
+      1159116269
+    ]
+  },
+  {
+    "code": "marine-mediterranean",
+    "name": "Mittelmeer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115321
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mittelmeer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Mittelmeer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      18,
+      35
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159116571,
+      1159117973,
+      1159118407,
+      1159117067
+    ]
+  },
+  {
+    "code": "marine-north-sea",
+    "name": "Nordsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115879
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Nordsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Nordsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      3,
+      56
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159118943
+    ]
+  },
+  {
+    "code": "marine-baltic",
+    "name": "Ostsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115831
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ostsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Ostsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      19,
+      57
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159118365,
+      1159120609,
+      1159120643,
+      1159120631
+    ]
+  },
+  {
+    "code": "marine-black-sea",
+    "name": "Schwarzes Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115171
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Schwarzes_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Schwarzes_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      34,
+      43
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden."
+  },
+  {
+    "code": "marine-red-sea",
+    "name": "Rotes Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115521
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Rotes_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Rotes_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      38,
+      20
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159119103,
+      1159119199
+    ]
+  },
+  {
+    "code": "marine-caribbean",
+    "name": "Karibisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115379
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Karibisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Karibisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -75,
+      15
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159117301,
+      1159118877
+    ]
+  },
+  {
+    "code": "marine-arabian",
+    "name": "Arabisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115343
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Arabisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Arabisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      65,
+      15
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159117185,
+      1159117827,
+      1159118175
+    ]
+  },
+  {
+    "code": "marine-south-china",
+    "name": "Südchinesisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115273
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/S%C3%BCdchinesisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/S%C3%BCdchinesisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      114,
+      15
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159118261
+    ]
+  },
+  {
+    "code": "marine-east-china",
+    "name": "Ostchinesisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116027
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ostchinesisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Ostchinesisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      125,
+      28
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159118783
+    ]
+  },
+  {
+    "code": "marine-japan",
+    "name": "Japanisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115305
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Japanisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Japanisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      135,
+      40
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159117919,
+      1159117937,
+      1159118231,
+      1159118247
+    ]
+  },
+  {
+    "code": "marine-bering",
+    "name": "Beringmeer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159117319
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Beringmeer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Beringmeer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -175,
+      57
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159116991,
+      1159118005,
+      1159118803,
+      1159119417,
+      1159120779
+    ]
+  },
+  {
+    "code": "marine-okhotsk",
+    "name": "Ochotskisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115541
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ochotskisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Ochotskisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      150,
+      55
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159117159,
+      1159117883,
+      1159118989
+    ]
+  },
+  {
+    "code": "marine-coral",
+    "name": "Korallenmeer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115219
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Korallenmeer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Korallenmeer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      155,
+      -20
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": [
+      1159117285,
+      1159118329
+    ]
+  },
+  {
+    "code": "marine-tasman",
+    "name": "Tasmansee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115233
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tasmansee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Tasmansee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      160,
+      -37
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden.",
+    "coverageFeatureIds": []
+  },
+  {
+    "code": "marine-weddell",
+    "name": "Weddellmeer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115579
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Weddellmeer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Weddellmeer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -39.970070051859906,
+      -74.8304189
+    ],
+    "fact": "Dieses Meer ist mit dem Weltmeer verbunden."
+  },
+  {
+    "code": "marine-philippine-sea",
+    "name": "Philippinensee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115197
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Philippinensee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Philippinensee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      133.88325236995996,
+      15.622530000000001
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159120091,
+      1159120271
+    ]
+  },
+  {
+    "code": "marine-bay-of-bengal",
+    "name": "Golf von Bengalen",
+    "kind": "bay",
+    "sourceFeatureIds": [
+      1159115253
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Bengalen",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Bengalen",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      86.59558046798753,
+      14.556631
+    ],
+    "fact": "Eine Bucht des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117845
+    ]
+  },
+  {
+    "code": "marine-beaufort-sea",
+    "name": "Beaufortsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115359
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Beaufortsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Beaufortsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -141.64051712904893,
+      71.359004
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117223,
+      1159117247,
+      1159117391,
+      1159117427,
+      1159117989,
+      1159119511,
+      1159119523,
+      1159119555,
+      1159119565,
+      1159119583,
+      1159119599,
+      1159119635,
+      1159119663,
+      1159119707
+    ]
+  },
+  {
+    "code": "marine-gulf-of-mexico",
+    "name": "Golf von Mexiko",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159115399
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Mexiko",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Mexiko",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -88.84224212140975,
+      24.757739800000003
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht.",
+    "coverageFeatureIds": [
+      1159116625
+    ]
+  },
+  {
+    "code": "marine-labrador-sea",
+    "name": "Labradorsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115419
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Labradorsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Labradorsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -54.18144397917639,
+      56.463732099999994
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117665,
+      1159118511
+    ]
+  },
+  {
+    "code": "marine-hudson-bay",
+    "name": "Hudson Bay",
+    "kind": "bay",
+    "sourceFeatureIds": [
+      1159115441
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Hudson_Bay",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Hudson_Bay",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -86.15286634259749,
+      60.361561
+    ],
+    "fact": "Eine Bucht des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159119745
+    ]
+  },
+  {
+    "code": "marine-baffin-bay",
+    "name": "Baffin Bay",
+    "kind": "bay",
+    "sourceFeatureIds": [
+      1159115483
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Baffin_Bay",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Baffin_Bay",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -66.4151327735838,
+      73.410915
+    ],
+    "fact": "Eine Bucht des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159116999,
+      1159118099,
+      1159119761,
+      1159119777,
+      1159119795,
+      1159119813,
+      1159119849,
+      1159120493
+    ]
+  },
+  {
+    "code": "marine-gulf-of-alaska",
+    "name": "Golf von Alaska",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159115503
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Alaska",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Alaska",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -145.63562856614868,
+      58.6827283
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht.",
+    "coverageFeatureIds": [
+      1159116967,
+      1159118537
+    ]
+  },
+  {
+    "code": "marine-persian-gulf",
+    "name": "Persischer Golf",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159115597
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Persischer_Golf",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Persischer_Golf",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      53.76557641556512,
+      25.932817800000002
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht."
+  },
+  {
+    "code": "marine-celebes-sea",
+    "name": "Celebessee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115635
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Celebessee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Celebessee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      121.46502745830017,
+      3.6358403999999998
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-sulu-sea",
+    "name": "Sulusee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115655
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sulusee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Sulusee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      120.01698078449678,
+      8.168586600000001
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-norwegian-sea",
+    "name": "Europäisches Nordmeer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115675
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Europ%C3%A4isches_Nordmeer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Europ%C3%A4isches_Nordmeer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      10.406164976829952,
+      71.7733147
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117697,
+      1159117781,
+      1159117797
+    ]
+  },
+  {
+    "code": "marine-greenland-sea",
+    "name": "Grönlandsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115695
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Gr%C3%B6nlandsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Gr%C3%B6nlandsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -3.3336476309005,
+      77.8750224
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159119013
+    ]
+  },
+  {
+    "code": "marine-banda-sea",
+    "name": "Bandasee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115717
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bandasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Bandasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      126.48293714809961,
+      -6.3876768
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159120147
+    ]
+  },
+  {
+    "code": "marine-bay-of-biscay",
+    "name": "Biskaya",
+    "kind": "bay",
+    "sourceFeatureIds": [
+      1159115749
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Biskaya",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Biskaya",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -4.3535315315645065,
+      44.8668303
+    ],
+    "fact": "Eine Bucht des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-mozambique-channel",
+    "name": "Straße von Mosambik",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159115771
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Stra%C3%9Fe_von_Mosambik",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Stra%C3%9Fe_von_Mosambik",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      39.52500146908588,
+      -20.207438
+    ],
+    "fact": "Diese Meeresstraße verbindet angrenzende Meeresgebiete.",
+    "coverageFeatureIds": [
+      1159118905
+    ]
+  },
+  {
+    "code": "marine-gulf-of-guinea",
+    "name": "Golf von Guinea",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159115791
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Guinea",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Guinea",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      0.7854664944132272,
+      3.8542973000000003
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht.",
+    "coverageFeatureIds": [
+      1159118475,
+      1159118493
+    ]
+  },
+  {
+    "code": "marine-barents-sea",
+    "name": "Barentssee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115861
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Barentssee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Barentssee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      45.70254476542007,
+      77.3434729
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117683
+    ]
+  },
+  {
+    "code": "marine-inner-seas",
+    "name": "Hebridensee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115921
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Schottische_See",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Schottische_See",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -6.696704521418703,
+      56.1759616
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-irish-sea",
+    "name": "Irische See",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115935
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Irische_See",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Irische_See",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -5.244435,
+      52.712544
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": []
+  },
+  {
+    "code": "marine-java-sea",
+    "name": "Javasee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115959
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Javasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Javasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      107.127871,
+      -3.779424
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": []
+  },
+  {
+    "code": "marine-andaman-sea",
+    "name": "Andamanensee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115987
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Andamanensee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Andamanensee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      95.45955105405511,
+      11.040592499999999
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159118975
+    ]
+  },
+  {
+    "code": "marine-yellow-sea",
+    "name": "Gelbes Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115999
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Gelbes_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Gelbes_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      122.84932099471536,
+      35.1793776
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-chukchi-sea",
+    "name": "Tschuktschensee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116037
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tschuktschensee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Tschuktschensee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -171.5114395296369,
+      69.6844237
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159118029
+    ]
+  },
+  {
+    "code": "marine-bahia-de-campeche",
+    "name": "Bahía de Campeche",
+    "kind": "bay",
+    "sourceFeatureIds": [
+      1159116059
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bah%C3%ADa_de_Campeche",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Bah%C3%ADa_de_Campeche",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -93.5842600148789,
+      20.1564266
+    ],
+    "fact": "Eine Bucht des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-arafura-sea",
+    "name": "Arafurasee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116081
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Arafurasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Arafurasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      136.32350767228797,
+      -9.6180329
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": []
+  },
+  {
+    "code": "marine-timor-sea",
+    "name": "Timorsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116101
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Timorsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Timorsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      127.3842953915966,
+      -10.987313499999999
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159118959
+    ]
+  },
+  {
+    "code": "marine-gulf-of-thailand",
+    "name": "Golf von Thailand",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116123
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Thailand",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Thailand",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      102.07249070421108,
+      9.863197
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht."
+  },
+  {
+    "code": "marine-laccadive-sea",
+    "name": "Lakkadivensee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116143
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lakkadivensee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Lakkadivensee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      75.96979346985162,
+      6.937949
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117135
+    ]
+  },
+  {
+    "code": "marine-bellingshausen-sea",
+    "name": "Bellingshausen-See",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116169
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bellingshausen-See",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Bellingshausen-See",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -85.55687614232305,
+      -72.3820056
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117543,
+      1159119885,
+      1159118651
+    ]
+  },
+  {
+    "code": "marine-amundsen-sea",
+    "name": "Amundsensee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116181
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Amundsensee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Amundsensee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -107.66460592856592,
+      -74.0570194
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159119867
+    ]
+  },
+  {
+    "code": "marine-davis-strait",
+    "name": "Davisstraße",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159116205
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Davisstra%C3%9Fe",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Davisstra%C3%9Fe",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -57.84871194427117,
+      63.1076187
+    ],
+    "fact": "Diese Meeresstraße verbindet angrenzende Meeresgebiete.",
+    "coverageFeatureIds": [
+      1159117615,
+      1159117651
+    ]
+  },
+  {
+    "code": "marine-kara-sea",
+    "name": "Karasee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116231
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Karasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Karasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      84.470234011486,
+      77.390721
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117755,
+      1159117771,
+      1159119119,
+      1159119141,
+      1159120015
+    ]
+  },
+  {
+    "code": "marine-laptev-sea",
+    "name": "Laptewsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116253
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Laptewsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Laptewsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      118.83916902938127,
+      77.057292
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159118193,
+      1159118351,
+      1159119075
+    ]
+  },
+  {
+    "code": "marine-great-australian-bight",
+    "name": "Große Australische Bucht",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116315
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Gro%C3%9Fe_Australische_Bucht",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Gro%C3%9Fe_Australische_Bucht",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      126.94441946369857,
+      -35.072282300000005
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht.",
+    "coverageFeatureIds": [
+      1159118871
+    ]
+  },
+  {
+    "code": "marine-gulf-of-aden",
+    "name": "Golf von Aden",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116333
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Aden",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Aden",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      47.31453840493299,
+      12.3420118
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht.",
+    "coverageFeatureIds": [
+      1159118853
+    ]
+  },
+  {
+    "code": "marine-gulf-of-oman",
+    "name": "Golf von Oman",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116359
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Oman",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Oman",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      58.82495315139769,
+      25.1334121
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht."
+  },
+  {
+    "code": "marine-tyrrhenian-sea",
+    "name": "Tyrrhenisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116377
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tyrrhenisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Tyrrhenisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      12.750790314118584,
+      39.638603700000004
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-white-sea",
+    "name": "Weißes Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116395
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Wei%C3%9Fes_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Wei%C3%9Fes_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      37.553664875578676,
+      65.75725820000001
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-sea-of-azov",
+    "name": "Asowsches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116409
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Asowsches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Asowsches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      36.50760702832454,
+      46.072268199999996
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-james-bay",
+    "name": "James Bay",
+    "kind": "bay",
+    "sourceFeatureIds": [
+      1159116431
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/James_Bay",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/James_Bay",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -80.63254467083027,
+      53.6161744
+    ],
+    "fact": "Eine Bucht des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-gulf-of-carpentaria",
+    "name": "Golf von Carpentaria",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116451
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Carpentaria",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Carpentaria",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      138.5555846737156,
+      -14.965314
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht."
+  },
+  {
+    "code": "marine-golfo-de-california",
+    "name": "Golf von Kalifornien",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116479
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Kalifornien",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Kalifornien",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -110.35588516705278,
+      25.8560424
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht."
+  },
+  {
+    "code": "marine-hudson-strait",
+    "name": "Hudsonstraße",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159116501
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Hudsonstra%C3%9Fe",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Hudsonstra%C3%9Fe",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -75.5034541550047,
+      63.0139578
+    ],
+    "fact": "Diese Meeresstraße verbindet angrenzende Meeresgebiete.",
+    "coverageFeatureIds": [
+      1159117265,
+      1159117633,
+      1159118111
+    ]
+  },
+  {
+    "code": "marine-english-channel",
+    "name": "Ärmelkanal",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159116535
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/%C3%84rmelkanal",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/%C3%84rmelkanal",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -3.014483949677614,
+      49.791715499999995
+    ],
+    "fact": "Diese Meeresstraße verbindet angrenzende Meeresgebiete."
+  },
+  {
+    "code": "marine-gulf-of-honduras",
+    "name": "Golf von Honduras",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116553
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Honduras",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Honduras",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -88.0143179404887,
+      16.184506
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht."
+  },
+  {
+    "code": "marine-gulf-of-bothnia",
+    "name": "Bottnischer Meerbusen",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116589
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bottnischer_Meerbusen",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Bottnischer_Meerbusen",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      19.33300708968897,
+      61.5257282
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht.",
+    "coverageFeatureIds": []
+  },
+  {
+    "code": "marine-adriatic-sea",
+    "name": "Adriatisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116607
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Adriatisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Adriatisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      16.850837646874414,
+      42.154419600000004
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-ionian-sea",
+    "name": "Ionisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116697
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ionisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Ionisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      17.997710718972662,
+      37.6780413
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-molucca-sea",
+    "name": "Molukkensee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116731
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Molukkensee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Molukkensee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      125.58842306038372,
+      -0.006144200000000044
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-bismarck-sea",
+    "name": "Bismarcksee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116735
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bismarcksee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Bismarcksee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      147.13582018007116,
+      -3.2245883999999996
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-solomon-sea",
+    "name": "Salomonensee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116767
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Salomonensee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Salomonensee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      154.59324998414542,
+      -8.7734282
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-ceram-sea",
+    "name": "Seramsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116897
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Seramsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Seramsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      129.93747335772667,
+      -2.4277686999999997
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-inner-sea",
+    "name": "Seto-Inlandsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159116927
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Seto-Inlandsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Seto-Inlandsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      131.84331093818776,
+      33.832328000000004
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-balearic-sea",
+    "name": "Balearen-Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159117105
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Balearen-Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Balearen-Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      1.9288722248600607,
+      39.9808108
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-aegean-sea",
+    "name": "Ägäisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159117123
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/%C3%84g%C3%A4isches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/%C3%84g%C3%A4isches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      24.529574273296483,
+      39.6496707
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-bo-hai",
+    "name": "Golf von Bohai",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159117171
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Bohai",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Bohai",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      119.62405143674337,
+      39.0496325
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-east-siberian-sea",
+    "name": "Ostsibirische See",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159117337
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ostsibirische_See",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Ostsibirische_See",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      158.50318354226937,
+      73.004149
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159118213,
+      1159119047,
+      1159120055
+    ]
+  },
+  {
+    "code": "marine-lincoln-sea",
+    "name": "Lincolnsee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159117355
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lincolnsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Lincolnsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -56.462640064968554,
+      82.9354907
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159119831,
+      1159120501
+    ]
+  },
+  {
+    "code": "marine-kattegat",
+    "name": "Kattegat",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159117819
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kattegat",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Kattegat",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      11.458052954670723,
+      56.770633000000004
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-sea-of-crete",
+    "name": "Kretisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159118425
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kretisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Kretisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      23.990088,
+      36.165288
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-ligurian-sea",
+    "name": "Ligurisches Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159118439
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ligurisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Ligurisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      8.816651399529263,
+      43.8620412
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-alboran-sea",
+    "name": "Alborán-Meer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159118457
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Albor%C3%A1n-Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Albor%C3%A1n-Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -3.5849917899800365,
+      35.957986
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-davis-sea",
+    "name": "Davissee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159118715
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Davissee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Davissee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      98.55134917131545,
+      -64.8336752
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159118683
+    ]
+  },
+  {
+    "code": "marine-sea-of-marmara",
+    "name": "Marmarameer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159119181
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Marmarameer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Marmarameer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      28.507397076047976,
+      40.7764776
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159118835,
+      1159119155
+    ]
+  },
+  {
+    "code": "marine-bali-sea",
+    "name": "Balisee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120073
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Balisee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Balisee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      115.80692472692922,
+      -8.005712500000001
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-halmahera-sea",
+    "name": "Halmaherasee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120109
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Halmaherasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Halmaherasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      129.34906017731623,
+      -0.9573672000000001
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159120201,
+      1159120217
+    ]
+  },
+  {
+    "code": "marine-flores-sea",
+    "name": "Floressee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120167
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Floressee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Floressee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      119.70493315372076,
+      -7.8589848
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-sibuyan-sea",
+    "name": "Sibuyan-See",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120183
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sibuyan-See",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Sibuyan-See",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      122.43520928948732,
+      12.722033
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159120315,
+      1159120353
+    ]
+  },
+  {
+    "code": "marine-bohol-sea",
+    "name": "Mindanaosee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120253
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mindanaosee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Mindanaosee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      124.40606982174847,
+      9.2144302
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159120289,
+      1159120309
+    ]
+  },
+  {
+    "code": "marine-samar-sea",
+    "name": "Samar-See",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120335
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Samar-See",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Samar-See",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      124.353234,
+      11.893019
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159120375
+    ]
+  },
+  {
+    "code": "marine-visayan-sea",
+    "name": "Visayas-See",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120401
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Visayas-See",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Visayas-See",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      123.551564,
+      11.623711
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-savu-sea",
+    "name": "Sawusee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120417
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sawusee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Sawusee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      121.68514102743096,
+      -9.0474374
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-sargasso-sea",
+    "name": "Sargassosee",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120667
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sargassosee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Sargassosee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -60.0418825,
+      27.532192
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-salish-sea",
+    "name": "Salish Sea",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159120759
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Salish_Sea",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Salish_Sea",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -123.9016182432308,
+      49.3949933
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres."
+  },
+  {
+    "code": "marine-ross-sea",
+    "name": "Rossmeer",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159115615
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Rossmeer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Rossmeer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      -163.02733000367368,
+      -75.9150044
+    ],
+    "fact": "Ein Nebenmeer des zusammenhängenden Weltmeeres.",
+    "coverageFeatureIds": [
+      1159117505,
+      1159117531,
+      1159117579
+    ]
+  },
+  {
+    "code": "marine-gulf-of-finland",
+    "name": "Finnischer Meerbusen",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116517
+    ],
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Finnischer_Meerbusen",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Finnischer_Meerbusen",
+    "coordinates": [
+      26.114362023244755,
+      59.874201
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht."
+  },
+  {
+    "code": "marine-gulf-of-saint-lawrence",
+    "name": "Sankt-Lorenz-Golf",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116715
+    ],
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Sankt-Lorenz-Golf",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sankt-Lorenz-Golf",
+    "coordinates": [
+      -62.70206736723084,
+      47.9643384
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht."
+  },
+  {
+    "code": "marine-gulf-of-tonkin",
+    "name": "Golf von Tonkin",
+    "kind": "gulf",
+    "sourceFeatureIds": [
+      1159116787
+    ],
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Golf_von_Tonkin",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Golf_von_Tonkin",
+    "coordinates": [
+      108.22867329875389,
+      20.3039652
+    ],
+    "fact": "Ein Golf ist eine größere Meeresbucht."
+  },
+  {
+    "code": "marine-skagerrak",
+    "name": "Skagerrak",
+    "kind": "sea",
+    "sourceFeatureIds": [
+      1159117723
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Skagerrak",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Skagerrak",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "coordinates": [
+      9,
+      58
+    ],
+    "fact": "Das Skagerrak verbindet die Nordsee mit dem Kattegat."
+  },
+  {
+    "code": "marine-malacca-strait",
+    "name": "Straße von Malakka",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159116835
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Straße_von_Malakka",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Straße_von_Malakka",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Zwischen Sumatra und der Malaiischen Halbinsel liegt diese wichtige Meeresstraße."
+  },
+  {
+    "code": "marine-singapore-strait",
+    "name": "Straße von Singapur",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159116861
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Straße_von_Singapur",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Straße_von_Singapur",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Sie verbindet die Straße von Malakka mit dem Südchinesischen Meer.",
+    "coordinates": [
+      104.25,
+      1.3
+    ]
+  },
+  {
+    "code": "marine-makassar-strait",
+    "name": "Straße von Makassar",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159116881
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Straße_von_Makassar",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Straße_von_Makassar",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Zwischen Borneo und Sulawesi verbindet sie Celebessee und Javasee."
+  },
+  {
+    "code": "marine-taiwan-strait",
+    "name": "Taiwanstraße",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159116947
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Taiwanstraße",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Taiwanstraße",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Die Meerenge liegt zwischen der Insel Taiwan und dem chinesischen Festland."
+  },
+  {
+    "code": "marine-korea-strait",
+    "name": "Koreastraße",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159116907
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Koreastraße",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Koreastraße",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Sie verbindet das Ostchinesische Meer mit dem Japanischen Meer."
+  },
+  {
+    "code": "marine-bass-strait",
+    "name": "Bass-Straße",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159117373
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bass-Straße",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Bass-Straße",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Diese Meerenge trennt Tasmanien vom australischen Festland."
+  },
+  {
+    "code": "marine-cook-strait",
+    "name": "Cookstraße",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159118281
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Cookstraße",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Cookstraße",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Sie trennt die Nordinsel und die Südinsel Neuseelands."
+  },
+  {
+    "code": "marine-torres-strait",
+    "name": "Torresstraße",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159118303
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Torres-Straße",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Torres-Straße",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Die Meerenge liegt zwischen Australien und Neuguinea."
+  },
+  {
+    "code": "marine-magellan-strait",
+    "name": "Magellanstraße",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159118553
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Magellanstraße",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Magellanstraße",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Nördlich von Feuerland verbindet sie den Atlantischen und den Pazifischen Ozean.",
+    "coordinates": [
+      -70.8,
+      -53.5
+    ]
+  },
+  {
+    "code": "marine-denmark-strait",
+    "name": "Dänemarkstraße",
+    "kind": "strait",
+    "sourceFeatureIds": [
+      1159119235
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Dänemarkstraße",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Dänemarkstraße",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "fact": "Diese Meerenge liegt zwischen Grönland und Island."
+  }
+]

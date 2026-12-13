@@ -97,3 +97,32 @@ Textlisten (`task_type: "multiple_choice"`) unterstützen auf Sammlungsebene `an
 Sessionfragen enthalten `answer_style`. Bei `typed` sind `options` leer; die Lösung wird erst mit dem Feedback ausgeliefert. `selected` enthält den eingegebenen Text (1–500 Zeichen, nicht nur Leerraum). Der Server ignoriert Groß-/Kleinschreibung und zusätzlichen Leerraum. Ab fünf Buchstaben in beiden Antworten akzeptiert er einen eingefügten, fehlenden, ersetzten oder benachbart vertauschten Buchstaben. Satzzeichen und normalisierte Leerzeichen müssen übereinstimmen; bei Zahlen ist nur der normalisierte exakte Vergleich erlaubt. Feedback zeigt immer die gespeicherte Lösung.
 
 Bereits eine Textfrage genügt für eine Runde im Stil `typed`. Multiple Choice benötigt weiterhin mindestens zwei unterschiedliche Antworten. Wiederholungen speichern den ursprünglichen Antwortstil bis zum Abschluss ihres Lernzyklus. Spätere Quizantworten ändern diesen Stil nicht. Bestehende Text-Wiederholungen und gespeicherte Fragen ohne Stil verwenden Multiple Choice. Der Lernstand bleibt je Frage gemeinsam.
+
+
+## Welt-Themen und dynamische Orte
+
+`POST /sessions` akzeptiert optional `topic` für die eingebaute Sammlung `countries`: `country` (Standard), `capital`, `flag`, `population`, `river`, `mountain`, `marine`, `lake`, `city`, `mixed`. `mode` bleibt `quiz` oder `review`. Marine erzwingt die Region Welt. Sessions liefern `topic`; Fragen liefern ihr eigenes `topic`, auch in gemischten Runden und Wiederholungen. Sammlungen liefern `quiz_topics` mit `id`, `label` und `worldwide`.
+
+Ortslisten verwenden `task_type: "point_location"` und das [dokumentierte Importformat](CONTENT.md#punktbasierte-ortslisten). Die bestehenden Erstellungs-, Bearbeitungs-, Import-, Export- und Löschendpunkte unterstützen sie. Fragen enthalten eine versionierte Weltkartenreferenz und `point_features` mit `id`, `label`, `latitude`, `longitude` aller auswählbaren Orte des jeweiligen Themas. Diese Kandidaten sind im Rundensnapshot gespeichert. Antworten senden deren stabile lokale `id` als `selected`; Länderflächen sind hier keine gültige Antwort. Lösungen erscheinen erst in `response`, inklusive optionaler `description`.
+
+Flaggenfragen liefern zusätzlich den lokalen Assetpfad `flag`. Einwohnerfragen liefern vier numerische Antworttexte und zufällige Options-IDs. Kartenmetadaten können die optionale Auswahlstrategie `selection` (`shape`, `river`, `anchor`) angeben; bestehende Pakete bleiben kompatibel.
+
+
+## Ebenen für die Lernkarte
+
+`GET /learning/layers` liefert authentifiziert sechs eingebaute Geografieebenen und alle aktiven eigenen Ortslisten. Eine Ebene enthält `id`, `title`, `builtin`, `kind` (`country`, `map`, `point_location`), `selection` (`shape`, `river`, `anchor`), `features`, optional `color` und eine versionierte `map`-Referenz. Features enthalten `id`, `label` und verfügbare Beschreibungen, Wikipedia-Links oder geografische Koordinaten; Länder enthalten zusätzlich ihr `country`-Profil. Feature-IDs gelten innerhalb ihrer Ebene. Eigene Ebenen heißen `collection:{Sammlungs-ID}`. Der Katalog wird frisch geladen und enthält weder Quizfragen noch Lernstände. Abrufen und Erkunden schreiben keine Antworten oder Wiederholungen.
+
+
+## Geografische Sammlungen, Originale und Archiv
+
+Die bestehenden Erstellungs-, Bearbeitungs-, Import- und Exportendpunkte akzeptieren geografische Dokumente der Version 2; siehe [Format](CONTENT.md#editierbare-geografische-sammlungen-version-2). Version-1-Punktlisten und rohe GeoJSON-FeatureCollections werden beim Import konvertiert. `GET /collections` liefert geografische Features unter `items` und die Einstellungen unter `geography`. `builtin` kennzeichnet Herkunft; `editable` kennzeichnet die Bearbeitbarkeit. Nur `countries` ist geschützt. `origin` nennt bei gebündelten geografischen Listen die Originalkennung.
+
+- `GET /collections/{id}/baseline`: Originaldokument, Versionshash und Vorschau `changes: {added,changed,removed}`.
+- `POST /collections/{id}/restore`: Gebündeltes Original atomar wiederherstellen; nur für Listen mit Original.
+- `DELETE /collections/{id}`: Geografische Sammlung archivieren, aktuelle Fragen deaktivieren und offene Runden beenden. Wiederholungen und bisherige Antworten bleiben gespeichert.
+- `GET /collections/archived`: Archivierte geografische Listen.
+- `POST /collections/{id}/unarchive`: Bearbeiteten Stand wieder aktivieren.
+
+Geografische Fragen haben `task_type: "geographic"`, `topic_label` und `geo: {id,version}`. Die erwartete Feature-ID bleibt privat bis zur Antwort. `selected` ist die lokale Feature-ID; die erste gespeicherte Antwort zählt. Feedback kann `details` mit Beschriftung, Wert und Einheit enthalten.
+
+`GET /geography/{id}/{version}` liefert einen authentifizierten, unveränderlichen GeoJSON-Snapshot einschließlich Darstellungsdaten. Er verwendet `Cache-Control: private, max-age=31536000, immutable`. Alte Snapshots bleiben auch nach Bearbeitungen verfügbar. `/learning/layers` liefert für geografische Sammlungen dieselbe `geo`-Referenz und `geography`-Einstellungen; Geometrie wird erst bei Bedarf geladen. Lern- und Quizdarstellung verwenden dieselbe Projektions- und Auswahllogik. Layer-IDs und ursprüngliche Task-IDs der migrierten Themen bleiben stabil.

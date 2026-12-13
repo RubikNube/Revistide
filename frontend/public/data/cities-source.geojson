@@ -1,0 +1,821 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151603,
+        "NAME": "Cairo",
+        "NAME_DE": "Kairo",
+        "ISO_A2": "EG",
+        "WIKIDATAID": "Q85"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.248022,
+          30.051906
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151521,
+        "NAME": "Casablanca",
+        "NAME_DE": "Casablanca",
+        "ISO_A2": "MA",
+        "WIKIDATAID": "Q7903"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.618313,
+          33.601922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151591,
+        "NAME": "Lagos",
+        "NAME_DE": "Lagos",
+        "ISO_A2": "NG",
+        "WIKIDATAID": "Q8673"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.389585,
+          6.445208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151597,
+        "NAME": "Nairobi",
+        "NAME_DE": "Nairobi",
+        "ISO_A2": "KE",
+        "WIKIDATAID": "Q3870"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.814711,
+          -1.281401
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151583,
+        "NAME": "Cape Town",
+        "NAME_DE": "Kapstadt",
+        "ISO_A2": "ZA",
+        "WIKIDATAID": "Q5465"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.433042,
+          -33.918065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151515,
+        "NAME": "Johannesburg",
+        "NAME_DE": "Johannesburg",
+        "ISO_A2": "ZA",
+        "WIKIDATAID": "Q34647"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.028064,
+          -26.168099
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151549,
+        "NAME": "Addis Ababa",
+        "NAME_DE": "Addis Abeba",
+        "ISO_A2": "ET",
+        "WIKIDATAID": "Q3624"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.698059,
+          9.035256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151513,
+        "NAME": "Dakar",
+        "NAME_DE": "Dakar",
+        "ISO_A2": "SN",
+        "WIKIDATAID": "Q3718"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.475076,
+          14.717778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151609,
+        "NAME": "Tokyo",
+        "NAME_DE": "Tokio",
+        "ISO_A2": "JP",
+        "WIKIDATAID": "Q1490"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.749462,
+          35.686963
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151595,
+        "NAME": "Beijing",
+        "NAME_DE": "Peking",
+        "ISO_A2": "CN",
+        "WIKIDATAID": "Q956"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.394201,
+          39.90172
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151605,
+        "NAME": "Shanghai",
+        "NAME_DE": "Shanghai",
+        "ISO_A2": "CN",
+        "WIKIDATAID": "Q8686"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.434559,
+          31.218398
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151611,
+        "NAME": "Mumbai",
+        "NAME_DE": "Mumbai",
+        "ISO_A2": "IN",
+        "WIKIDATAID": "Q1156"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.875839,
+          19.068408
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151509,
+        "NAME": "Bangkok",
+        "NAME_DE": "Bangkok",
+        "ISO_A2": "TH",
+        "WIKIDATAID": "Q1861"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.514699,
+          13.751945
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151627,
+        "NAME": "Singapore",
+        "NAME_DE": "Singapur",
+        "ISO_A2": "SG",
+        "WIKIDATAID": "Q334"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.853875,
+          1.294979
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151497,
+        "NAME": "Dubai",
+        "NAME_DE": "Dubai",
+        "ISO_A2": "AE",
+        "WIKIDATAID": "Q612"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.286946,
+          25.214912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151579,
+        "NAME": "Istanbul",
+        "NAME_DE": "Istanbul",
+        "ISO_A2": "TR",
+        "WIKIDATAID": "Q406"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.974277,
+          41.017602
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151577,
+        "NAME": "London",
+        "NAME_DE": "London",
+        "ISO_A2": "GB",
+        "WIKIDATAID": "Q84"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.118668,
+          51.501941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151613,
+        "NAME": "Paris",
+        "NAME_DE": "Paris",
+        "ISO_A2": "FR",
+        "WIKIDATAID": "Q90"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.352992,
+          48.858092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151529,
+        "NAME": "Berlin",
+        "NAME_DE": "Berlin",
+        "ISO_A2": "DE",
+        "WIKIDATAID": "Q64"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.399603,
+          52.523764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151593,
+        "NAME": "Rome",
+        "NAME_DE": "Rom",
+        "ISO_A2": "IT",
+        "WIKIDATAID": "Q220"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.481313,
+          41.897902
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151503,
+        "NAME": "Madrid",
+        "NAME_DE": "Madrid",
+        "ISO_A2": "ES",
+        "WIKIDATAID": "Q2807"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.685297,
+          40.401972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151261,
+        "NAME": "Barcelona",
+        "NAME_DE": "Barcelona",
+        "ISO_A2": "ES",
+        "WIKIDATAID": "Q1492"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.181424,
+          41.385245
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151519,
+        "NAME": "Amsterdam",
+        "NAME_DE": "Amsterdam",
+        "ISO_A2": "NL",
+        "WIKIDATAID": "Q727"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.914694,
+          52.351914
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151585,
+        "NAME": "Moscow",
+        "NAME_DE": "Moskau",
+        "ISO_A2": "RU",
+        "WIKIDATAID": "Q649"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.613577,
+          55.75411
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151575,
+        "NAME": "New York",
+        "NAME_DE": "New York City",
+        "ISO_A2": "US",
+        "WIKIDATAID": "Q60"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.995718,
+          40.721562
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151569,
+        "NAME": "Los Angeles",
+        "NAME_DE": "Los Angeles",
+        "ISO_A2": "US",
+        "WIKIDATAID": "Q65"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.231986,
+          34.049219
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151479,
+        "NAME": "San Francisco",
+        "NAME_DE": "San Francisco",
+        "ISO_A2": "US",
+        "WIKIDATAID": "Q62"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3996,
+          37.784263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151491,
+        "NAME": "Chicago",
+        "NAME_DE": "Chicago",
+        "ISO_A2": "US",
+        "WIKIDATAID": "Q1297"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.635237,
+          41.847961
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151557,
+        "NAME": "Toronto",
+        "NAME_DE": "Toronto",
+        "ISO_A2": "CA",
+        "WIKIDATAID": "Q172"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.389459,
+          43.664645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151555,
+        "NAME": "Vancouver",
+        "NAME_DE": "Vancouver",
+        "ISO_A2": "CA",
+        "WIKIDATAID": "Q24639"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.12359,
+          49.275362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151587,
+        "NAME": "Mexico City",
+        "NAME_DE": "Mexiko-Stadt",
+        "ISO_A2": "MX",
+        "WIKIDATAID": "Q1489"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.132934,
+          19.444388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151347,
+        "NAME": "Havana",
+        "NAME_DE": "Havanna",
+        "ISO_A2": "CU",
+        "WIKIDATAID": "Q1563"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.366128,
+          23.133905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151619,
+        "NAME": "Rio de Janeiro",
+        "NAME_DE": "Rio de Janeiro",
+        "ISO_A2": "BR",
+        "WIKIDATAID": "Q8678"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.212117,
+          -22.907308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151621,
+        "NAME": "São Paulo",
+        "NAME_DE": "São Paulo",
+        "ISO_A2": "BR",
+        "WIKIDATAID": "Q174"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.626966,
+          -23.556734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151559,
+        "NAME": "Buenos Aires",
+        "NAME_DE": "Buenos Aires",
+        "ISO_A2": "AR",
+        "WIKIDATAID": "Q1486"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.432513,
+          -34.610715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151511,
+        "NAME": "Lima",
+        "NAME_DE": "Lima",
+        "ISO_A2": "PE",
+        "WIKIDATAID": "Q2868"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.052008,
+          -12.046067
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151615,
+        "NAME": "Santiago",
+        "NAME_DE": "Santiago de Chile",
+        "ISO_A2": "CL",
+        "WIKIDATAID": "Q2887"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.650504,
+          -33.440205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151601,
+        "NAME": "Bogota",
+        "NAME_DE": "Bogotá",
+        "ISO_A2": "CO",
+        "WIKIDATAID": "Q2841"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.08529,
+          4.598369
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159150847,
+        "NAME": "Quito",
+        "NAME_DE": "Quito",
+        "ISO_A2": "EC",
+        "WIKIDATAID": "Q2900"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.501997,
+          -0.213042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159150469,
+        "NAME": "Montevideo",
+        "NAME_DE": "Montevideo",
+        "ISO_A2": "UY",
+        "WIKIDATAID": "Q1335"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -56.186823,
+          -34.905376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151623,
+        "NAME": "Sydney",
+        "NAME_DE": "Sydney",
+        "ISO_A2": "AU",
+        "WIKIDATAID": "Q3130"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.212548,
+          -33.871373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151565,
+        "NAME": "Melbourne",
+        "NAME_DE": "Melbourne",
+        "ISO_A2": "AU",
+        "WIKIDATAID": "Q3141"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.97307,
+          -37.818086
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151169,
+        "NAME": "Brisbane",
+        "NAME_DE": "Brisbane",
+        "ISO_A2": "AU",
+        "WIKIDATAID": "Q34932"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.033147,
+          -27.453085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151475,
+        "NAME": "Perth",
+        "NAME_DE": "Perth",
+        "ISO_A2": "AU",
+        "WIKIDATAID": "Q3183"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.838053,
+          -31.953069
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151703,
+        "NAME": "Auckland",
+        "NAME_DE": "Auckland",
+        "ISO_A2": "NZ",
+        "WIKIDATAID": "Q37100"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.763027,
+          -36.848055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159151699,
+        "NAME": "Wellington",
+        "NAME_DE": "Wellington",
+        "ISO_A2": "NZ",
+        "WIKIDATAID": "Q23661"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.777201,
+          -41.292068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159150917,
+        "NAME": "Suva",
+        "NAME_DE": "Suva",
+        "ISO_A2": "FJ",
+        "WIKIDATAID": "Q38807"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          178.441707,
+          -18.133016
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NE_ID": 1159150663,
+        "NAME": "Port Moresby",
+        "NAME_DE": "Port Moresby",
+        "ISO_A2": "PG",
+        "WIKIDATAID": "Q36526"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          147.192504,
+          -9.464708
+        ]
+      }
+    }
+  ]
+}

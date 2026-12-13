@@ -26,6 +26,8 @@ pub struct Definition {
     pub title: String,
     pub features: Vec<Feature>,
     pub viewports: BTreeMap<String, Bounds>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub selection: Option<String>,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct Map {
@@ -132,6 +134,21 @@ static MAPS: LazyLock<Vec<Map>> = LazyLock::new(|| {
             include_str!("../data/maps/world.svg"),
         )
         .expect("valid bundled world map"),
+        Map::new(
+            include_str!("../data/maps/world-river.json"),
+            include_str!("../data/maps/world-river.svg"),
+        )
+        .expect("valid feature map"),
+        Map::new(
+            include_str!("../data/maps/world-marine.json"),
+            include_str!("../data/maps/world-marine.svg"),
+        )
+        .expect("valid feature map"),
+        Map::new(
+            include_str!("../data/maps/world-lake.json"),
+            include_str!("../data/maps/world-lake.svg"),
+        )
+        .expect("valid feature map"),
     ]
 });
 pub fn all() -> &'static [Map] {

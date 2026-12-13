@@ -1,5 +1,8 @@
 import { useState } from "react";
 import CoverInput from "./CoverInput";
+import PointEditor from "./PointEditor";
+import GeoEditor from "./GeoEditor";
+import type { GeoDocument } from "../types";
 import { api } from "../api";
 import type { AnswerStyle, Collection, CollectionInput, Item } from "../types";
 const newItem = (): Item => ({
@@ -7,7 +10,7 @@ const newItem = (): Item => ({
   question: "",
   answer: "",
 });
-export default function Editor({
+function TextEditor({
   collection,
   onSaved,
   onCancel,
@@ -171,5 +174,44 @@ export default function Editor({
         </button>
       </div>
     </form>
+  );
+}
+
+export default function Editor(props: {
+  collection?: Collection;
+  initialDocument?: GeoDocument;
+  onSaved: () => void;
+  onCancel: () => void;
+}) {
+  const [kind, setKind] = useState(
+    props.initialDocument
+      ? "geographic"
+      : props.collection?.task_type || "multiple_choice",
+  );
+  return (
+    <>
+      {!props.collection && !props.initialDocument && (
+        <label>
+          Listenart
+          <select
+            value={kind}
+            onChange={(event) => setKind(event.target.value)}
+          >
+            <option value="multiple_choice">Textfragen</option>
+            <option value="point_location">Orte auf der Karte</option>
+            <option value="geographic">
+              Geografische Liste (Punkte, Linien und Flächen)
+            </option>
+          </select>
+        </label>
+      )}
+      {kind === "geographic" ? (
+        <GeoEditor {...props} />
+      ) : kind === "point_location" ? (
+        <PointEditor {...props} />
+      ) : (
+        <TextEditor {...props} />
+      )}
+    </>
   );
 }

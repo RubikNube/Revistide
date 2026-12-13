@@ -1,8 +1,11 @@
 pub mod api;
 pub mod covers;
+pub mod geography;
+pub mod locations;
 pub mod maps;
 pub mod review;
 pub mod tasks;
+pub mod world;
 
 use anyhow::Context;
 use sqlx::{

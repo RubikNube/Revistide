@@ -1,0 +1,455 @@
+[
+  {
+    "code": "lake-victoria",
+    "name": "Viktoriasee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113191
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Viktoriasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Viktoriasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Afrika",
+    "fact": "Der Viktoriasee liegt in Uganda, Kenia und Tansania."
+  },
+  {
+    "code": "lake-tanganyika",
+    "name": "Tanganjikasee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113185
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tanganjikasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Tanganjikasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Afrika",
+    "fact": "Der Tanganjikasee liegt im Ostafrikanischen Graben."
+  },
+  {
+    "code": "lake-malawi",
+    "name": "Malawisee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113163
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Malawisee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Malawisee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Afrika",
+    "fact": "Der Malawisee wird auch Njassasee genannt."
+  },
+  {
+    "code": "lake-chad",
+    "name": "Tschadsee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113219
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tschadsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Tschadsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Afrika",
+    "fact": "Die Wasserfläche des Tschadsees schwankt stark."
+  },
+  {
+    "code": "lake-turkana",
+    "name": "Turkana-See",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159126669
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Turkanasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Turkanasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Afrika",
+    "fact": "Der Turkana-See liegt überwiegend in Kenia."
+  },
+  {
+    "code": "lake-caspian",
+    "name": "Kaspisches Meer",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159115461
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kaspisches_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Kaspisches_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson"
+    ],
+    "continent": "Asien",
+    "fact": "Trotz seines Namens ist das Kaspische Meer ein abflussloser Binnensee."
+  },
+  {
+    "code": "lake-baikal",
+    "name": "Baikalsee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113127
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Baikalsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Baikalsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Asien",
+    "fact": "Der Baikalsee liegt in Sibirien."
+  },
+  {
+    "code": "lake-balkhash",
+    "name": "Balchaschsee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113111
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Balchaschsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Balchaschsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Asien",
+    "fact": "Der Balchaschsee liegt in Kasachstan."
+  },
+  {
+    "code": "lake-issyk-kul",
+    "name": "Yssykköl",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159126655
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Yssykk%C3%B6l",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Yssykk%C3%B6l",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Asien",
+    "fact": "Der Yssykköl liegt zwischen Gebirgsketten in Kirgisistan."
+  },
+  {
+    "code": "lake-dead-sea",
+    "name": "Totes Meer",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159126747,
+      1159126865
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Totes_Meer",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Totes_Meer",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Asien",
+    "fact": "Das Tote Meer ist ein stark salzhaltiger Binnensee."
+  },
+  {
+    "code": "lake-tonle-sap",
+    "name": "Tonle Sap",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113439
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tonle_Sap_%28See%29",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Tonle_Sap_%28See%29",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Asien",
+    "fact": "Die Fläche des Tonle Sap verändert sich mit den Jahreszeiten."
+  },
+  {
+    "code": "lake-ladoga",
+    "name": "Ladogasee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113095
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ladogasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Ladogasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Europa",
+    "fact": "Der Ladogasee liegt im Nordwesten Russlands."
+  },
+  {
+    "code": "lake-onega",
+    "name": "Onegasee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113251
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Onegasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Onegasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Europa",
+    "fact": "Der Onegasee liegt nordöstlich des Ladogasees."
+  },
+  {
+    "code": "lake-vanern",
+    "name": "Vänern",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113235
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/V%C3%A4nern",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/V%C3%A4nern",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Europa",
+    "fact": "Der Vänern liegt in Südschweden."
+  },
+  {
+    "code": "lake-constance",
+    "name": "Bodensee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159114259
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bodensee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Bodensee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Europa",
+    "fact": "Deutschland, Österreich und die Schweiz liegen am Bodensee."
+  },
+  {
+    "code": "lake-geneva",
+    "name": "Genfersee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159114143
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Genfersee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Genfersee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Europa",
+    "fact": "Der Genfersee liegt zwischen der Schweiz und Frankreich."
+  },
+  {
+    "code": "lake-balaton",
+    "name": "Balaton",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159114609
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Balaton",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Balaton",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Europa",
+    "fact": "Der Balaton wird auf Deutsch auch Plattensee genannt."
+  },
+  {
+    "code": "lake-superior",
+    "name": "Oberer See",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159112991
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Oberer_See",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Oberer_See",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Nordamerika",
+    "fact": "Der Obere See ist einer der fünf Großen Seen Nordamerikas."
+  },
+  {
+    "code": "lake-michigan",
+    "name": "Michigansee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113005
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Michigansee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Michigansee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Nordamerika",
+    "fact": "Der Michigansee liegt vollständig in den USA."
+  },
+  {
+    "code": "lake-huron",
+    "name": "Huronsee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113021
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Huronsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Huronsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Nordamerika",
+    "fact": "Der Huronsee gehört zu den Großen Seen Nordamerikas."
+  },
+  {
+    "code": "lake-erie",
+    "name": "Eriesee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159106757
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Eriesee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Eriesee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Nordamerika",
+    "fact": "Der Eriesee entwässert über den Niagara River."
+  },
+  {
+    "code": "lake-ontario",
+    "name": "Ontariosee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159106765
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Ontariosee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Ontariosee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Nordamerika",
+    "fact": "Der Ontariosee entwässert in den Sankt-Lorenz-Strom."
+  },
+  {
+    "code": "lake-great-bear",
+    "name": "Großer Bärensee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159106721
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Gro%C3%9Fer_B%C3%A4rensee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Gro%C3%9Fer_B%C3%A4rensee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Nordamerika",
+    "fact": "Der Große Bärensee liegt im Norden Kanadas."
+  },
+  {
+    "code": "lake-great-salt",
+    "name": "Großer Salzsee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159126421
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Gro%C3%9Fer_Salzsee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Gro%C3%9Fer_Salzsee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Nordamerika",
+    "fact": "Der Große Salzsee liegt im US-Bundesstaat Utah."
+  },
+  {
+    "code": "lake-titicaca",
+    "name": "Titicacasee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113279
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Titicacasee",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Titicacasee",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Südamerika",
+    "fact": "Der Titicacasee liegt zwischen Peru und Bolivien."
+  },
+  {
+    "code": "lake-argentino",
+    "name": "Lago Argentino",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113621
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lago_Argentino",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Lago_Argentino",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Südamerika",
+    "fact": "Der Lago Argentino liegt im argentinischen Patagonien."
+  },
+  {
+    "code": "lake-general-carrera",
+    "name": "Lago General Carrera",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159113323
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lago_Buenos_Aires",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Lago_Buenos_Aires",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Südamerika",
+    "fact": "In Argentinien heißt dieser grenzüberschreitende See Lago Buenos Aires."
+  },
+  {
+    "code": "lake-taupo",
+    "name": "Tauposee",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159127099
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lake_Taup%C5%8D",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Lake_Taup%C5%8D",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Ozeanien",
+    "fact": "Der Tauposee liegt auf der Nordinsel Neuseelands."
+  },
+  {
+    "code": "lake-te-anau",
+    "name": "Lake Te Anau",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159127143,
+      1159127195
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lake_Te_Anau",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Lake_Te_Anau",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Ozeanien",
+    "fact": "Lake Te Anau liegt auf der Südinsel Neuseelands."
+  },
+  {
+    "code": "lake-eyre",
+    "name": "Kati Thanda–Lake Eyre",
+    "kind": "lake",
+    "sourceFeatureIds": [
+      1159126091,
+      1159126189
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lake_Eyre",
+    "sourceUrls": [
+      "https://de.wikipedia.org/wiki/Lake_Eyre",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+    ],
+    "continent": "Ozeanien",
+    "fact": "Dieser Salzsee in Australien ist zeitweise trocken; die Karte zeigt das Seebecken."
+  }
+]

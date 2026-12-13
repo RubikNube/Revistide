@@ -69,6 +69,12 @@ pub fn router(state: AppState, origins: Vec<HeaderValue>) -> Router {
             "/api/v1",
             Router::new()
                 .route("/maps", get(maps_catalog))
+                .route("/learning/layers", get(learning_layers))
+                .route("/geography/{id}/{version}", get(geographic_snapshot))
+                .route("/collections/archived", get(archived_collections))
+                .route("/collections/{id}/baseline", get(geographic_baseline))
+                .route("/collections/{id}/restore", post(restore_geographic))
+                .route("/collections/{id}/unarchive", post(unarchive_geographic))
                 .route("/maps/{id}/{version}", get(map_definition))
                 .route("/maps/{id}/{version}/svg", get(map_svg))
                 .route("/collections", get(collections).post(create_collection))
@@ -177,8 +183,147 @@ pub async fn seed(state: &AppState) -> anyhow::Result<()> {
         sqlx::query("INSERT OR IGNORE INTO tasks(id,collection_id,local_id,kind,payload) VALUES(?,'countries',?,'country',?)")
             .bind(format!("country:{code}")).bind(code).bind(serde_json::to_string(&country)?).execute(&mut *tx).await?;
     }
+    for task in crate::world::seed_tasks()? {
+        sqlx::query("INSERT OR IGNORE INTO tasks(id,collection_id,local_id,kind,payload) VALUES(?,'countries',?,?,?)")
+            .bind(task.id).bind(task.local_id).bind(task.kind).bind(serde_json::to_string(&task.payload)?).execute(&mut *tx).await?;
+    }
+    crate::geography::migrate(&mut tx).await?;
     tx.commit().await?;
     Ok(())
+}
+async fn learning_layers(State(state): State<AppState>) -> Result<Json<Value>> {
+    let pool = all_tasks(&state).await?;
+    let countries = pool
+        .iter()
+        .filter(|t| t.kind == "country")
+        .map(crate::world::learning_feature)
+        .collect::<std::result::Result<Vec<_>, _>>()
+        .map_err(bad)?;
+    let mut layers = vec![
+        json!({"id":"world:country","title":"Länder","builtin":true,"kind":"country","selection":"shape","color":"#849d6b","features":countries,"map":tasks::MapReference::current("world",None).map_err(bad)?}),
+    ];
+    for row in sqlx::query("SELECT id,title,builtin,bundled_origin,geo_settings FROM collections WHERE deleted=0 AND geo_settings IS NOT NULL ORDER BY title COLLATE NOCASE").fetch_all(&state.db).await? {
+        let id:String=row.get("id");let config:Value=serde_json::from_str(row.get("geo_settings"))?;
+        let peers=pool.iter().filter(|t|t.collection_id==id).collect::<Vec<_>>();
+        let version=peers.first().and_then(|t|t.payload["geo_version"].as_str()).map(String::from).unwrap_or_else(||{
+            let items=peers.iter().map(|t|t.payload["feature"].clone()).collect::<Vec<_>>();crate::geography::hash(&crate::geography::dataset(&items,&config))
+        });
+        let features=peers.iter().map(|t|json!({"id":t.local_id,"label":t.payload["name"],"description":t.payload["description"],"wikipedia_url":t.payload["wikipedia_url"]})).collect::<Vec<_>>();
+        let origin:Option<String>=row.get("bundled_origin");
+        layers.push(json!({"id":origin.map(|o|format!("world:{o}")).unwrap_or_else(||format!("collection:{id}")),"title":row.get::<String,_>("title"),"builtin":row.get::<bool,_>("builtin"),"kind":"geographic","selection":"geometry","features":features,"geography":config,"color":config["style"]["color"],"geo":{"id":id,"version":version}}));
+    }
+    Ok(Json(json!(layers)))
+}
+async fn geographic_snapshot(
+    State(state): State<AppState>,
+    Path((id, version)): Path<(String, String)>,
+) -> Result<Response> {
+    let doc: Option<String> = sqlx::query_scalar(
+        "SELECT document FROM geographic_snapshots WHERE collection_id=? AND version=?",
+    )
+    .bind(id)
+    .bind(version)
+    .fetch_optional(&state.db)
+    .await?;
+    let mut response = doc.ok_or_else(missing)?.into_response();
+    response.headers_mut().insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("application/json"),
+    );
+    response.headers_mut().insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("private, max-age=31536000, immutable"),
+    );
+    Ok(response)
+}
+async fn archived_collections(State(state): State<AppState>) -> Result<Json<Value>> {
+    let rows=sqlx::query("SELECT id,title,builtin,bundled_origin FROM collections WHERE deleted=1 AND geo_settings IS NOT NULL ORDER BY title COLLATE NOCASE").fetch_all(&state.db).await?;
+    Ok(Json(json!(rows.iter().map(|r|json!({"id":r.get::<String,_>("id"),"title":r.get::<String,_>("title"),"builtin":r.get::<bool,_>("builtin"),"origin":r.get::<Option<String>,_>("bundled_origin")})).collect::<Vec<_>>())))
+}
+async fn geographic_baseline(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+) -> Result<Json<Value>> {
+    let origin: Option<String> =
+        sqlx::query_scalar("SELECT bundled_origin FROM collections WHERE id=?")
+            .bind(&id)
+            .fetch_optional(&state.db)
+            .await?
+            .flatten();
+    let document = crate::geography::baseline(&origin.ok_or_else(missing)?).ok_or_else(missing)?;
+    let current =
+        sqlx::query("SELECT local_id,feature FROM geographic_features WHERE collection_id=?")
+            .bind(id)
+            .fetch_all(&state.db)
+            .await?;
+    let mut old = HashMap::new();
+    for row in current {
+        old.insert(
+            row.get::<String, _>("local_id"),
+            serde_json::from_str::<Value>(row.get("feature"))?,
+        );
+    }
+    let baseline = document["items"].as_array().unwrap();
+    let ids = baseline
+        .iter()
+        .map(|f| f["id"].as_str().unwrap())
+        .collect::<HashSet<_>>();
+    let added = baseline
+        .iter()
+        .filter(|f| !old.contains_key(f["id"].as_str().unwrap()))
+        .count();
+    let changed = baseline
+        .iter()
+        .filter(|f| old.get(f["id"].as_str().unwrap()).is_some_and(|v| v != *f))
+        .count();
+    let removed = old.keys().filter(|id| !ids.contains(id.as_str())).count();
+    Ok(Json(
+        json!({"version":crate::geography::hash(&document),"document":document,"changes":{"added":added,"changed":changed,"removed":removed}}),
+    ))
+}
+async fn restore_geographic(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+) -> Result<Json<Value>> {
+    let _guard = state.writes.lock().await;
+    let origin: Option<String> =
+        sqlx::query_scalar("SELECT bundled_origin FROM collections WHERE id=?")
+            .bind(&id)
+            .fetch_optional(&state.db)
+            .await?
+            .flatten();
+    let origin = origin.ok_or_else(|| bad("Für diese Liste gibt es kein gebündeltes Original."))?;
+    let document = crate::geography::normalize_document(
+        crate::geography::baseline(&origin).ok_or_else(missing)?,
+    )
+    .map_err(bad)?;
+    let mut tx = state.db.begin().await?;
+    crate::geography::save(&mut tx, &id, &document, Some(&origin), false).await?;
+    tx.commit().await?;
+    Ok(Json(collection_value(&state, &id).await?))
+}
+async fn unarchive_geographic(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+) -> Result<Json<Value>> {
+    let _guard = state.writes.lock().await;
+    let exists: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM collections WHERE id=? AND geo_settings IS NOT NULL)",
+    )
+    .bind(&id)
+    .fetch_one(&state.db)
+    .await?;
+    if !exists {
+        return Err(missing());
+    }
+    let mut tx = state.db.begin().await?;
+    sqlx::query("UPDATE collections SET deleted=0 WHERE id=?")
+        .bind(&id)
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query("UPDATE tasks SET active=1 WHERE id IN (SELECT task_id FROM geographic_features WHERE collection_id=?)").bind(&id).execute(&mut *tx).await?;
+    tx.commit().await?;
+    Ok(Json(collection_value(&state, &id).await?))
 }
 async fn collection_value(state: &AppState, id: &str) -> Result<Value> {
     let row = sqlx::query("SELECT * FROM collections WHERE id = ? AND deleted=0")
@@ -186,12 +331,33 @@ async fn collection_value(state: &AppState, id: &str) -> Result<Value> {
         .fetch_optional(&state.db)
         .await?
         .ok_or_else(missing)?;
-    let tasks = all_tasks(state)
-        .await?
-        .into_iter()
-        .filter(|t| t.collection_id == id)
-        .collect::<Vec<_>>();
+
     let builtin = row.get::<bool, _>("builtin");
+    let geography: Option<String> = row.get("geo_settings");
+    if let Some(settings) = geography {
+        let settings: Value = serde_json::from_str(&settings)?;
+        let rows = sqlx::query(
+            "SELECT feature FROM geographic_features WHERE collection_id=? ORDER BY rowid",
+        )
+        .bind(id)
+        .fetch_all(&state.db)
+        .await?;
+        let items = rows
+            .iter()
+            .map(|r| serde_json::from_str::<Value>(r.get("feature")))
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        return Ok(
+            json!({"id":id,"title":row.get::<String,_>("title"),"builtin":builtin,"editable":true,"origin":row.get::<Option<String>,_>("bundled_origin"),"task_type":"geographic","schema_version":2,"geography":settings,"items":items,"cover_image":row.get::<Option<String>,_>("cover_image"),"answer_style":"multiple_choice","quiz_ready":!items.is_empty()}),
+        );
+    }
+    let tasks =
+        sqlx::query("SELECT * FROM tasks WHERE collection_id=? AND active=1 ORDER BY rowid")
+            .bind(id)
+            .fetch_all(&state.db)
+            .await?
+            .iter()
+            .map(task_row)
+            .collect::<Result<Vec<_>>>()?;
     let kind = tasks
         .first()
         .map(|t| t.kind.as_str())
@@ -201,13 +367,29 @@ async fn collection_value(state: &AppState, id: &str) -> Result<Value> {
         .map(|t| tasks::normalized(t.payload["answer"].as_str().unwrap_or_default()))
         .collect::<HashSet<_>>()
         .len();
+    let mut quiz_topics = crate::world::catalog()
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|t| {
+            ["country", "capital", "flag", "population"].contains(&t["id"].as_str().unwrap_or(""))
+        })
+        .cloned()
+        .collect::<Vec<_>>();
+    if id == "countries" {
+        for r in sqlx::query("SELECT title,bundled_origin,geo_settings FROM collections WHERE deleted=0 AND bundled_origin IS NOT NULL ORDER BY rowid").fetch_all(&state.db).await? {
+            let config:Value=serde_json::from_str(r.get("geo_settings"))?;
+            quiz_topics.push(json!({"id":r.get::<String,_>("bundled_origin"),"label":r.get::<String,_>("title"),"worldwide":config["worldwide"]}));
+        }
+        quiz_topics.push(json!({"id":"mixed","label":"Gemischtes Quiz","worldwide":false}));
+    }
     Ok(
-        json!({"id": id, "title": row.get::<String,_>("title"), "builtin": builtin, "cover_image": row.get::<Option<String>,_>("cover_image"), "task_type": kind, "items": tasks.iter().map(|t| t.payload.clone()).collect::<Vec<_>>(), "answer_style": row.get::<String,_>("answer_style"), "quiz_ready": !tasks.is_empty() && (kind != "multiple_choice" || row.get::<String,_>("answer_style") == "typed" || distinct >= 2), "map": if builtin { Some(tasks::MapReference::current("world", None).map_err(bad)?) } else { None }, "map_viewports": if builtin { crate::maps::current("world").map_err(bad)?.definition.viewports.keys().cloned().collect::<Vec<_>>() } else { vec![] } }),
+        json!({"id": id, "title": row.get::<String,_>("title"), "builtin": builtin, "editable": !builtin, "cover_image": row.get::<Option<String>,_>("cover_image"), "task_type": kind, "items": tasks.iter().filter(|t| !builtin || t.kind == "country").map(|t| t.payload.clone()).collect::<Vec<_>>(), "quiz_topics": if builtin { json!(quiz_topics) } else { json!([]) }, "answer_style": row.get::<String,_>("answer_style"), "quiz_ready": !tasks.is_empty() && (kind != "multiple_choice" || row.get::<String,_>("answer_style") == "typed" || distinct >= 2), "map": if builtin { Some(tasks::MapReference::current("world", None).map_err(bad)?) } else { None }, "map_viewports": if builtin { crate::maps::current("world").map_err(bad)?.definition.viewports.keys().cloned().collect::<Vec<_>>() } else { vec![] } }),
     )
 }
 async fn collections(State(state): State<AppState>) -> Result<Json<Value>> {
     let rows = sqlx::query(
-        "SELECT id FROM collections WHERE deleted=0 ORDER BY builtin DESC, title COLLATE NOCASE",
+        "SELECT id FROM collections WHERE deleted=0 ORDER BY (id='countries') DESC, builtin DESC, title COLLATE NOCASE",
     )
     .fetch_all(&state.db)
     .await?;
@@ -222,8 +404,30 @@ async fn collection(State(state): State<AppState>, Path(id): Path<String>) -> Re
 }
 async fn create_collection(
     State(state): State<AppState>,
-    Json(mut input): Json<CollectionDocument>,
+    Json(raw): Json<Value>,
 ) -> Result<(StatusCode, Json<Value>)> {
+    if raw["task_type"] == "geographic"
+        || raw["task_type"] == "point_location"
+        || raw["type"] == "FeatureCollection"
+    {
+        let document = crate::geography::normalize_document(raw).map_err(bad)?;
+        let _guard = state.writes.lock().await;
+        let id = uuid::Uuid::new_v4().to_string();
+        let mut tx = state.db.begin().await?;
+        sqlx::query("INSERT INTO collections(id,title) VALUES(?,?)")
+            .bind(&id)
+            .bind(document["title"].as_str())
+            .execute(&mut *tx)
+            .await?;
+        crate::geography::save(&mut tx, &id, &document, None, false).await?;
+        tx.commit().await?;
+        return Ok((
+            StatusCode::CREATED,
+            Json(collection_value(&state, &id).await?),
+        ));
+    }
+    let mut input: CollectionDocument =
+        serde_json::from_value(raw).map_err(|e| bad(e.to_string()))?;
     input.validate().map_err(bad)?;
     clean(&mut input);
     let _guard = state.writes.lock().await;
@@ -255,7 +459,7 @@ async fn create_collection(
 fn clean(input: &mut CollectionDocument) {
     input.title = input.title.trim().into();
     for item in &mut input.items {
-        for key in ["question", "answer"] {
+        for key in ["question", "answer", "name", "description"] {
             if let Some(value) = item[key].as_str() {
                 item[key] = json!(value.trim());
             }
@@ -266,6 +470,13 @@ async fn invalidate_sessions(
     tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
     collection_id: &str,
 ) -> Result<()> {
+    let session_task_ids: HashSet<String> =
+        sqlx::query_scalar("SELECT id FROM tasks WHERE collection_id=?")
+            .bind(collection_id)
+            .fetch_all(&mut **tx)
+            .await?
+            .into_iter()
+            .collect();
     let rows = sqlx::query("SELECT id,state FROM sessions WHERE completed = 0")
         .fetch_all(&mut **tx)
         .await?;
@@ -274,7 +485,7 @@ async fn invalidate_sessions(
         if session
             .questions
             .iter()
-            .any(|q| q.task.collection_id == collection_id)
+            .any(|q| q.task.collection_id == collection_id || session_task_ids.contains(&q.task.id))
         {
             sqlx::query("UPDATE sessions SET completed = 1 WHERE id = ?")
                 .bind(row.get::<String, _>("id"))
@@ -287,13 +498,32 @@ async fn invalidate_sessions(
 async fn update_collection(
     State(state): State<AppState>,
     Path(id): Path<String>,
-    Json(mut input): Json<CollectionDocument>,
+    Json(raw): Json<Value>,
 ) -> Result<Json<Value>> {
+    if raw["task_type"] == "geographic"
+        || raw["task_type"] == "point_location"
+        || raw["type"] == "FeatureCollection"
+    {
+        let document = crate::geography::normalize_document(raw).map_err(bad)?;
+        let _guard = state.writes.lock().await;
+        let current = collection_value(&state, &id).await?;
+        if current["task_type"] != "geographic" {
+            return Err(bad(
+                "Die Aufgabenart einer Sammlung kann nicht geändert werden.",
+            ));
+        }
+        let mut tx = state.db.begin().await?;
+        crate::geography::save(&mut tx, &id, &document, current["origin"].as_str(), false).await?;
+        tx.commit().await?;
+        return Ok(Json(collection_value(&state, &id).await?));
+    }
+    let mut input: CollectionDocument =
+        serde_json::from_value(raw).map_err(|e| bad(e.to_string()))?;
     input.validate().map_err(bad)?;
     clean(&mut input);
     let _guard = state.writes.lock().await;
     let current = collection_value(&state, &id).await?;
-    if current["builtin"] == true {
+    if current["editable"] == false {
         return Err(bad(
             "Die eingebaute Länder-Sammlung kann nicht bearbeitet werden.",
         ));
@@ -347,6 +577,9 @@ async fn update_collection(
                 "map_id",
                 "answer_feature_id",
                 "viewport_id",
+                "name",
+                "latitude",
+                "longitude",
             ]
             .iter()
             .any(|key| t.payload[key] != item[key])
@@ -371,10 +604,24 @@ async fn delete_collection(
     Path(id): Path<String>,
 ) -> Result<StatusCode> {
     let _guard = state.writes.lock().await;
-    if collection_value(&state, &id).await?["builtin"] == true {
+    if collection_value(&state, &id).await?["editable"] == false {
         return Err(bad("Die Länder-Sammlung kann nicht gelöscht werden."));
     }
+    let current = collection_value(&state, &id).await?;
     let mut tx = state.db.begin().await?;
+    if current["task_type"] == "geographic" {
+        sqlx::query("UPDATE collections SET deleted=1 WHERE id=?")
+            .bind(&id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("UPDATE tasks SET active=0 WHERE collection_id=?")
+            .bind(&id)
+            .execute(&mut *tx)
+            .await?;
+        invalidate_sessions(&mut tx, &id).await?;
+        tx.commit().await?;
+        return Ok(StatusCode::NO_CONTENT);
+    }
     sqlx::query("UPDATE tasks SET active=0 WHERE collection_id=?")
         .bind(&id)
         .execute(&mut *tx)
@@ -412,7 +659,7 @@ async fn update_cover(
     };
     crate::covers::validate(cover).map_err(bad)?;
     let _guard = state.writes.lock().await;
-    if collection_value(&state, &id).await?["builtin"] == true {
+    if collection_value(&state, &id).await?["editable"] == false {
         return Err(bad(
             "Die eingebaute Länder-Sammlung kann nicht bearbeitet werden.",
         ));
@@ -430,6 +677,11 @@ async fn export_collection(
     Path(id): Path<String>,
 ) -> Result<Json<Value>> {
     let c = collection_value(&state, &id).await?;
+    if c["task_type"] == "geographic" {
+        return Ok(Json(
+            json!({"schema_version":2,"task_type":"geographic","title":c["title"],"geography":c["geography"],"cover_image":c["cover_image"],"items":c["items"]}),
+        ));
+    }
     if c["builtin"] == true {
         return Err(bad(
             "Der JSON-Export ist für eigene Fragenlisten vorgesehen.",
@@ -450,13 +702,17 @@ struct Session {
     id: String,
     mode: String,
     region: String,
+    #[serde(default)]
+    topic: Option<String>,
+    #[serde(default)]
+    collection_id: Option<String>,
     cursor: usize,
     completed: bool,
     questions: Vec<Question>,
 }
 impl Session {
     fn public(&self) -> Value {
-        json!({"id": self.id, "mode": self.mode, "region": self.region, "cursor": self.cursor, "completed": self.completed, "questions": self.questions.iter().map(Question::public).collect::<Vec<_>>()})
+        json!({"id": self.id, "mode": self.mode, "region": self.region, "topic": self.topic, "collection_id": self.collection_id, "cursor": self.cursor, "completed": self.completed, "questions": self.questions.iter().map(Question::public).collect::<Vec<_>>()})
     }
 }
 #[derive(Deserialize)]
@@ -464,6 +720,7 @@ struct Start {
     mode: String,
     collection_id: Option<String>,
     region: Option<String>,
+    topic: Option<String>,
 }
 async fn load_session(state: &AppState, id: &str) -> Result<Session> {
     let row = sqlx::query("SELECT state,completed FROM sessions WHERE id=?")
@@ -498,6 +755,7 @@ async fn create_session(
     let now = (state.clock)();
     let pool = all_tasks(&state).await?;
     let mut selected: Vec<Task>;
+    let mut effective_region = start.region.clone().unwrap_or_else(|| "Welt".into());
     let mut styles = HashMap::<String, AnswerStyle>::new();
     if start.mode == "review" {
         let rows = sqlx::query("SELECT task_id,state,answer_style FROM reviews")
@@ -530,23 +788,39 @@ async fn create_session(
     } else {
         let id = start
             .collection_id
+            .clone()
             .ok_or_else(|| bad("Bitte eine Sammlung wählen."))?;
         let collection = collection_value(&state, &id).await?;
         let style: AnswerStyle = serde_json::from_value(collection["answer_style"].clone())?;
+        if collection["geography"]["worldwide"] == true {
+            effective_region = "Welt".into();
+        }
         for task in pool.iter().filter(|t| t.collection_id == id) {
             styles.insert(task.id.clone(), style);
         }
-        let region = start.region.as_deref().unwrap_or("Welt");
-        selected = pool
-            .iter()
-            .filter(|t| {
-                t.collection_id == id
-                    && (t.kind != "country" || region == "Welt" || t.payload["continent"] == region)
-            })
-            .cloned()
-            .collect();
-        selected.shuffle(&mut rand::rng());
-        selected.truncate(10);
+        if id == "countries" {
+            let topic = start.topic.as_deref().unwrap_or("country");
+            if pool
+                .iter()
+                .any(|t| crate::world::topic(t) == topic && t.payload["worldwide"] == true)
+            {
+                effective_region = "Welt".into();
+            }
+            selected = crate::world::select(&pool, topic, &effective_region, 10).map_err(bad)?;
+        } else {
+            selected = pool
+                .iter()
+                .filter(|t| {
+                    t.collection_id == id
+                        && (!["point_location", "geographic"].contains(&t.kind.as_str())
+                            || effective_region == "Welt"
+                            || t.payload["continent"] == effective_region)
+                })
+                .cloned()
+                .collect();
+            selected.shuffle(&mut rand::rng());
+            selected.truncate(10);
+        }
     }
     if selected.is_empty() {
         return Err(bad("Keine passenden Fragen verfügbar."));
@@ -559,8 +833,14 @@ async fn create_session(
         .map_err(bad)?;
     let session = Session {
         id: uuid::Uuid::new_v4().to_string(),
-        mode: start.mode,
-        region: start.region.unwrap_or_else(|| "Welt".into()),
+        mode: start.mode.clone(),
+        region: effective_region,
+        topic: start.topic,
+        collection_id: if start.mode == "review" {
+            None
+        } else {
+            start.collection_id
+        },
         cursor: 0,
         completed: false,
         questions,
@@ -669,6 +949,8 @@ async fn answer(
         expected: q.expected.clone(),
         answer_label: q.answer_label.clone(),
         wikipedia_url: q.wikipedia_url.clone(),
+        description: q.task.payload["description"].as_str().map(String::from),
+        details: crate::geography::details(&q.task.payload),
     });
     save_session(&mut tx, &session).await?;
     tx.commit().await?;

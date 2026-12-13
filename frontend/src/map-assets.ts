@@ -79,3 +79,45 @@ export async function loadMap(
   }
   return request;
 }
+
+const geographyRequests = new Map<
+  string,
+  Promise<import("./types").GeoDataset>
+>();
+let geographyConnection = "";
+export function loadGeography(
+  reference: import("./types").GeoReference,
+  connection = loadConnection(),
+) {
+  const identity = JSON.stringify(connection);
+  if (identity !== geographyConnection) {
+    geographyRequests.clear();
+    geographyConnection = identity;
+  }
+  const key = JSON.stringify([identity, reference.id, reference.version]);
+  let request = geographyRequests.get(key);
+  if (!request) {
+    request = fetchAsset(
+      connection,
+      `/geography/${encodeURIComponent(reference.id)}/${encodeURIComponent(reference.version)}`,
+    )
+      .then(
+        (response) => response.json() as Promise<import("./types").GeoDataset>,
+      )
+      .then((data) => {
+        if (
+          data.type !== "FeatureCollection" ||
+          !Array.isArray(data.features) ||
+          !data.geography
+        )
+          throw new Error("Ungültige geografische Daten.");
+        return data;
+      })
+      .catch((error) => {
+        geographyRequests.delete(key);
+        throw error;
+      });
+    geographyRequests.set(key, request);
+  }
+  return request;
+}

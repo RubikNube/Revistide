@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "task_type": "geographic",
+  "title": "Orte und Formen",
+  "geography": {
+    "include_in_mixed": false,
+    "style": {
+      "color": "#8766bb",
+      "point_symbol": "diamond"
+    }
+  },
+  "items": [
+    {
+      "type": "Feature",
+      "id": "eiffelturm",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2945,
+          48.8584
+        ]
+      },
+      "properties": {
+        "name": "Eiffelturm",
+        "region": "Europa",
+        "description": "Ein Wahrzeichen von Paris.",
+        "wikipedia_url": "https://de.wikipedia.org/wiki/Eiffelturm"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10,
+            50
+          ],
+          [
+            11,
+            51
+          ],
+          [
+            12,
+            50
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Beispielroute",
+        "region": "Europa"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gebiet",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10,
+              45
+            ],
+            [
+              12,
+              45
+            ],
+            [
+              12,
+              47
+            ],
+            [
+              10,
+              47
+            ],
+            [
+              10,
+              45
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Beispielgebiet",
+        "region": "Europa"
+      }
+    }
+  ]
+}

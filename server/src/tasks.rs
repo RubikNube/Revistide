@@ -107,7 +107,7 @@ impl CollectionDocument {
             return input.validate();
         }
         if self.schema_version != 1
-            || self.task_type != "map"
+            || !["map", "point_location"].contains(&self.task_type.as_str())
             || self.answer_style != AnswerStyle::MultipleChoice
         {
             return Err("Unbekannte Formatversion oder Aufgabenart.".into());
@@ -123,20 +123,23 @@ impl CollectionDocument {
         }
         let mut ids = HashSet::new();
         for (i, value) in self.items.iter().enumerate() {
-            let item: MapItem = serde_json::from_value(value.clone())
-                .map_err(|e| format!("Eintrag {}: {e}", i + 1))?;
-            if item.id.is_empty()
-                || item.id.len() > 100
-                || !item
-                    .id
+            let item_id = value["id"].as_str().unwrap_or_default();
+            if self.task_type == "map" {
+                let _: MapItem = serde_json::from_value(value.clone())
+                    .map_err(|e| format!("Eintrag {}: {e}", i + 1))?;
+            }
+            if item_id.is_empty()
+                || item_id.len() > 100
+                || !item_id
                     .bytes()
                     .all(|c| c.is_ascii_alphanumeric() || b"-_".contains(&c))
-                || !ids.insert(item.id.clone())
+                || !ids.insert(item_id.to_owned())
             {
                 return Err(format!("Eintrag {}: ungültige oder doppelte ID.", i + 1));
             }
-            MAP.validate(value)
-                .map_err(|e| format!("Eintrag {} ({}): {e}", i + 1, item.id))?;
+            handler(&self.task_type)?
+                .validate(value)
+                .map_err(|e| format!("Eintrag {} ({}): {e}", i + 1, item_id))?;
         }
         Ok(())
     }
@@ -214,6 +217,14 @@ pub struct Question {
     pub answer_label: String,
     pub wikipedia_url: Option<String>,
     pub response: Option<Feedback>,
+    #[serde(default)]
+    pub point_features: Vec<crate::locations::PointFeature>,
+    #[serde(default)]
+    pub flag: Option<String>,
+    #[serde(default)]
+    pub geo: Option<crate::geography::GeoReference>,
+    #[serde(default)]
+    pub geo_ids: Vec<String>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Feedback {
@@ -222,6 +233,10 @@ pub struct Feedback {
     pub expected: String,
     pub answer_label: String,
     pub wikipedia_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub details: Vec<Value>,
 }
 /// Each task extension implements content validation, generation and checking.
 /// Scheduling and session persistence depend only on this interface.
@@ -241,13 +256,16 @@ pub fn handler(kind: &str) -> Result<&'static dyn TaskHandler, String> {
         "multiple_choice" => Ok(&MULTIPLE_CHOICE),
         "country" => Ok(&COUNTRY),
         "map" => Ok(&MAP),
+        "point_location" => Ok(&crate::locations::POINT),
+        "geographic" => Ok(&crate::geography::GEOGRAPHIC),
+        "capital" | "flag" | "population" => Ok(&crate::world::WORLD),
         _ => Err(format!("Unbekannte Aufgabenart: {kind}")),
     }
 }
-fn text<'a>(payload: &'a Value, key: &str) -> &'a str {
+pub(crate) fn text<'a>(payload: &'a Value, key: &str) -> &'a str {
     payload[key].as_str().unwrap_or_default()
 }
-fn base(task: &Task) -> Question {
+pub(crate) fn base(task: &Task) -> Question {
     Question {
         answer_style: AnswerStyle::default(),
         map: None,
@@ -259,6 +277,10 @@ fn base(task: &Task) -> Question {
         answer_label: String::new(),
         wikipedia_url: task.payload["wikipedia_url"].as_str().map(String::from),
         response: None,
+        point_features: vec![],
+        flag: None,
+        geo: None,
+        geo_ids: vec![],
     }
 }
 /// Generation style is separate from task identity and learning progress.
@@ -401,7 +423,13 @@ impl TaskHandler for Country {
 }
 impl TaskHandler for MapTask {
     fn validate(&self, payload: &Value) -> Result<(), String> {
-        let item: MapItem = serde_json::from_value(payload.clone()).map_err(|e| e.to_string())?;
+        let mut content = payload.clone();
+        content
+            .as_object_mut()
+            .ok_or("Ungültige Kartenfrage.")?
+            .remove("continent");
+        content.as_object_mut().unwrap().remove("description");
+        let item: MapItem = serde_json::from_value(content).map_err(|e| e.to_string())?;
         if item.question.trim().is_empty() || item.question.chars().count() > 2000 {
             return Err("Frage fehlt oder ist zu lang.".into());
         }
@@ -427,8 +455,10 @@ impl TaskHandler for MapTask {
     }
     fn generate(&self, task: &Task, _: &[Task]) -> Result<Question, String> {
         self.validate(&task.payload)?;
-        let item: MapItem =
-            serde_json::from_value(task.payload.clone()).map_err(|e| e.to_string())?;
+        let mut content = task.payload.clone();
+        content.as_object_mut().unwrap().remove("continent");
+        content.as_object_mut().unwrap().remove("description");
+        let item: MapItem = serde_json::from_value(content).map_err(|e| e.to_string())?;
         let map = crate::maps::current(&item.map_id)?;
         let mut q = base(task);
         q.map = Some(MapReference::current(&item.map_id, item.viewport_id)?);
@@ -456,6 +486,17 @@ impl Question {
                 None
             }
         });
+        value["topic"] = json!(crate::world::topic(&self.task));
+        if let Some(geo) = &self.geo {
+            value["geo"] = json!(geo);
+            value["topic_label"] = self.task.payload["collection_title"].clone();
+        }
+        if !self.point_features.is_empty() {
+            value["point_features"] = json!(self.point_features);
+        }
+        if let Some(flag) = &self.flag {
+            value["flag"] = json!(flag);
+        }
         if let Some(reference) = reference {
             value["map"] = json!(reference);
         }

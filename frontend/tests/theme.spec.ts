@@ -96,7 +96,13 @@ test("dark maps, dialogs and quiz feedback retain readable surfaces", async ({
   await expect(germany).toHaveCSS("fill", "rgb(182, 203, 126)");
   await expect(page.locator(".country-info")).toContainText("Deutschland");
   await page.getByRole("button", { name: /Meine Listen/ }).click();
-  await page.getByRole("button", { name: "Titelbild", exact: true }).click();
+  await page
+    .locator(".collection-card")
+    .filter({
+      has: page.getByRole("heading", { name: "Theme test", exact: true }),
+    })
+    .getByRole("button", { name: "Titelbild", exact: true })
+    .click();
   await expect(page.getByRole("dialog")).toHaveCSS(
     "background-color",
     "rgb(32, 38, 40)",

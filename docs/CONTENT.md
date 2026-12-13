@@ -85,3 +85,44 @@ Uploads werden als Bild-Daten-URL mit der Sammlung in SQLite gespeichert und bei
 Wähle im Listeneditor unter **Antwortstil** zwischen **Multiple Choice** und **Antwort eingeben**. Neue Listen verwenden zunächst Multiple Choice. Import und Export unterstützen dafür das optionale Feld `answer_style` mit `multiple_choice` oder `typed`; das Importformat und die Fragen bleiben ansonsten unverändert.
 
 Bei getippten Antworten werden Groß-/Kleinschreibung und zusätzliche Leerzeichen ignoriert. Enthalten beide Antworten mindestens fünf Buchstaben, ist ein eingefügter, fehlender, ersetzter oder benachbart vertauschter Buchstabe erlaubt. Satzzeichen und normalisierte Leerzeichen müssen gleich bleiben. Antworten mit Zahlen und kurze Antworten müssen nach der Normalisierung exakt stimmen. Nach dem Prüfen zeigt die Anwendung die gespeicherte Schreibweise an.
+
+
+## Punktbasierte Ortslisten
+
+Unter **Meine Listen → Neue Liste → Listenart → Orte auf der Karte** lassen sich Berge, Sehenswürdigkeiten oder beliebige andere Orte erstellen. Name, Breitengrad (−90 bis 90) und Längengrad (−180 bis 180) sind erforderlich. Frage, Kontinent, Beschreibung und Wikipedia-Link sind optional. Die Vorschau zeigt gültige Punkte auf der Weltkarte. Ohne eigene Frage lautet sie „Wo liegt {Name}?“. Ein Ort reicht für eine Quizrunde.
+
+[Beispiel für Ortslisten](../examples/point-collection.json): Formatversion 1, `task_type: "point_location"`, `title` und `items`. Jeder Eintrag enthält `id`, `name`, `latitude`, `longitude` sowie optional `question`, `continent`, `description`, `wikipedia_url`. Koordinaten sind benannte Zahlen in Grad, keine SVG-Anker. Kontinente sind Afrika, Asien, Europa, Nordamerika, Südamerika und Ozeanien. Ohne Kontinent gehört ein Ort nur zum Welt-Pool. Unterschiedliche Orte dürfen dieselben Koordinaten haben; mit der Tastatur sind beide erreichbar.
+
+Import und Export verwenden dasselbe Format. Eigene Ortslisten unterstützen Lernen, Quiz, Wiederholen und Titelbilder. Namen, Fragen und Koordinaten bestimmen den Lerninhalt: Änderungen setzen den Lernstand des jeweiligen Eintrags zurück. Beschreibungen, Kontinente und Wikipedia-Links erhalten ihn. Inhaltsänderungen beenden offene Runden mit der Liste; frühere Antwortstatistiken bleiben erhalten. Neue Kategorien benötigen keine neue Aufgabenart oder Karte. Einträge mit gleicher ID in unterschiedlichen Listen haben getrennte Lernstände.
+
+Die Punktdarstellung verwendet die Equal-Earth-Projektion der mitgelieferten Weltkarte. Kartenpakete bleiben unveränderlich; dynamische Punkte werden aus gespeicherten geografischen Koordinaten darübergelegt. Generierte Fragen speichern ihre auswählbaren Punkte und Kartenreferenz, damit die Darstellung beim Fortsetzen erhalten bleibt.
+
+## Welt-Quizthemen
+
+Die eingebaute Sammlung enthält Länder, Hauptstädte, Flaggen, Einwohnerzahlen, Flüsse, Berge, Ozeane und Meere, Seen und berühmte Städte. Berge und Städte nutzen dieselbe generische Punktaufgabe wie eigene Ortslisten. Flüsse und Gewässer nutzen Linien-/Flächenpakete. Der gemischte Modus verteilt bis zu zehn Fragen über die verfügbaren Themen und verwendet jedes Ziel höchstens einmal. Länderfragen teilen sich dabei einen Zielpool. Kontinentale Runden enthalten keine Meeresfragen; der reine Meeresmodus wird weltweit gespielt. Eigene Ortslisten bleiben separate Quizthemen und werden in der globalen Wiederholung berücksichtigt.
+
+
+## Ebenen in der Welt-Lernkarte
+
+Unter **Lernen** lassen sich im Bereich **Kartenebenen** Länder, Flüsse, Berge, Ozeane und Meere, Seen und Städte gleichzeitig einblenden. Eigene Ortslisten erscheinen als zusätzliche Ebenen mit ihren Listennamen. Ein Klick oder Enter/Leertaste öffnet die passenden Informationen. Die Region fokussiert die Karte; andere sichtbare Ziele bleiben erkundbar. Beim Umschalten bleiben Zoom und Position erhalten.
+
+Standardmäßig sind Länder aktiv. Die Ebenenauswahl bleibt beim Navigieren zwischen Ansichten erhalten; nach dem Neuladen gilt wieder der Standard. Ausgeschaltete Ebenen sind nicht anwählbar. Landflächen bleiben als Hintergrund und als Grenze für Meeresflächen bestehen. Eigene Ebenen verwenden stabile unterschiedliche Farben und getrennte Feature-Identitäten, auch wenn mehrere Listen dieselben Eintrags-IDs enthalten. Änderungen und Löschungen werden beim erneuten Öffnen der Lernansicht berücksichtigt. Erkunden verändert keinen Lernfortschritt.
+
+
+## Editierbare geografische Sammlungen (Version 2)
+
+Geografische Inhalte werden als GeoJSON-Features in SQLite gespeichert. Lernkarte und Quiz verwenden dieselben Datensätze. **Meine Listen** enthält die direkt bearbeitbaren gebündelten Listen Flüsse, Berge, Ozeane & Meere, Seen und Städte sowie eigene geografische Listen. Die Länder-Sammlung bleibt geschützt.
+
+Unter **Neue Liste → Geografische Liste** lassen sich Point, MultiPoint, LineString, MultiLineString, Polygon und MultiPolygon erfassen. Punkte haben beschriftete Breitengrad-/Längengradfelder; Formen verwenden ein JSON-Feld für die GeoJSON-Koordinatenliste. Es gibt keine Zeichenwerkzeuge. GeoJSON verwendet WGS84 `[Längengrad, Breitengrad]`; Polygonringe müssen geschlossen sein und dürfen Löcher enthalten. Mehrteilige Geometrien gehören zu einem Quiz-Ziel. Der Import prüft maximal 5000 Features, 250000 Koordinaten und die bestehende Requestgrenze von 5 MiB. Zusätzliche beschreibende Eigenschaften bleiben erhalten.
+
+Native Dokumente enthalten `schema_version: 2`, `task_type: "geographic"`, `title`, `items` und optional `geography` und `cover_image`. Ein Eintrag ist ein GeoJSON-Feature mit stabiler `id`, `geometry` und `properties.name`; optional sind `question`, `description`, `wikipedia_url`, `region` und beliebige weitere Eigenschaften. Ohne Frage wird „Wo liegt {Name}?“ verwendet. [Beispiel](../examples/geographic-collection.json).
+
+`geography` enthält `style` (Farbe, Punktsymbol, Linienbreite, Flächendeckkraft), `render_plane` (`above_land` oder `below_land`), `order`, `worldwide`, `include_in_mixed` und `fields` (Schlüssel, Beschriftung, optionale Einheit). Das Informationsfenster rendert diese Felder ohne kategoriespezifischen Code. Ein leerer Pool bleibt bearbeitbar, ist aber nicht quizbereit. Neue eigene Listen sind standardmäßig nicht Teil gemischter Runden; das lässt sich pro Liste aktivieren.
+
+Standard-GeoJSON-FeatureCollections können ebenfalls importiert werden. Die Oberfläche zeigt zunächst eine Feldzuordnung für Name, Beschreibung, Wikipedia-Link und Kontinent, anschließend den Editor mit Kartenvorschau. Fehlende IDs werden erzeugt, numerische IDs in Text umgewandelt; doppelte IDs werden abgewiesen. Native Exporte erhalten Einstellungen und Eigenschaften; **GeoJSON exportieren** liefert eine Standard-FeatureCollection.
+
+Änderungen an Name, Frage oder Geometrie erhöhen die Inhaltsversion und setzen nur betroffene Wiederholungen zurück. Beschreibung, Links, zusätzliche Eigenschaften und Darstellungsänderungen erhalten Lernstand und offene Runden. Materiale Änderungen beenden betroffene Runden, auch alte Runden mit früherer Sammlungszuordnung. Historische Antworten bleiben erhalten. Geometrie-Snapshots werden versioniert aufbewahrt, damit gespeicherte Runden ihre Darstellung behalten.
+
+**Archivieren** blendet geografische Listen und ihre Fragen aus, bewahrt aber Wiederholungen und Statistiken. Das Archiv bietet **Aktivieren**. Für gebündelte Listen zeigt **Original wiederherstellen** zunächst hinzugefügte, geänderte und entfernte Features an. Die Bestätigung stellt das aktuell mitgelieferte Original einschließlich Darstellung und Quizeinstellungen wieder her. Upgrades überschreiben keine bearbeiteten Listen; sie aktualisieren nur die verfügbare Originalversion.
+
+Vorhandene Punktlisten werden automatisch auf Version 2 migriert. Bestehende Aufgaben-IDs, Lernstände und gespeicherte Runden bleiben erhalten; alte Handler und SVG-Pakete bleiben für diese Runden sowie bestehende `map`-Importe verfügbar. Die neue Anwendung benötigt keine benachbarte WorldQuiz-Installation. `python3 server/scripts/bundle-geography.py` erstellt die unveränderlichen Originaldokumente aus den mitgelieferten Quellständen neu.

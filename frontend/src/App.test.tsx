@@ -274,3 +274,51 @@ describe("learning flow", () => {
     );
   });
 });
+
+it("selects Welt topics and preserves the continent when switching out of marine mode", async () => {
+  const fetcher = vi
+    .spyOn(globalThis, "fetch")
+    .mockImplementation(async (url) => {
+      const path = String(url).split("/api/v1")[1];
+      if (path === "/collections")
+        return Response.json(
+          collections.map((c) =>
+            c.builtin
+              ? {
+                  ...c,
+                  map_viewports: ["Europa"],
+                  quiz_topics: [
+                    { id: "country", label: "Länder finden", worldwide: false },
+                    {
+                      id: "marine",
+                      label: "Ozeane & Meere finden",
+                      worldwide: true,
+                    },
+                    { id: "flag", label: "Flaggenquiz", worldwide: false },
+                  ],
+                }
+              : c,
+          ),
+        );
+      if (path === "/progress") return Response.json(progress);
+      if (path === "/sessions/active") return Response.json(null);
+      return Response.json(session);
+    });
+  render(<App />);
+  const user = userEvent.setup();
+  await screen.findByLabelText("Thema");
+  await user.click(screen.getByRole("button", { name: /^Quiz/ }));
+  await user.selectOptions(screen.getByLabelText("Region"), "Europa");
+  await user.selectOptions(screen.getByLabelText("Spielmodus"), "marine");
+  expect(screen.queryByLabelText("Region")).not.toBeInTheDocument();
+  await user.selectOptions(screen.getByLabelText("Spielmodus"), "flag");
+  expect(screen.getByLabelText("Region")).toHaveValue("Europa");
+  await user.click(screen.getByRole("button", { name: "Quiz starten" }));
+  await screen.findByRole("heading", { name: "Hauptstadt Frankreichs?" });
+  const start = fetcher.mock.calls.find(([, init]) => init?.method === "POST");
+  expect(JSON.parse(start![1]!.body as string)).toMatchObject({
+    topic: "flag",
+    region: "Europa",
+    collection_id: "countries",
+  });
+});

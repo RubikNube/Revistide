@@ -88,3 +88,11 @@ Anwendungscode: GPL-3.0-or-later, siehe [LICENSE](LICENSE). Länderkarte und Kar
 `npm run test:e2e --prefix frontend` startet eigene Testserver mit einer temporären SQLite-Datei. Der Test prüft die Desktop- und Mobile-Ansichten in Chromium.
 
 Standardmäßig nutzt der Test ein installiertes `/usr/bin/chromium`. Alternativ kannst du `CHROMIUM_PATH` setzen oder den Playwright-Browser mit `cd frontend && npx playwright install chromium` installieren. Screenshots und Fehler-Traces liegen unter `frontend/test-results/`.
+
+
+## Weitere Welt-Modi und eigene Orte
+
+Das Weltquiz bietet zusätzlich Hauptstädte, Flaggen, Einwohnerzahlen, Flüsse, Berge, Ozeane und Meere, Seen, berühmte Städte und gemischte Runden. Unter **Meine Listen → Neue Liste → Orte auf der Karte** kannst du eigene geografische Quizlisten mit Namen und Breitengrad/Längengrad erstellen, bearbeiten und als JSON austauschen. Berge und Städte verwenden dieselbe Punktdarstellung wie eigene Sehenswürdigkeiten. Siehe [Ortslisten und Format](docs/CONTENT.md#punktbasierte-ortslisten).
+
+
+Geografische Listen sind jetzt direkt bearbeitbar: Punkte, Linien und Flächen werden als GeoJSON-Koordinaten gespeichert und für Lernkarte sowie Quiz gemeinsam verwendet. Gebündelte Listen können mit Änderungsvorschau auf ihr Original zurückgesetzt werden; Länder bleiben geschützt. Eigene Listen können an gemischten Quizrunden teilnehmen. [Geografische Sammlungen und Migration](docs/CONTENT.md#editierbare-geografische-sammlungen-version-2).

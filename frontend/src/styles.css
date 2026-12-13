@@ -1598,3 +1598,292 @@ textarea::placeholder {
 .typed-answer .primary {
   justify-self: start;
 }
+
+/* Geographic quizzes share marker and feedback behavior across categories. */
+.quiz-flag {
+  display: block;
+  width: min(220px, 70%);
+  max-height: 135px;
+  object-fit: contain;
+  margin: 1rem 0;
+}
+.point-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.coordinate-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.location-marker {
+  pointer-events: all;
+}
+.location-city .marker-dot {
+  fill: #a971dc;
+}
+.location-mountain .marker-dot {
+  fill: #bf934d;
+}
+.river .river-line,
+.river .river-hit {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.river .river-line {
+  stroke: #269ad0;
+  stroke-width: 3.5;
+  pointer-events: none;
+}
+.river .river-hit {
+  stroke: transparent;
+  stroke-width: 20;
+  pointer-events: stroke;
+}
+.river:hover .river-line,
+.river:focus-visible .river-line {
+  stroke: var(--map-hover-stroke);
+  stroke-width: 5;
+}
+.river.is-correct .river-line {
+  stroke: var(--marker-correct);
+  stroke-width: 6;
+}
+.river.is-wrong .river-line {
+  stroke: var(--marker-wrong);
+  stroke-width: 6;
+}
+.water .water-area {
+  fill: #358cae;
+  fill-opacity: 0.3;
+  stroke: #397f98;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.water:hover .water-area,
+.water:focus-visible .water-area {
+  fill: var(--map-hover);
+  fill-opacity: 1;
+  stroke: var(--map-hover-stroke);
+  stroke-width: 2;
+}
+.water.is-correct .water-area {
+  fill: var(--map-correct);
+  fill-opacity: 1;
+  stroke: var(--marker-correct);
+}
+.water.is-wrong .water-area {
+  fill: var(--map-wrong);
+  fill-opacity: 1;
+  stroke: var(--marker-wrong);
+}
+.lake-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+.lake-dot {
+  fill: #269ad0;
+  stroke: var(--marker-stroke);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.lake.is-correct .lake-dot {
+  fill: var(--marker-correct);
+}
+.lake.is-wrong .lake-dot {
+  fill: var(--marker-wrong);
+}
+@media (max-width: 480px) {
+  .coordinate-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.learning-layer-panel {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.learning-layer-panel h2 {
+  margin: 0 0 8px;
+}
+.learning-layer-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 0;
+  padding: 10px 0;
+  margin: 0;
+  min-width: 0;
+}
+.learning-layer-options legend {
+  font-weight: 600;
+}
+.learning-layer-option {
+  min-width: 0;
+  max-width: 100%;
+}
+.learning-layer-option label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.learning-layer-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--map-marker);
+}
+.layer-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  border: 1px solid var(--map-stroke);
+}
+.layer-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.learning-overlay .location-marker .marker-dot {
+  fill: var(--layer-color);
+}
+.learning-overlay .location-marker.is-selected .marker-dot {
+  fill: var(--marker-correct);
+  stroke-width: 2;
+}
+.learning-overlay .river.is-selected .river-line {
+  stroke: var(--map-selected-stroke);
+  stroke-width: 6;
+}
+.learning-overlay .water.is-selected .water-area {
+  fill: var(--map-selected);
+  fill-opacity: 1;
+  stroke: var(--map-selected-stroke);
+  stroke-width: 2;
+}
+.learning-overlay .lake.is-selected .lake-dot {
+  fill: var(--marker-correct);
+}
+.mapHost .country.learning-country-muted,
+.mapHost .country.learning-country-muted:hover {
+  fill: var(--map-land);
+  stroke: var(--map-stroke);
+  stroke-width: 0.7;
+  cursor: default;
+}
+.mapHost .marker.learning-country-muted {
+  display: none;
+}
+
+.geographic-feature .geometry-line,
+.geographic-feature .geometry-hit {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.geographic-feature .geometry-line {
+  stroke: var(--geo-color);
+  stroke-width: var(--geo-line-width);
+  pointer-events: none;
+}
+.geographic-feature .geometry-hit {
+  stroke: transparent;
+  stroke-width: 20;
+  pointer-events: stroke;
+}
+.geographic-feature .geometry-polygon {
+  fill: var(--geo-color);
+  fill-opacity: var(--geo-opacity);
+  stroke: var(--geo-color);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.geographic-feature .marker-dot,
+.geographic-feature .marker-symbol {
+  fill: var(--geo-color);
+  stroke: var(--marker-stroke);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.geographic-feature:focus-visible .geometry-polygon,
+.geographic-feature:hover .geometry-polygon {
+  fill-opacity: 0.65;
+  stroke: var(--map-hover-stroke);
+  stroke-width: 2;
+}
+.geographic-feature:focus-visible .marker-symbol {
+  stroke: var(--map-hover-stroke);
+  stroke-width: 2;
+}
+.geographic-feature.is-selected .geometry-polygon,
+.geographic-feature.is-correct .geometry-polygon {
+  fill: var(--map-correct);
+  fill-opacity: 0.8;
+  stroke: var(--marker-correct);
+}
+.geographic-feature.is-wrong .geometry-polygon {
+  fill: var(--map-wrong);
+  fill-opacity: 0.8;
+  stroke: var(--marker-wrong);
+}
+.geographic-feature.is-selected .geometry-line,
+.geographic-feature.is-correct .geometry-line {
+  stroke: var(--marker-correct);
+  stroke-width: 5;
+}
+.geographic-feature.is-wrong .geometry-line {
+  stroke: var(--marker-wrong);
+  stroke-width: 5;
+}
+.geographic-feature.is-selected .marker-dot,
+.geographic-feature.is-selected .marker-symbol,
+.geographic-feature.is-correct .marker-dot,
+.geographic-feature.is-correct .marker-symbol {
+  fill: var(--marker-correct);
+}
+.geographic-feature.is-wrong .marker-dot,
+.geographic-feature.is-wrong .marker-symbol {
+  fill: var(--marker-wrong);
+}
+.has-geography .country:not([data-feature-id]),
+.has-geography .country:not([data-feature-id]):hover {
+  fill: var(--map-land);
+  stroke: var(--map-stroke);
+  stroke-width: 0.7;
+  cursor: default;
+}
+.detail-row {
+  display: contents;
+}
+.geo-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+.geo-json {
+  min-height: 130px;
+  font-family: monospace;
+}
+.geo-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}

@@ -1,0 +1,925 @@
+{
+  "id": "world-marine",
+  "title": "Ozeane & Meere",
+  "selection": "shape",
+  "features": [
+    {
+      "id": "marine-pacific",
+      "label": "Pazifischer Ozean",
+      "anchor": [
+        160.49,
+        205.82
+      ]
+    },
+    {
+      "id": "marine-atlantic",
+      "label": "Atlantischer Ozean",
+      "anchor": [
+        491.95,
+        184.94
+      ]
+    },
+    {
+      "id": "marine-indian",
+      "label": "Indischer Ozean",
+      "anchor": [
+        835.45,
+        378.18
+      ]
+    },
+    {
+      "id": "marine-arctic",
+      "label": "Arktischer Ozean",
+      "anchor": [
+        600.0,
+        11.06
+      ]
+    },
+    {
+      "id": "marine-southern",
+      "label": "Südlicher Ozean",
+      "anchor": [
+        785.09,
+        539.66
+      ]
+    },
+    {
+      "id": "marine-mediterranean",
+      "label": "Mittelmeer",
+      "anchor": [
+        653.1,
+        144.65
+      ]
+    },
+    {
+      "id": "marine-north-sea",
+      "label": "Nordsee",
+      "anchor": [
+        607.59,
+        70.03
+      ]
+    },
+    {
+      "id": "marine-baltic",
+      "label": "Ostsee",
+      "anchor": [
+        647.64,
+        66.94
+      ]
+    },
+    {
+      "id": "marine-black-sea",
+      "label": "Schwarzes Meer",
+      "anchor": [
+        695.53,
+        114.31
+      ]
+    },
+    {
+      "id": "marine-red-sea",
+      "label": "Rotes Meer",
+      "anchor": [
+        719.3,
+        205.82
+      ]
+    },
+    {
+      "id": "marine-caribbean",
+      "label": "Karibisches Meer",
+      "anchor": [
+        361.49,
+        227.06
+      ]
+    },
+    {
+      "id": "marine-arabian",
+      "label": "Arabisches Meer",
+      "anchor": [
+        806.71,
+        227.06
+      ]
+    },
+    {
+      "id": "marine-south-china",
+      "label": "Südchinesisches Meer",
+      "anchor": [
+        962.54,
+        227.06
+      ]
+    },
+    {
+      "id": "marine-east-china",
+      "label": "Ostchinesisches Meer",
+      "anchor": [
+        981.32,
+        172.63
+      ]
+    },
+    {
+      "id": "marine-japan",
+      "label": "Japanisches Meer",
+      "anchor": [
+        986.82,
+        125.46
+      ]
+    },
+    {
+      "id": "marine-bering",
+      "label": "Beringmeer",
+      "anchor": [
+        161.19,
+        66.94
+      ]
+    },
+    {
+      "id": "marine-okhotsk",
+      "label": "Ochotskisches Meer",
+      "anchor": [
+        983.16,
+        73.16
+      ]
+    },
+    {
+      "id": "marine-coral",
+      "label": "Korallenmeer",
+      "anchor": [
+        1086.6,
+        378.18
+      ]
+    },
+    {
+      "id": "marine-tasman",
+      "label": "Tasmansee",
+      "anchor": [
+        1066.77,
+        447.11
+      ]
+    },
+    {
+      "id": "marine-weddell",
+      "label": "Weddellmeer",
+      "anchor": [
+        516.55,
+        561.2
+      ]
+    },
+    {
+      "id": "marine-philippine-sea",
+      "label": "Philippinensee",
+      "anchor": [
+        1025.17,
+        224.4
+      ]
+    },
+    {
+      "id": "marine-bay-of-bengal",
+      "label": "Golf von Bengalen",
+      "anchor": [
+        875.65,
+        228.96
+      ]
+    },
+    {
+      "id": "marine-beaufort-sea",
+      "label": "Beaufortsee",
+      "anchor": [
+        293.67,
+        29.48
+      ]
+    },
+    {
+      "id": "marine-gulf-of-mexico",
+      "label": "Golf von Mexiko",
+      "anchor": [
+        325.48,
+        185.95
+      ]
+    },
+    {
+      "id": "marine-labrador-sea",
+      "label": "Labradorsee",
+      "anchor": [
+        463.45,
+        68.59
+      ]
+    },
+    {
+      "id": "marine-hudson-bay",
+      "label": "Hudson Bay",
+      "anchor": [
+        390.93,
+        56.97
+      ]
+    },
+    {
+      "id": "marine-baffin-bay",
+      "label": "Baffin Bay",
+      "anchor": [
+        459.36,
+        25.4
+      ]
+    },
+    {
+      "id": "marine-gulf-of-alaska",
+      "label": "Golf von Alaska",
+      "anchor": [
+        240.67,
+        61.87
+      ]
+    },
+    {
+      "id": "marine-persian-gulf",
+      "label": "Persischer Golf",
+      "anchor": [
+        765.4,
+        181.1
+      ]
+    },
+    {
+      "id": "marine-celebes-sea",
+      "label": "Celebessee",
+      "anchor": [
+        992.31,
+        276.17
+      ]
+    },
+    {
+      "id": "marine-sulu-sea",
+      "label": "Sulusee",
+      "anchor": [
+        986.12,
+        256.48
+      ]
+    },
+    {
+      "id": "marine-norwegian-sea",
+      "label": "Europäisches Nordmeer",
+      "anchor": [
+        622.41,
+        28.63
+      ]
+    },
+    {
+      "id": "marine-greenland-sea",
+      "label": "Grönlandsee",
+      "anchor": [
+        593.23,
+        17.89
+      ]
+    },
+    {
+      "id": "marine-banda-sea",
+      "label": "Bandasee",
+      "anchor": [
+        1007.7,
+        319.79
+      ]
+    },
+    {
+      "id": "marine-bay-of-biscay",
+      "label": "Biskaya",
+      "anchor": [
+        587.93,
+        107.53
+      ]
+    },
+    {
+      "id": "marine-mozambique-channel",
+      "label": "Straße von Mosambik",
+      "anchor": [
+        724.01,
+        379.05
+      ]
+    },
+    {
+      "id": "marine-gulf-of-guinea",
+      "label": "Golf von Guinea",
+      "anchor": [
+        602.54,
+        275.22
+      ]
+    },
+    {
+      "id": "marine-barents-sea",
+      "label": "Barentssee",
+      "anchor": [
+        693.21,
+        18.68
+      ]
+    },
+    {
+      "id": "marine-inner-seas",
+      "label": "Hebridensee",
+      "anchor": [
+        583.08,
+        69.48
+      ]
+    },
+    {
+      "id": "marine-irish-sea",
+      "label": "Irische See",
+      "anchor": [
+        586.33,
+        80.53
+      ]
+    },
+    {
+      "id": "marine-java-sea",
+      "label": "Javasee",
+      "anchor": [
+        945.98,
+        308.45
+      ]
+    },
+    {
+      "id": "marine-andaman-sea",
+      "label": "Andamanensee",
+      "anchor": [
+        905.88,
+        244.07
+      ]
+    },
+    {
+      "id": "marine-yellow-sea",
+      "label": "Gelbes Meer",
+      "anchor": [
+        962.04,
+        143.95
+      ]
+    },
+    {
+      "id": "marine-chukchi-sea",
+      "label": "Tschuktschensee",
+      "anchor": [
+        222.46,
+        33.09
+      ]
+    },
+    {
+      "id": "marine-bahia-de-campeche",
+      "label": "Bahía de Campeche",
+      "anchor": [
+        306.34,
+        205.16
+      ]
+    },
+    {
+      "id": "marine-arafura-sea",
+      "label": "Arafurasee",
+      "anchor": [
+        1037.76,
+        333.79
+      ]
+    },
+    {
+      "id": "marine-timor-sea",
+      "label": "Timorsee",
+      "anchor": [
+        1008.21,
+        339.7
+      ]
+    },
+    {
+      "id": "marine-gulf-of-thailand",
+      "label": "Golf von Thailand",
+      "anchor": [
+        927.66,
+        249.15
+      ]
+    },
+    {
+      "id": "marine-laccadive-sea",
+      "label": "Lakkadivensee",
+      "anchor": [
+        844.74,
+        261.82
+      ]
+    },
+    {
+      "id": "marine-bellingshausen-sea",
+      "label": "Bellingshausen-See",
+      "anchor": [
+        416.92,
+        556.6
+      ]
+    },
+    {
+      "id": "marine-amundsen-sea",
+      "label": "Amundsensee",
+      "anchor": [
+        373.49,
+        559.81
+      ]
+    },
+    {
+      "id": "marine-davis-strait",
+      "label": "Davisstraße",
+      "anchor": [
+        463.49,
+        49.32
+      ]
+    },
+    {
+      "id": "marine-kara-sea",
+      "label": "Karasee",
+      "anchor": [
+        772.2,
+        18.61
+      ]
+    },
+    {
+      "id": "marine-laptev-sea",
+      "label": "Laptewsee",
+      "anchor": [
+        842.98,
+        19.11
+      ]
+    },
+    {
+      "id": "marine-great-australian-bight",
+      "label": "Große Australische Bucht",
+      "anchor": [
+        974.33,
+        439.63
+      ]
+    },
+    {
+      "id": "marine-gulf-of-aden",
+      "label": "Golf von Aden",
+      "anchor": [
+        751.27,
+        238.46
+      ]
+    },
+    {
+      "id": "marine-gulf-of-oman",
+      "label": "Golf von Oman",
+      "anchor": [
+        781.52,
+        184.39
+      ]
+    },
+    {
+      "id": "marine-tyrrhenian-sea",
+      "label": "Tyrrhenisches Meer",
+      "anchor": [
+        636.62,
+        126.82
+      ]
+    },
+    {
+      "id": "marine-white-sea",
+      "label": "Weißes Meer",
+      "anchor": [
+        686.19,
+        42.41
+      ]
+    },
+    {
+      "id": "marine-sea-of-azov",
+      "label": "Asowsches Meer",
+      "anchor": [
+        700.37,
+        103.22
+      ]
+    },
+    {
+      "id": "marine-james-bay",
+      "label": "James Bay",
+      "anchor": [
+        391.47,
+        77.59
+      ]
+    },
+    {
+      "id": "marine-gulf-of-carpentaria",
+      "label": "Golf von Carpentaria",
+      "anchor": [
+        1040.66,
+        356.79
+      ]
+    },
+    {
+      "id": "marine-golfo-de-california",
+      "label": "Golf von Kalifornien",
+      "anchor": [
+        260.42,
+        181.41
+      ]
+    },
+    {
+      "id": "marine-hudson-strait",
+      "label": "Hudsonstraße",
+      "anchor": [
+        421.65,
+        49.58
+      ]
+    },
+    {
+      "id": "marine-english-channel",
+      "label": "Ärmelkanal",
+      "anchor": [
+        591.95,
+        90.28
+      ]
+    },
+    {
+      "id": "marine-gulf-of-honduras",
+      "label": "Golf von Honduras",
+      "anchor": [
+        320.86,
+        222.0
+      ]
+    },
+    {
+      "id": "marine-gulf-of-bothnia",
+      "label": "Bottnischer Meerbusen",
+      "anchor": [
+        646.37,
+        53.67
+      ]
+    },
+    {
+      "id": "marine-adriatic-sea",
+      "label": "Adriatisches Meer",
+      "anchor": [
+        647.62,
+        117.42
+      ]
+    },
+    {
+      "id": "marine-ionian-sea",
+      "label": "Ionisches Meer",
+      "anchor": [
+        652.3,
+        134.28
+      ]
+    },
+    {
+      "id": "marine-molucca-sea",
+      "label": "Molukkensee",
+      "anchor": [
+        1006.02,
+        292.03
+      ]
+    },
+    {
+      "id": "marine-bismarck-sea",
+      "label": "Bismarcksee",
+      "anchor": [
+        1075.32,
+        306.04
+      ]
+    },
+    {
+      "id": "marine-solomon-sea",
+      "label": "Salomonensee",
+      "anchor": [
+        1096.99,
+        330.13
+      ]
+    },
+    {
+      "id": "marine-ceram-sea",
+      "label": "Seramsee",
+      "anchor": [
+        1019.9,
+        302.57
+      ]
+    },
+    {
+      "id": "marine-inner-sea",
+      "label": "Seto-Inlandsee",
+      "anchor": [
+        991.33,
+        149.24
+      ]
+    },
+    {
+      "id": "marine-balearic-sea",
+      "label": "Balearen-Meer",
+      "anchor": [
+        605.53,
+        125.53
+      ]
+    },
+    {
+      "id": "marine-aegean-sea",
+      "label": "Ägäisches Meer",
+      "anchor": [
+        670.44,
+        126.78
+      ]
+    },
+    {
+      "id": "marine-bo-hai",
+      "label": "Golf von Bohai",
+      "anchor": [
+        944.78,
+        129.05
+      ]
+    },
+    {
+      "id": "marine-east-siberian-sea",
+      "label": "Ostsibirische See",
+      "anchor": [
+        937.02,
+        26.18
+      ]
+    },
+    {
+      "id": "marine-lincoln-sea",
+      "label": "Lincolnsee",
+      "anchor": [
+        489.55,
+        11.93
+      ]
+    },
+    {
+      "id": "marine-kattegat",
+      "label": "Kattegat",
+      "anchor": [
+        628.79,
+        67.65
+      ]
+    },
+    {
+      "id": "marine-sea-of-crete",
+      "label": "Kretisches Meer",
+      "anchor": [
+        670.32,
+        140.12
+      ]
+    },
+    {
+      "id": "marine-ligurian-sea",
+      "label": "Ligurisches Meer",
+      "anchor": [
+        624.63,
+        111.16
+      ]
+    },
+    {
+      "id": "marine-alboran-sea",
+      "label": "Alborán-Meer",
+      "anchor": [
+        589.48,
+        140.92
+      ]
+    },
+    {
+      "id": "marine-davis-sea",
+      "label": "Davissee",
+      "anchor": [
+        828.41,
+        539.23
+      ]
+    },
+    {
+      "id": "marine-sea-of-marmara",
+      "label": "Marmarameer",
+      "anchor": [
+        681.28,
+        122.54
+      ]
+    },
+    {
+      "id": "marine-bali-sea",
+      "label": "Balisee",
+      "anchor": [
+        972.65,
+        326.81
+      ]
+    },
+    {
+      "id": "marine-halmahera-sea",
+      "label": "Halmaherasee",
+      "anchor": [
+        1018.15,
+        296.17
+      ]
+    },
+    {
+      "id": "marine-flores-sea",
+      "label": "Floressee",
+      "anchor": [
+        985.26,
+        326.17
+      ]
+    },
+    {
+      "id": "marine-sibuyan-sea",
+      "label": "Sibuyan-See",
+      "anchor": [
+        991.17,
+        236.83
+      ]
+    },
+    {
+      "id": "marine-bohol-sea",
+      "label": "Mindanaosee",
+      "anchor": [
+        999.71,
+        251.96
+      ]
+    },
+    {
+      "id": "marine-samar-sea",
+      "label": "Samar-See",
+      "anchor": [
+        997.89,
+        240.4
+      ]
+    },
+    {
+      "id": "marine-visayan-sea",
+      "label": "Visayas-See",
+      "anchor": [
+        995.51,
+        241.56
+      ]
+    },
+    {
+      "id": "marine-savu-sea",
+      "label": "Sawusee",
+      "anchor": [
+        991.06,
+        331.32
+      ]
+    },
+    {
+      "id": "marine-sargasso-sea",
+      "label": "Sargassosee",
+      "anchor": [
+        416.48,
+        174.54
+      ]
+    },
+    {
+      "id": "marine-salish-sea",
+      "label": "Salish Sea",
+      "anchor": [
+        267.97,
+        91.63
+      ]
+    },
+    {
+      "id": "marine-ross-sea",
+      "label": "Rossmeer",
+      "anchor": [
+        263.14,
+        563.06
+      ]
+    },
+    {
+      "id": "marine-gulf-of-finland",
+      "label": "Finnischer Meerbusen",
+      "anchor": [
+        663.68,
+        58.38
+      ]
+    },
+    {
+      "id": "marine-gulf-of-saint-lawrence",
+      "label": "Sankt-Lorenz-Golf",
+      "anchor": [
+        430.07,
+        96.57
+      ]
+    },
+    {
+      "id": "marine-gulf-of-tonkin",
+      "label": "Golf von Tonkin",
+      "anchor": [
+        939.46,
+        204.54
+      ]
+    },
+    {
+      "id": "marine-skagerrak",
+      "label": "Skagerrak",
+      "anchor": [
+        622.35,
+        63.91
+      ]
+    },
+    {
+      "id": "marine-malacca-strait",
+      "label": "Straße von Malakka",
+      "anchor": [
+        916.51,
+        265.69
+      ]
+    },
+    {
+      "id": "marine-singapore-strait",
+      "label": "Straße von Singapur",
+      "anchor": [
+        936.99,
+        286.34
+      ]
+    },
+    {
+      "id": "marine-makassar-strait",
+      "label": "Straße von Makassar",
+      "anchor": [
+        980.86,
+        300.78
+      ]
+    },
+    {
+      "id": "marine-taiwan-strait",
+      "label": "Taiwanstraße",
+      "anchor": [
+        968.76,
+        189.33
+      ]
+    },
+    {
+      "id": "marine-korea-strait",
+      "label": "Koreastraße",
+      "anchor": [
+        981.16,
+        147.58
+      ]
+    },
+    {
+      "id": "marine-bass-strait",
+      "label": "Bass-Straße",
+      "anchor": [
+        1019.78,
+        456.56
+      ]
+    },
+    {
+      "id": "marine-cook-strait",
+      "label": "Cookstraße",
+      "anchor": [
+        1095.73,
+        464.01
+      ]
+    },
+    {
+      "id": "marine-torres-strait",
+      "label": "Torresstraße",
+      "anchor": [
+        1056.63,
+        334.14
+      ]
+    },
+    {
+      "id": "marine-magellan-strait",
+      "label": "Magellanstraße",
+      "anchor": [
+        416.71,
+        506.04
+      ]
+    },
+    {
+      "id": "marine-denmark-strait",
+      "label": "Dänemarkstraße",
+      "anchor": [
+        541.97,
+        41.07
+      ]
+    }
+  ],
+  "viewports": {
+    "Afrika": {
+      "x": 465,
+      "y": 155,
+      "width": 315,
+      "height": 310
+    },
+    "Asien": {
+      "x": 650,
+      "y": 25,
+      "width": 525,
+      "height": 355
+    },
+    "Europa": {
+      "x": 490,
+      "y": 18,
+      "width": 245,
+      "height": 190
+    },
+    "Nordamerika": {
+      "x": 85,
+      "y": 30,
+      "width": 390,
+      "height": 285
+    },
+    "Südamerika": {
+      "x": 260,
+      "y": 275,
+      "width": 265,
+      "height": 275
+    },
+    "Ozeanien": {
+      "x": 860,
+      "y": 285,
+      "width": 325,
+      "height": 220
+    }
+  }
+}

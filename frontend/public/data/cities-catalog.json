@@ -1,0 +1,578 @@
+[
+  {
+    "code": "city-cairo",
+    "name": "Kairo",
+    "continent": "Afrika",
+    "countryCode": "eg",
+    "coordinates": [
+      31.248022,
+      30.051906
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kairo",
+    "sourceId": 1159151603
+  },
+  {
+    "code": "city-casablanca",
+    "name": "Casablanca",
+    "continent": "Afrika",
+    "countryCode": "ma",
+    "coordinates": [
+      -7.618313,
+      33.601922
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Casablanca",
+    "sourceId": 1159151521
+  },
+  {
+    "code": "city-lagos",
+    "name": "Lagos",
+    "continent": "Afrika",
+    "countryCode": "ng",
+    "coordinates": [
+      3.389585,
+      6.445208
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lagos",
+    "sourceId": 1159151591
+  },
+  {
+    "code": "city-nairobi",
+    "name": "Nairobi",
+    "continent": "Afrika",
+    "countryCode": "ke",
+    "coordinates": [
+      36.814711,
+      -1.281401
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Nairobi",
+    "sourceId": 1159151597
+  },
+  {
+    "code": "city-cape-town",
+    "name": "Kapstadt",
+    "continent": "Afrika",
+    "countryCode": "za",
+    "coordinates": [
+      18.433042,
+      -33.918065
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Kapstadt",
+    "sourceId": 1159151583
+  },
+  {
+    "code": "city-johannesburg",
+    "name": "Johannesburg",
+    "continent": "Afrika",
+    "countryCode": "za",
+    "coordinates": [
+      28.028064,
+      -26.168099
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Johannesburg",
+    "sourceId": 1159151515
+  },
+  {
+    "code": "city-addis-ababa",
+    "name": "Addis Abeba",
+    "continent": "Afrika",
+    "countryCode": "et",
+    "coordinates": [
+      38.698059,
+      9.035256
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Addis%20Abeba",
+    "sourceId": 1159151549
+  },
+  {
+    "code": "city-dakar",
+    "name": "Dakar",
+    "continent": "Afrika",
+    "countryCode": "sn",
+    "coordinates": [
+      -17.475076,
+      14.717778
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Dakar",
+    "sourceId": 1159151513
+  },
+  {
+    "code": "city-tokyo",
+    "name": "Tokio",
+    "continent": "Asien",
+    "countryCode": "jp",
+    "coordinates": [
+      139.749462,
+      35.686963
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Tokio",
+    "sourceId": 1159151609
+  },
+  {
+    "code": "city-beijing",
+    "name": "Peking",
+    "continent": "Asien",
+    "countryCode": "cn",
+    "coordinates": [
+      116.394201,
+      39.90172
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Peking",
+    "sourceId": 1159151595
+  },
+  {
+    "code": "city-shanghai",
+    "name": "Shanghai",
+    "continent": "Asien",
+    "countryCode": "cn",
+    "coordinates": [
+      121.434559,
+      31.218398
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Shanghai",
+    "sourceId": 1159151605
+  },
+  {
+    "code": "city-mumbai",
+    "name": "Mumbai",
+    "continent": "Asien",
+    "countryCode": "in",
+    "coordinates": [
+      72.875839,
+      19.068408
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mumbai",
+    "sourceId": 1159151611
+  },
+  {
+    "code": "city-bangkok",
+    "name": "Bangkok",
+    "continent": "Asien",
+    "countryCode": "th",
+    "coordinates": [
+      100.514699,
+      13.751945
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bangkok",
+    "sourceId": 1159151509
+  },
+  {
+    "code": "city-singapore",
+    "name": "Singapur",
+    "continent": "Asien",
+    "countryCode": "sg",
+    "coordinates": [
+      103.853875,
+      1.294979
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Singapur",
+    "sourceId": 1159151627
+  },
+  {
+    "code": "city-dubai",
+    "name": "Dubai",
+    "continent": "Asien",
+    "countryCode": "ae",
+    "coordinates": [
+      55.286946,
+      25.214912
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Dubai",
+    "sourceId": 1159151497
+  },
+  {
+    "code": "city-istanbul",
+    "name": "Istanbul",
+    "continent": "Asien",
+    "countryCode": "tr",
+    "coordinates": [
+      28.974277,
+      41.017602
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Istanbul",
+    "sourceId": 1159151579
+  },
+  {
+    "code": "city-london",
+    "name": "London",
+    "continent": "Europa",
+    "countryCode": "gb",
+    "coordinates": [
+      -0.118668,
+      51.501941
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/London",
+    "sourceId": 1159151577
+  },
+  {
+    "code": "city-paris",
+    "name": "Paris",
+    "continent": "Europa",
+    "countryCode": "fr",
+    "coordinates": [
+      2.352992,
+      48.858092
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Paris",
+    "sourceId": 1159151613
+  },
+  {
+    "code": "city-berlin",
+    "name": "Berlin",
+    "continent": "Europa",
+    "countryCode": "de",
+    "coordinates": [
+      13.399603,
+      52.523764
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Berlin",
+    "sourceId": 1159151529
+  },
+  {
+    "code": "city-rome",
+    "name": "Rom",
+    "continent": "Europa",
+    "countryCode": "it",
+    "coordinates": [
+      12.481313,
+      41.897902
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Rom",
+    "sourceId": 1159151593
+  },
+  {
+    "code": "city-madrid",
+    "name": "Madrid",
+    "continent": "Europa",
+    "countryCode": "es",
+    "coordinates": [
+      -3.685297,
+      40.401972
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Madrid",
+    "sourceId": 1159151503
+  },
+  {
+    "code": "city-barcelona",
+    "name": "Barcelona",
+    "continent": "Europa",
+    "countryCode": "es",
+    "coordinates": [
+      2.181424,
+      41.385245
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Barcelona",
+    "sourceId": 1159151261
+  },
+  {
+    "code": "city-amsterdam",
+    "name": "Amsterdam",
+    "continent": "Europa",
+    "countryCode": "nl",
+    "coordinates": [
+      4.914694,
+      52.351914
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Amsterdam",
+    "sourceId": 1159151519
+  },
+  {
+    "code": "city-moscow",
+    "name": "Moskau",
+    "continent": "Europa",
+    "countryCode": "ru",
+    "coordinates": [
+      37.613577,
+      55.75411
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Moskau",
+    "sourceId": 1159151585
+  },
+  {
+    "code": "city-new-york",
+    "name": "New York",
+    "continent": "Nordamerika",
+    "countryCode": "us",
+    "coordinates": [
+      -73.995718,
+      40.721562
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/New_York_City",
+    "sourceId": 1159151575
+  },
+  {
+    "code": "city-los-angeles",
+    "name": "Los Angeles",
+    "continent": "Nordamerika",
+    "countryCode": "us",
+    "coordinates": [
+      -118.231986,
+      34.049219
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Los%20Angeles",
+    "sourceId": 1159151569
+  },
+  {
+    "code": "city-san-francisco",
+    "name": "San Francisco",
+    "continent": "Nordamerika",
+    "countryCode": "us",
+    "coordinates": [
+      -122.3996,
+      37.784263
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/San%20Francisco",
+    "sourceId": 1159151479
+  },
+  {
+    "code": "city-chicago",
+    "name": "Chicago",
+    "continent": "Nordamerika",
+    "countryCode": "us",
+    "coordinates": [
+      -87.635237,
+      41.847961
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Chicago",
+    "sourceId": 1159151491
+  },
+  {
+    "code": "city-toronto",
+    "name": "Toronto",
+    "continent": "Nordamerika",
+    "countryCode": "ca",
+    "coordinates": [
+      -79.389459,
+      43.664645
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Toronto",
+    "sourceId": 1159151557
+  },
+  {
+    "code": "city-vancouver",
+    "name": "Vancouver",
+    "continent": "Nordamerika",
+    "countryCode": "ca",
+    "coordinates": [
+      -123.12359,
+      49.275362
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Vancouver",
+    "sourceId": 1159151555
+  },
+  {
+    "code": "city-mexico-city",
+    "name": "Mexiko-Stadt",
+    "continent": "Nordamerika",
+    "countryCode": "mx",
+    "coordinates": [
+      -99.132934,
+      19.444388
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Mexiko-Stadt",
+    "sourceId": 1159151587
+  },
+  {
+    "code": "city-havana",
+    "name": "Havanna",
+    "continent": "Nordamerika",
+    "countryCode": "cu",
+    "coordinates": [
+      -82.366128,
+      23.133905
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Havanna",
+    "sourceId": 1159151347
+  },
+  {
+    "code": "city-rio-de-janeiro",
+    "name": "Rio de Janeiro",
+    "continent": "Südamerika",
+    "countryCode": "br",
+    "coordinates": [
+      -43.212117,
+      -22.907308
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Rio%20de%20Janeiro",
+    "sourceId": 1159151619
+  },
+  {
+    "code": "city-sao-paulo",
+    "name": "São Paulo",
+    "continent": "Südamerika",
+    "countryCode": "br",
+    "coordinates": [
+      -46.626966,
+      -23.556734
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/S%C3%A3o%20Paulo",
+    "sourceId": 1159151621
+  },
+  {
+    "code": "city-buenos-aires",
+    "name": "Buenos Aires",
+    "continent": "Südamerika",
+    "countryCode": "ar",
+    "coordinates": [
+      -58.432513,
+      -34.610715
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Buenos%20Aires",
+    "sourceId": 1159151559
+  },
+  {
+    "code": "city-lima",
+    "name": "Lima",
+    "continent": "Südamerika",
+    "countryCode": "pe",
+    "coordinates": [
+      -77.052008,
+      -12.046067
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Lima",
+    "sourceId": 1159151511
+  },
+  {
+    "code": "city-santiago",
+    "name": "Santiago de Chile",
+    "continent": "Südamerika",
+    "countryCode": "cl",
+    "coordinates": [
+      -70.650504,
+      -33.440205
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Santiago_de_Chile",
+    "sourceId": 1159151615
+  },
+  {
+    "code": "city-bogota",
+    "name": "Bogotá",
+    "continent": "Südamerika",
+    "countryCode": "co",
+    "coordinates": [
+      -74.08529,
+      4.598369
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Bogot%C3%A1",
+    "sourceId": 1159151601
+  },
+  {
+    "code": "city-quito",
+    "name": "Quito",
+    "continent": "Südamerika",
+    "countryCode": "ec",
+    "coordinates": [
+      -78.501997,
+      -0.213042
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Quito",
+    "sourceId": 1159150847
+  },
+  {
+    "code": "city-montevideo",
+    "name": "Montevideo",
+    "continent": "Südamerika",
+    "countryCode": "uy",
+    "coordinates": [
+      -56.186823,
+      -34.905376
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Montevideo",
+    "sourceId": 1159150469
+  },
+  {
+    "code": "city-sydney",
+    "name": "Sydney",
+    "continent": "Ozeanien",
+    "countryCode": "au",
+    "coordinates": [
+      151.212548,
+      -33.871373
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Sydney",
+    "sourceId": 1159151623
+  },
+  {
+    "code": "city-melbourne",
+    "name": "Melbourne",
+    "continent": "Ozeanien",
+    "countryCode": "au",
+    "coordinates": [
+      144.97307,
+      -37.818086
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Melbourne",
+    "sourceId": 1159151565
+  },
+  {
+    "code": "city-brisbane",
+    "name": "Brisbane",
+    "continent": "Ozeanien",
+    "countryCode": "au",
+    "coordinates": [
+      153.033147,
+      -27.453085
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Brisbane",
+    "sourceId": 1159151169
+  },
+  {
+    "code": "city-perth",
+    "name": "Perth",
+    "continent": "Ozeanien",
+    "countryCode": "au",
+    "coordinates": [
+      115.838053,
+      -31.953069
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Perth",
+    "sourceId": 1159151475
+  },
+  {
+    "code": "city-auckland",
+    "name": "Auckland",
+    "continent": "Ozeanien",
+    "countryCode": "nz",
+    "coordinates": [
+      174.763027,
+      -36.848055
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Auckland",
+    "sourceId": 1159151703
+  },
+  {
+    "code": "city-wellington",
+    "name": "Wellington",
+    "continent": "Ozeanien",
+    "countryCode": "nz",
+    "coordinates": [
+      174.777201,
+      -41.292068
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Wellington",
+    "sourceId": 1159151699
+  },
+  {
+    "code": "city-suva",
+    "name": "Suva",
+    "continent": "Ozeanien",
+    "countryCode": "fj",
+    "coordinates": [
+      178.441707,
+      -18.133016
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Suva",
+    "sourceId": 1159150917
+  },
+  {
+    "code": "city-port-moresby",
+    "name": "Port Moresby",
+    "continent": "Ozeanien",
+    "countryCode": "pg",
+    "coordinates": [
+      147.192504,
+      -9.464708
+    ],
+    "wikipediaUrl": "https://de.wikipedia.org/wiki/Port%20Moresby",
+    "sourceId": 1159150663
+  }
+]

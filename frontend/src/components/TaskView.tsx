@@ -2,6 +2,7 @@ import { useState, type ComponentType } from "react";
 import type { Country, Question } from "../types";
 import WorldMap from "./WorldMap";
 import MapView from "./MapView";
+import GeographicTask from "./GeographicTask";
 export interface TaskProps {
   question: Question;
   countries: Country[];
@@ -92,7 +93,7 @@ function CountryTask({
     />
   );
 }
-function MapTask({ question, disabled, pending, onAnswer }: TaskProps) {
+function MapTask({ question, region, disabled, pending, onAnswer }: TaskProps) {
   if (!question.map)
     return (
       <p role="alert">Kartenreferenz fehlt. Bitte eine neue Runde starten.</p>
@@ -100,6 +101,20 @@ function MapTask({ question, disabled, pending, onAnswer }: TaskProps) {
   return (
     <MapView
       reference={question.map}
+      region={
+        question.task_type === "point_location" ||
+        ["river", "marine", "lake"].includes(question.topic || "")
+          ? region
+          : undefined
+      }
+      points={question.point_features}
+      markerStyle={
+        question.topic === "mountain"
+          ? "mountain"
+          : question.topic === "city"
+            ? "city"
+            : undefined
+      }
       feedback={question.response}
       selected={pending || undefined}
       onSelect={(id) => {
@@ -113,6 +128,11 @@ export const taskViews: Record<string, ComponentType<TaskProps>> = {
   multiple_choice: MultipleChoice,
   country: CountryTask,
   map: MapTask,
+  point_location: MapTask,
+  geographic: GeographicTask,
+  capital: CountryTask,
+  flag: CountryTask,
+  population: MultipleChoice,
 };
 export default function TaskView(props: TaskProps) {
   const View =

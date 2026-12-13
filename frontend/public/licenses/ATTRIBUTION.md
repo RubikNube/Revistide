@@ -2,7 +2,7 @@
 
 Revistide verwendet die Länderkarte und Kartenbedienung des benachbarten WorldQuiz-Projekts (GPL-3.0-or-later). Der Katalog enthält 198 Länder und Gebiete mit deutschen Namen, Kartenankern und Wikipedia-Links. Beim ersten Start übernimmt das Backend die Länderprofile in SQLite.
 
-Revistide nutzt nur die Länder-Ebene der SVG-Karte aus WorldQuiz. React steuert die Kartenbedienung. Der Server speichert die Lernfortschritte. Revistide enthält keine Flüsse, Berge, Gewässer, Städte oder deren Bilder.
+Revistide nutzt die Länder-, Fluss- und Gewässerebenen der SVG-Karte sowie die Berg- und Stadtkoordinaten aus WorldQuiz. React steuert die Kartenbedienung und legt geografische Punkte mit derselben Equal-Earth-Projektion über die Karte. Der Server speichert die Lernfortschritte. Berg- und Stadtfotos werden nicht mitgeliefert. Weitere Kataloge und Quellstände liegen unter public/data; die vollständigen Quellen stehen in [WorldQuiz-ATTRIBUTION.md](WorldQuiz-ATTRIBUTION.md). Dieser ursprüngliche Nachweis nennt auch Fotos, die Revistide nicht mitliefert.
 
 ## Flaggen (Public Domain)
 
@@ -65,3 +65,8 @@ und Westsahara besitzen auswählbare Profile mit Hinweisen zu ihrem Status.
 Abhängige Gebiete und die Antarktis bleiben Kartenkontext. Kleine Staaten
 und Inselgruppen besitzen zusätzliche Auswahlpunkte. Kartenumrisse sind
 generalisiert und nicht zur Navigation geeignet.
+
+
+## Geografische Darstellung
+
+GeoJSON-Geometrien werden mit d3-geo in Equal Earth projiziert. d3-geo, d3-array und internmap stehen unter ISC; die [Lizenztexte](d3-geo.txt) werden mit ausgeliefert. Gebündelte geografische Originale werden aus den oben genannten Quellständen abgeleitet. Benutzeränderungen werden in SQLite gespeichert; SVG-Geometriepakete bleiben für ältere Runden erhalten.

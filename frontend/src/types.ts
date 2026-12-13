@@ -1,3 +1,53 @@
+import type { Geometry } from "geojson";
+export type GeoGeometry = Exclude<Geometry, { type: "GeometryCollection" }>;
+export interface GeoFeature {
+  type: "Feature";
+  id: string;
+  geometry: GeoGeometry;
+  properties: {
+    name: string;
+    question?: string;
+    description?: string;
+    wikipedia_url?: string;
+    region?: string;
+    [key: string]: unknown;
+  };
+}
+export interface GeoSettings {
+  style: {
+    color: string;
+    point_symbol: "circle" | "triangle" | "square" | "diamond";
+    line_width: number;
+    fill_opacity: number;
+  };
+  render_plane: "above_land" | "below_land";
+  order: number;
+  include_in_mixed: boolean;
+  worldwide: boolean;
+  fields: { key: string; label: string; unit?: string }[];
+}
+export interface GeoReference {
+  id: string;
+  version: string;
+}
+export interface GeoDataset {
+  type: "FeatureCollection";
+  features: GeoFeature[];
+  geography: GeoSettings;
+}
+export interface GeoDocument {
+  schema_version: 2;
+  task_type: "geographic";
+  title: string;
+  geography: GeoSettings;
+  cover_image?: string | null;
+  items: GeoFeature[];
+}
+export interface Detail {
+  label: string;
+  value: unknown;
+  unit?: string | null;
+}
 export interface MapReference {
   id: string;
   version: string;
@@ -8,7 +58,54 @@ export interface MapFeature {
   label: string;
   anchor?: [number, number] | null;
 }
+export interface PointItem {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  question?: string;
+  continent?: string;
+  description?: string;
+  wikipedia_url?: string;
+}
+export interface PointFeature {
+  id: string;
+  label: string;
+  latitude: number;
+  longitude: number;
+}
+export interface LearningFeature extends MapFeature {
+  geometry?: GeoGeometry;
+  properties?: GeoFeature["properties"];
+  details?: Detail[];
+  description?: string;
+  wikipedia_url?: string;
+  latitude?: number;
+  longitude?: number;
+  country?: Country;
+}
+export interface LearningLayer {
+  id: string;
+  title: string;
+  builtin: boolean;
+  kind: "country" | "map" | "point_location" | "geographic";
+  geography?: GeoSettings;
+  geo?: GeoReference;
+  selection: "shape" | "river" | "anchor" | "geometry";
+  color?: string;
+  map?: MapReference;
+  features: LearningFeature[];
+}
+export interface ResolvedLearningLayer extends LearningLayer {
+  svg?: string;
+}
+export interface QuizTopic {
+  id: string;
+  label: string;
+  worldwide: boolean;
+}
 export interface MapDefinition {
+  selection?: "river" | "anchor" | "shape";
   id: string;
   title: string;
   version: string;
@@ -54,7 +151,11 @@ export interface Collection {
   title: string;
   builtin: boolean;
   task_type: string;
-  items: (Item | Country | MapItem)[];
+  items: (Item | Country | MapItem | PointItem | GeoFeature)[];
+  geography?: GeoSettings;
+  editable?: boolean;
+  origin?: string | null;
+  quiz_topics?: QuizTopic[];
   map?: MapReference | null;
   map_viewports?: string[];
   quiz_ready: boolean;
@@ -74,8 +175,18 @@ export interface MapCollectionInput {
   title: string;
   items: MapItem[];
 }
-export type CollectionInput = MultipleChoiceInput | MapCollectionInput;
+export interface PointCollectionInput {
+  schema_version: 1;
+  task_type: "point_location";
+  title: string;
+  cover_image?: string | null;
+  items: PointItem[];
+}
+export type CollectionInput =
+  MultipleChoiceInput | MapCollectionInput | PointCollectionInput | GeoDocument;
 export interface Feedback {
+  details?: Detail[];
+  description?: string;
   selected: string;
   correct: boolean;
   expected: string;
@@ -83,6 +194,11 @@ export interface Feedback {
   wikipedia_url?: string;
 }
 export interface Question {
+  geo?: GeoReference;
+  topic_label?: string;
+  topic?: string;
+  flag?: string;
+  point_features?: PointFeature[];
   answer_style?: AnswerStyle;
   map?: MapReference;
   id: string;
@@ -92,6 +208,8 @@ export interface Question {
   response: Feedback | null;
 }
 export interface Session {
+  collection_id?: string | null;
+  topic?: string | null;
   id: string;
   mode: "quiz" | "review";
   region: string;

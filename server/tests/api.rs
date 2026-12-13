@@ -142,7 +142,7 @@ async fn imports_are_atomic_and_export_round_trips() {
         .fetch_one(&state.db)
         .await
         .unwrap();
-    assert_eq!(count, 1);
+    assert_eq!(count, 6);
     let id = create(&app).await;
     let (status, export) = request(&app, "GET", &format!("/collections/{id}/export"), None).await;
     assert_eq!(status, StatusCode::OK);
@@ -156,7 +156,7 @@ async fn imports_are_atomic_and_export_round_trips() {
         StatusCode::CREATED
     );
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 3);
+    assert_eq!(collections.as_array().unwrap().len(), 8);
 }
 #[tokio::test]
 async fn answers_and_next_are_idempotent_and_recover_on_reload() {
@@ -357,7 +357,7 @@ async fn editing_resets_changed_items_only_and_preserves_history() {
         StatusCode::NO_CONTENT
     );
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 1);
+    assert_eq!(collections.as_array().unwrap().len(), 6);
     let (_, p) = request(&app, "GET", "/progress", None).await;
     assert_eq!(p["attempts"], 1);
     assert_eq!(p["mistakes"], 0);
@@ -419,7 +419,7 @@ async fn restart_and_consistent_backup_restore() {
         let (_, active) = request(&app, "GET", "/sessions/active", None).await;
         assert_eq!(active["id"], s["id"]);
         let (_, collections) = request(&app, "GET", "/collections", None).await;
-        assert_eq!(collections.as_array().unwrap().len(), 2);
+        assert_eq!(collections.as_array().unwrap().len(), 7);
         reopened.db.close().await;
     }
 }
@@ -544,7 +544,7 @@ async fn map_import_quiz_feedback_reviews_and_updates() {
             .as_array()
             .unwrap()
             .len(),
-        1
+        6
     );
     let (status, collection) =
         request(&app, "POST", "/collections/import", Some(map_collection())).await;
@@ -1041,4 +1041,680 @@ async fn later_quizzes_cannot_change_existing_review_style() {
         .unwrap();
     assert_eq!(original["answer_style"], "multiple_choice");
     assert!(!original["options"].as_array().unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn world_topics_seed_once_generate_and_balance_without_duplicate_targets() {
+    let (state, app) = setup().await;
+    api::seed(&state).await.unwrap();
+    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM tasks")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(count, 1058);
+    let (_, collection) = request(&app, "GET", "/collections/countries", None).await;
+    assert_eq!(collection["items"].as_array().unwrap().len(), 198);
+    assert_eq!(collection["quiz_topics"].as_array().unwrap().len(), 10);
+    for (topic, kind, size) in [
+        ("country", "country", 198),
+        ("capital", "capital", 198),
+        ("flag", "flag", 198),
+        ("population", "population", 198),
+        ("river", "geographic", 38),
+        ("mountain", "geographic", 40),
+        ("marine", "geographic", 110),
+        ("lake", "geographic", 30),
+        ("city", "geographic", 48),
+    ] {
+        let task_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM tasks WHERE kind=? AND (collection_id='countries' OR json_extract(payload,'$.topic')=?)").bind(kind).bind(topic).fetch_one(&state.db).await.unwrap();
+        assert!(task_count >= size);
+        let (status, session) = request(
+            &app,
+            "POST",
+            "/sessions",
+            Some(json!({"mode":"quiz","collection_id":"countries","topic":topic,"region":"Welt"})),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{topic}: {session}");
+        assert_eq!(session["questions"].as_array().unwrap().len(), 10);
+        for q in session["questions"].as_array().unwrap() {
+            assert_eq!(q["topic"], topic);
+            assert_eq!(q["task_type"], kind);
+            assert!(q.get("expected").is_none());
+            assert!(q.get("task").is_none());
+            if kind == "geographic" {
+                let data = geographic_data(&app, q).await;
+                assert_eq!(data["features"].as_array().unwrap().len(), size as usize);
+            }
+            if topic == "flag" {
+                assert!(q["flag"].as_str().unwrap().ends_with(".svg"));
+            }
+            if topic == "population" {
+                let options = q["options"].as_array().unwrap();
+                let labels = options
+                    .iter()
+                    .map(|o| o["label"].as_str().unwrap())
+                    .collect::<std::collections::HashSet<_>>();
+                assert_eq!(labels.len(), 4);
+                assert!(q.get("map").is_none());
+            }
+        }
+        let answer = expected(&state, session["id"].as_str().unwrap(), 0).await;
+        let (status, result) = request(
+            &app,
+            "POST",
+            &format!("/sessions/{}/answers", session["id"].as_str().unwrap()),
+            Some(json!({"question_id":session["questions"][0]["id"],"selected":answer})),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{topic}: {result}");
+        assert_eq!(result["questions"][0]["response"]["correct"], true);
+    }
+    for region in ["Welt", "Europa", "Ozeanien"] {
+        let (_, session) = request(
+            &app,
+            "POST",
+            "/sessions",
+            Some(
+                json!({"mode":"quiz","collection_id":"countries","topic":"mixed","region":region}),
+            ),
+        )
+        .await;
+        let questions = session["questions"].as_array().unwrap();
+        assert_eq!(questions.len(), 10);
+        let raw: String = sqlx::query_scalar("SELECT state FROM sessions WHERE id=?")
+            .bind(session["id"].as_str().unwrap())
+            .fetch_one(&state.db)
+            .await
+            .unwrap();
+        let internal: Value = serde_json::from_str(&raw).unwrap();
+        let mut targets = std::collections::HashSet::new();
+        let mut topics = std::collections::HashSet::new();
+        for q in internal["questions"].as_array().unwrap() {
+            let payload = &q["task"]["payload"];
+            let target = payload["code"]
+                .as_str()
+                .unwrap_or(q["task"]["local_id"].as_str().unwrap());
+            assert!(targets.insert(target));
+            let public = questions.iter().find(|p| p["id"] == q["id"]).unwrap();
+            topics.insert(public["topic"].as_str().unwrap());
+            if region != "Welt" {
+                assert_ne!(public["topic"], "marine");
+                assert_eq!(payload["continent"], region);
+            }
+        }
+        assert_eq!(topics.len(), if region == "Welt" { 9 } else { 8 });
+    }
+    let (_, marine) = request(
+        &app,
+        "POST",
+        "/sessions",
+        Some(json!({"mode":"quiz","collection_id":"countries","topic":"marine","region":"Europa"})),
+    )
+    .await;
+    assert_eq!(marine["region"], "Welt");
+    let (status, _) = request(
+        &app,
+        "POST",
+        "/sessions",
+        Some(json!({"mode":"quiz","collection_id":"countries","topic":"unknown"})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+}
+
+fn point_content() -> Value {
+    json!({"schema_version":1,"task_type":"point_location","title":"Sehenswürdigkeiten","items":[
+        {"id":"eiffel","name":"Eiffelturm","latitude":48.8584,"longitude":2.2945,"continent":"Europa","description":"In Paris","wikipedia_url":"https://de.wikipedia.org/wiki/Eiffelturm"},
+        {"id":"liberty","name":"Freiheitsstatue","latitude":40.6892,"longitude":-74.0445,"continent":"Nordamerika"}]})
+}
+#[tokio::test]
+async fn point_lists_roundtrip_snapshot_review_and_content_changes() {
+    let (state, app) = setup().await;
+    let (status, c) = request(&app, "POST", "/collections/import", Some(point_content())).await;
+    assert_eq!(status, StatusCode::CREATED, "{c}");
+    let id = c["id"].as_str().unwrap();
+    let (_, exported) = request(&app, "GET", &format!("/collections/{id}/export"), None).await;
+    assert_eq!(
+        exported,
+        revistide_server::geography::normalize_document(point_content()).unwrap()
+    );
+    let (_, session) = request(
+        &app,
+        "POST",
+        "/sessions",
+        Some(json!({"mode":"quiz","collection_id":id,"region":"Europa"})),
+    )
+    .await;
+    let sid = session["id"].as_str().unwrap();
+    let q = &session["questions"][0];
+    assert_eq!(session["questions"].as_array().unwrap().len(), 1);
+    assert_eq!(q["prompt"], "Wo liegt Eiffelturm?");
+    assert_eq!(
+        geographic_data(&app, q).await["features"]
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+    let (status, _) = request(
+        &app,
+        "POST",
+        &format!("/sessions/{sid}/answers"),
+        Some(json!({"question_id":q["id"],"selected":"de"})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let body = json!({"question_id":q["id"],"selected":"liberty"});
+    let (_, answered) = request(
+        &app,
+        "POST",
+        &format!("/sessions/{sid}/answers"),
+        Some(body.clone()),
+    )
+    .await;
+    assert_eq!(
+        answered["questions"][0]["response"]["description"],
+        "In Paris"
+    );
+    request(
+        &app,
+        "POST",
+        &format!("/sessions/{sid}/answers"),
+        Some(body),
+    )
+    .await;
+    let n: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM attempts")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(n, 1);
+    let (_, active) = request(&app, "GET", "/sessions/active", None).await;
+    assert_eq!(active, answered);
+    let (_, review) = request(&app, "POST", "/sessions", Some(json!({"mode":"review"}))).await;
+    assert_eq!(review["questions"][0]["task_type"], "geographic");
+    assert_eq!(review["questions"][0]["geo"], q["geo"]);
+    let mut changed = point_content();
+    changed["items"][0]["description"] = json!("Ein Turm in Paris");
+    let (status, _) = request(
+        &app,
+        "PUT",
+        &format!("/collections/{id}"),
+        Some(changed.clone()),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let version: i64 = sqlx::query_scalar("SELECT version FROM tasks WHERE id=?")
+        .bind(format!("{id}:eiffel"))
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(version, 1);
+    let n: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM reviews")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(n, 1);
+    changed["items"][0]["latitude"] = json!(49.0);
+    request(&app, "PUT", &format!("/collections/{id}"), Some(changed)).await;
+    let n: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM reviews")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(n, 0);
+    let n: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM attempts")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(n, 1);
+}
+#[tokio::test]
+async fn point_import_validation_is_atomic_and_accepts_boundaries_and_shared_coordinates() {
+    let (_, app) = setup().await;
+    for (key, value) in [
+        ("latitude", json!(91)),
+        ("longitude", json!(-181)),
+        ("name", json!(" ")),
+        ("continent", json!("Atlantis")),
+        ("wikipedia_url", json!("https://example.com")),
+        ("question", json!("")),
+        ("latitude", json!("48")),
+    ] {
+        let mut content = point_content();
+        content["items"][1][key] = value;
+        let (status, _) = request(&app, "POST", "/collections/import", Some(content)).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{key}");
+    }
+    let (_, collections) = request(&app, "GET", "/collections", None).await;
+    assert_eq!(collections.as_array().unwrap().len(), 6);
+    let mut content = point_content();
+    content["items"][1]["id"] = json!("eiffel");
+    assert_eq!(
+        request(&app, "POST", "/collections/import", Some(content))
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+    let mut content = point_content();
+    for item in content["items"].as_array_mut().unwrap() {
+        item["latitude"] = json!(90);
+        item["longitude"] = json!(-180);
+    }
+    assert_eq!(
+        request(&app, "POST", "/collections/import", Some(content))
+            .await
+            .0,
+        StatusCode::CREATED
+    );
+}
+
+#[tokio::test]
+async fn learning_catalog_exposes_builtins_and_live_custom_points_without_recording_attempts() {
+    let (state, app) = setup().await;
+    let response = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/learning/layers")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+    let (status, layers) = request(&app, "GET", "/learning/layers", None).await;
+    assert_eq!(status, StatusCode::OK);
+    let layers = layers.as_array().unwrap();
+    assert_eq!(layers.len(), 6);
+    for (id, count) in [
+        ("country", 198),
+        ("river", 38),
+        ("mountain", 40),
+        ("marine", 110),
+        ("lake", 30),
+        ("city", 48),
+    ] {
+        let layer = layers
+            .iter()
+            .find(|l| l["id"] == format!("world:{id}"))
+            .unwrap();
+        assert_eq!(layer["features"].as_array().unwrap().len(), count);
+        assert!(if id == "country" {
+            layer["map"]["version"].as_str().is_some()
+        } else {
+            layer["geo"]["version"].as_str().is_some()
+        });
+        for f in layer["features"].as_array().unwrap() {
+            assert!(f["label"].as_str().is_some());
+            assert!(f["wikipedia_url"].as_str().unwrap().starts_with("https://"));
+            assert!(f.get("expected").is_none());
+            if ["mountain", "city"].contains(&id) {
+                let data = geographic_data(&app, layer).await;
+                assert!(data["features"][0]["geometry"]["coordinates"][0].is_number());
+            }
+        }
+    }
+    let river = layers.iter().find(|l| l["id"] == "world:river").unwrap();
+    assert_eq!(
+        geographic_data(&app, river).await["geography"]["fields"][0]["unit"],
+        "km"
+    );
+    let countries = layers.iter().find(|l| l["id"] == "world:country").unwrap();
+    assert!(countries["features"][0]["country"]["capitals"].is_array());
+    let (_, custom) = request(&app, "POST", "/collections", Some(point_content())).await;
+    let id = custom["id"].as_str().unwrap();
+    let key = format!("collection:{id}");
+    let (_, catalog) = request(&app, "GET", "/learning/layers", None).await;
+    let layer = catalog
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|l| l["id"] == key)
+        .unwrap();
+    assert_eq!(layer["title"], "Sehenswürdigkeiten");
+    assert_eq!(
+        geographic_data(&app, layer).await["features"][0]["geometry"]["coordinates"][1],
+        48.8584
+    );
+    let mut changed = point_content();
+    changed["title"] = json!("Eigene Orte");
+    changed["items"][0]["description"] = json!("Neuer Text");
+    request(&app, "PUT", &format!("/collections/{id}"), Some(changed)).await;
+    let (_, catalog) = request(&app, "GET", "/learning/layers", None).await;
+    let layer = catalog
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|l| l["id"] == key)
+        .unwrap();
+    assert_eq!(layer["title"], "Eigene Orte");
+    assert_eq!(layer["features"][0]["description"], "Neuer Text");
+    request(&app, "DELETE", &format!("/collections/{id}"), None).await;
+    let (_, catalog) = request(&app, "GET", "/learning/layers", None).await;
+    assert_eq!(catalog.as_array().unwrap().len(), 6);
+    let attempts: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM attempts")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(attempts, 0);
+    let reviews: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM reviews")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(reviews, 0);
+}
+
+async fn geographic_data(app: &Router, value: &Value) -> Value {
+    let reference = &value["geo"];
+    let (status, data) = request(
+        app,
+        "GET",
+        &format!(
+            "/geography/{}/{}",
+            reference["id"].as_str().unwrap(),
+            reference["version"].as_str().unwrap()
+        ),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{data}");
+    data
+}
+fn geographic_content() -> Value {
+    json!({"schema_version":2,"task_type":"geographic","title":"Gemischte Geografie","items":[
+        {"type":"Feature","id":"tower","geometry":{"type":"Point","coordinates":[2.2945,48.8584]},"properties":{"name":"Turm","region":"Europa","height":300}},
+        {"type":"Feature","id":"route","geometry":{"type":"MultiLineString","coordinates":[[[0,0],[1,1]],[[2,2],[3,3]]]},"properties":{"name":"Route","region":"Europa"}},
+        {"type":"Feature","id":"park","geometry":{"type":"Polygon","coordinates":[[[0,0],[5,0],[5,5],[0,5],[0,0]],[[1,1],[1,2],[2,2],[2,1],[1,1]]]},"properties":{"name":"Park","region":"Europa"}}
+    ]})
+}
+#[tokio::test]
+async fn geographic_shapes_roundtrip_snapshots_and_mixed_opt_in() {
+    let (state, app) = setup().await;
+    let (status, c) = request(&app, "POST", "/collections", Some(geographic_content())).await;
+    assert_eq!(status, StatusCode::CREATED, "{c}");
+    let id = c["id"].as_str().unwrap();
+    assert_eq!(c["task_type"], "geographic");
+    assert_eq!(c["geography"]["include_in_mixed"], false);
+    let (_, exported) = request(&app, "GET", &format!("/collections/{id}/export"), None).await;
+    assert_eq!(exported["items"], geographic_content()["items"]);
+    let session = quiz(&app, id).await;
+    let q = &session["questions"][0];
+    assert_eq!(q["task_type"], "geographic");
+    assert!(q.get("expected").is_none());
+    let old_data = geographic_data(&app, q).await;
+    assert_eq!(old_data["features"].as_array().unwrap().len(), 3);
+    let expected = expected(&state, session["id"].as_str().unwrap(), 0).await;
+    let (_, answered) = request(
+        &app,
+        "POST",
+        &format!("/sessions/{}/answers", session["id"].as_str().unwrap()),
+        Some(json!({"question_id":q["id"],"selected":expected})),
+    )
+    .await;
+    assert_eq!(answered["questions"][0]["response"]["correct"], true);
+    let (_, mixed) = request(
+        &app,
+        "POST",
+        "/sessions",
+        Some(json!({"mode":"quiz","collection_id":"countries","topic":"mixed"})),
+    )
+    .await;
+    assert!(
+        !mixed["questions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|q| q["geo"]["id"] == id)
+    );
+    let mut changed = exported;
+    changed["geography"]["include_in_mixed"] = json!(true);
+    changed["geography"]["style"]["color"] = json!("#123456");
+    changed["items"][0]["properties"]["description"] = json!("Eine Beschreibung");
+    let (status, _) = request(&app, "PUT", &format!("/collections/{id}"), Some(changed)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(geographic_data(&app, q).await, old_data);
+    let (_, mixed) = request(
+        &app,
+        "POST",
+        "/sessions",
+        Some(json!({"mode":"quiz","collection_id":"countries","topic":"mixed"})),
+    )
+    .await;
+    assert!(
+        mixed["questions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|q| q["geo"]["id"] == id)
+    );
+    let versions: i64 = sqlx::query_scalar("SELECT SUM(version) FROM tasks WHERE collection_id=?")
+        .bind(id)
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(versions, 3);
+}
+#[tokio::test]
+async fn geographic_builtin_edits_survive_seed_and_restore_preserves_task_ids() {
+    let (state, app) = setup().await;
+    let (_, mut c) = request(&app, "GET", "/collections/geo-river", None).await;
+    assert_eq!(c["editable"], true);
+    assert_eq!(c["origin"], "river");
+    let (_, countries) = request(&app, "GET", "/collections/countries", None).await;
+    assert_eq!(countries["editable"], false);
+    let (_, native) = request(&app, "GET", "/collections/geo-river/export", None).await;
+    c = native;
+    let original_name = c["items"][0]["properties"]["name"].clone();
+    c["items"][0]["properties"]["name"] = json!("Mein Fluss");
+    c["title"] = json!("Meine Flüsse");
+    assert_eq!(
+        request(&app, "PUT", "/collections/geo-river", Some(c))
+            .await
+            .0,
+        StatusCode::OK
+    );
+    api::seed(&state).await.unwrap();
+    let (_, current) = request(&app, "GET", "/collections/geo-river", None).await;
+    assert_eq!(current["title"], "Meine Flüsse");
+    assert_eq!(current["items"][0]["properties"]["name"], "Mein Fluss");
+    let (_, preview) = request(&app, "GET", "/collections/geo-river/baseline", None).await;
+    assert_eq!(preview["changes"]["changed"], 1);
+    let (status, restored) = request(&app, "POST", "/collections/geo-river/restore", None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(restored["items"][0]["properties"]["name"], original_name);
+    let id: String = sqlx::query_scalar(
+        "SELECT id FROM tasks WHERE collection_id='geo-river' AND local_id='river-nil'",
+    )
+    .fetch_one(&state.db)
+    .await
+    .unwrap();
+    assert_eq!(id, "world:river-nil");
+    assert_eq!(
+        request(&app, "DELETE", "/collections/geo-river", None)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, archive) = request(&app, "GET", "/collections/archived", None).await;
+    assert!(
+        archive
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|c| c["id"] == "geo-river")
+    );
+    assert_eq!(
+        request(&app, "GET", "/collections/geo-river", None).await.0,
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(
+        request(&app, "POST", "/collections/geo-river/unarchive", None)
+            .await
+            .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        request(&app, "DELETE", "/collections/countries", None)
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        request(&app, "POST", "/collections/countries/restore", None)
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+}
+#[tokio::test]
+async fn point_database_migration_preserves_attempts_reviews_and_legacy_session() {
+    let (state, app) = setup().await;
+    let (_, c) = request(&app, "POST", "/collections", Some(point_content())).await;
+    let id = c["id"].as_str().unwrap();
+    // Reconstruct the persisted v1 layout, including an open point-question session.
+    sqlx::query("UPDATE collections SET geo_settings=NULL WHERE id=?")
+        .bind(id)
+        .execute(&state.db)
+        .await
+        .unwrap();
+    sqlx::query("DELETE FROM geographic_features WHERE collection_id=?")
+        .bind(id)
+        .execute(&state.db)
+        .await
+        .unwrap();
+    for item in point_content()["items"].as_array().unwrap() {
+        sqlx::query(
+            "UPDATE tasks SET kind='point_location',payload=? WHERE collection_id=? AND local_id=?",
+        )
+        .bind(item.to_string())
+        .bind(id)
+        .bind(item["id"].as_str().unwrap())
+        .execute(&state.db)
+        .await
+        .unwrap();
+    }
+    let session = quiz(&app, id).await;
+    let q = &session["questions"][0];
+    let sid = session["id"].as_str().unwrap();
+    assert_eq!(q["task_type"], "point_location");
+    let target = expected(&state, sid, 0).await;
+    let wrong = if target == "eiffel" {
+        "liberty"
+    } else {
+        "eiffel"
+    };
+    let (_, answered) = request(
+        &app,
+        "POST",
+        &format!("/sessions/{sid}/answers"),
+        Some(json!({"question_id":q["id"],"selected":wrong})),
+    )
+    .await;
+    api::seed(&state).await.unwrap();
+    let (_, active) = request(&app, "GET", "/sessions/active", None).await;
+    assert_eq!(active, answered);
+    let (_, c) = request(&app, "GET", &format!("/collections/{id}"), None).await;
+    assert_eq!(c["task_type"], "geographic");
+    let n: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM attempts")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(n, 1);
+    let n: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM reviews")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(n, 1);
+    let version: i64 = sqlx::query_scalar("SELECT MIN(version) FROM tasks WHERE collection_id=?")
+        .bind(id)
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(version, 1);
+    let (_, review) = request(&app, "POST", "/sessions", Some(json!({"mode":"review"}))).await;
+    assert_eq!(review["questions"][0]["task_type"], "geographic");
+    assert_eq!(
+        geographic_data(&app, &review["questions"][0]).await["features"]
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+}
+#[tokio::test]
+async fn geographic_validation_and_bare_geojson_import_are_atomic() {
+    let (_, app) = setup().await;
+    for geometry in [
+        json!({"type":"GeometryCollection","geometries":[]}),
+        json!({"type":"Point","coordinates":[181,0]}),
+        json!({"type":"LineString","coordinates":[[0,0]]}),
+        json!({"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,1]]]}),
+    ] {
+        let mut input = geographic_content();
+        input["items"][0]["geometry"] = geometry;
+        assert_eq!(
+            request(&app, "POST", "/collections/import", Some(input))
+                .await
+                .0,
+            StatusCode::BAD_REQUEST
+        );
+    }
+    let (_, collections) = request(&app, "GET", "/collections", None).await;
+    assert_eq!(collections.as_array().unwrap().len(), 6);
+    let mut input = json!({"type":"FeatureCollection","features":geographic_content()["items"]});
+    input["features"][0]["id"] = json!(123);
+    input["features"][2]["id"] = json!("node/park:part-a");
+    input["features"][1].as_object_mut().unwrap().remove("id");
+    let (status, c) = request(&app, "POST", "/collections/import", Some(input)).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(c["items"][0]["id"], "123");
+    assert_eq!(c["items"][2]["id"], "node/park:part-a");
+    assert!(c["items"][1]["id"].as_str().unwrap().len() > 10);
+}
+
+#[tokio::test]
+async fn legacy_shape_sessions_keep_their_handler_and_follow_stable_task_identity() {
+    let (state, app) = setup().await;
+    use revistide_server::tasks::{self, AnswerStyle, Task};
+    let legacy = Task {
+        id: "world:river-nil".into(),
+        collection_id: "countries".into(),
+        local_id: "river-nil".into(),
+        kind: "map".into(),
+        version: 1,
+        payload: json!({"id":"river-nil","question":"Wo fließt Nil?","map_id":"world-river","answer_feature_id":"river-nil"}),
+    };
+    let q = tasks::generate(&legacy, &[], AnswerStyle::default()).unwrap();
+    let snapshot = json!({"id":"legacy-river","mode":"quiz","region":"Welt","cursor":0,"completed":false,"questions":[q]});
+    sqlx::query("INSERT INTO sessions(id,created_at,state) VALUES('legacy-river',0,?)")
+        .bind(snapshot.to_string())
+        .execute(&state.db)
+        .await
+        .unwrap();
+    let (_, active) = request(&app, "GET", "/sessions/active", None).await;
+    assert_eq!(active["questions"][0]["task_type"], "map");
+    request(&app, "DELETE", "/collections/geo-river", None).await;
+    assert!(
+        request(&app, "GET", "/sessions/active", None)
+            .await
+            .1
+            .is_null()
+    );
+    request(&app, "POST", "/collections/geo-river/unarchive", None).await;
+    sqlx::query("UPDATE sessions SET completed=0 WHERE id='legacy-river'")
+        .execute(&state.db)
+        .await
+        .unwrap();
+    let (_, mut doc) = request(&app, "GET", "/collections/geo-river/export", None).await;
+    doc["items"][0]["properties"]["description"] = json!("Ein zusätzlicher Hinweis.");
+    request(&app, "PUT", "/collections/geo-river", Some(doc)).await;
+    let (status, answered) = request(
+        &app,
+        "POST",
+        "/sessions/legacy-river/answers",
+        Some(json!({"question_id":q.id,"selected":"river-nil"})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{answered}");
+    assert_eq!(answered["questions"][0]["response"]["correct"], true);
 }

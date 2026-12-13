@@ -1,12 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Revistide Fragenliste, Version 1",
+  "title": "Revistide Fragenlisten, Versionen 1 und 2",
   "oneOf": [
     {
       "$ref": "#/$defs/multiple_choice"
     },
     {
       "$ref": "#/$defs/map"
+    },
+    {
+      "$ref": "#/$defs/point_location"
+    },
+    {
+      "$ref": "#/$defs/geographic"
     }
   ],
   "$defs": {
@@ -79,15 +85,6 @@
           "description": "Optionales Titelbild: HTTPS-URL oder eingebettetes PNG/JPEG/WebP (max. 1024 Pixel, 512 KiB).",
           "maxLength": 699075,
           "pattern": "^(https://[^\\s]+|data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2})$"
-        },
-        "answer_style": {
-          "type": "string",
-          "enum": [
-            "multiple_choice",
-            "typed"
-          ],
-          "default": "multiple_choice",
-          "description": "Antwortstil der Liste; fehlt das Feld, gilt Multiple Choice."
         }
       }
     },
@@ -169,7 +166,444 @@
           "pattern": "^(https://[^\\s]+|data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2})$"
         }
       }
+    },
+    "point_location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "task_type",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "task_type": {
+          "const": "point_location"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "cover_image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optionales Titelbild: HTTPS-URL oder eingebettetes PNG/JPEG/WebP (max. 1024 Pixel, 512 KiB).",
+          "maxLength": 699075,
+          "pattern": "^(https://[^\\s]+|data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2})$"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "latitude",
+              "longitude"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S"
+              },
+              "latitude": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "continent": {
+                "enum": [
+                  "Afrika",
+                  "Asien",
+                  "Europa",
+                  "Nordamerika",
+                  "Südamerika",
+                  "Ozeanien"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "wikipedia_url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://([a-z0-9-]+\\.)*wikipedia\\.org/"
+              }
+            }
+          }
+        }
+      }
+    },
+    "geometry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "Point"
+            },
+            "coordinates": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "MultiPoint"
+            },
+            "coordinates": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "LineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "MultiLineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "Polygon"
+            },
+            "coordinates": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 4,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "MultiPolygon"
+            },
+            "coordinates": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 4,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "geographic_feature": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "geometry",
+        "properties"
+      ],
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "geometry": {
+          "$ref": "#/$defs/geometry"
+        },
+        "properties": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "question": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "wikipedia_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "region": {
+              "enum": [
+                "Afrika",
+                "Asien",
+                "Europa",
+                "Nordamerika",
+                "Südamerika",
+                "Ozeanien"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "geo_settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "point_symbol": {
+              "enum": [
+                "circle",
+                "triangle",
+                "square",
+                "diamond"
+              ]
+            },
+            "line_width": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "fill_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "render_plane": {
+          "enum": [
+            "above_land",
+            "below_land"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "include_in_mixed": {
+          "type": "boolean",
+          "default": false
+        },
+        "worldwide": {
+          "type": "boolean",
+          "default": false
+        },
+        "fields": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "label"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_]+$",
+                "maxLength": 100
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          }
+        }
+      }
+    },
+    "geographic": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "task_type",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 2
+        },
+        "task_type": {
+          "const": "geographic"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "cover_image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optionales Titelbild: HTTPS-URL oder eingebettetes PNG/JPEG/WebP (max. 1024 Pixel, 512 KiB).",
+          "maxLength": 699075,
+          "pattern": "^(https://[^\\s]+|data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2})$"
+        },
+        "geography": {
+          "$ref": "#/$defs/geo_settings"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "$ref": "#/$defs/geographic_feature"
+          }
+        }
+      }
     }
   },
-  "$comment": "IDs must be unique within a collection. The backend validates shipped map, feature and viewport references and Wikipedia hosts. Map collections need one question; multiple-choice quizzes need two distinct answers. Typed-answer lists need only one question; answer_style defaults to multiple_choice."
+  "$comment": "Geographic coordinates are WGS84 [longitude,latitude]. The backend additionally validates coordinate ranges, closed polygon rings, ID uniqueness and a limit of 250000 coordinates per collection. Legacy point_location documents are accepted and converted to geographic version 2."
 }

@@ -73,6 +73,16 @@ test("imports map questions, answers by keyboard, resumes and reuses cached SVGs
   await expect(page.locator(".question-heading h2")).toHaveText(
     "Finde Deutschland",
   );
+  // The quiz must keep the item's Europe viewport instead of overriding it with Welt.
+  await expect
+    .poll(async () =>
+      Number(
+        (await page.locator(".mapHost svg").getAttribute("viewBox"))!.split(
+          /\s+/,
+        )[2],
+      ),
+    )
+    .toBeLessThan(1200);
   const france = page.locator('[data-feature-id="fr"]').first();
   await france.focus();
   await page.keyboard.press("Enter");

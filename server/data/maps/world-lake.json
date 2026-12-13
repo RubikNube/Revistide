@@ -1,0 +1,285 @@
+{
+  "id": "world-lake",
+  "title": "Seen",
+  "selection": "anchor",
+  "features": [
+    {
+      "id": "lake-victoria",
+      "label": "Viktoriasee",
+      "anchor": [
+        706.54,
+        295.95
+      ]
+    },
+    {
+      "id": "lake-tanganyika",
+      "label": "Tanganjikasee",
+      "anchor": [
+        696.29,
+        320.77
+      ]
+    },
+    {
+      "id": "lake-malawi",
+      "label": "Malawisee",
+      "anchor": [
+        710.45,
+        343.8
+      ]
+    },
+    {
+      "id": "lake-chad",
+      "label": "Tschadsee",
+      "anchor": [
+        646.41,
+        235.37
+      ]
+    },
+    {
+      "id": "lake-turkana",
+      "label": "Turkana-See",
+      "anchor": [
+        716.44,
+        275.65
+      ]
+    },
+    {
+      "id": "lake-caspian",
+      "label": "Kaspisches Meer",
+      "anchor": [
+        739.82,
+        114.63
+      ]
+    },
+    {
+      "id": "lake-baikal",
+      "label": "Baikalsee",
+      "anchor": [
+        879.42,
+        80.34
+      ]
+    },
+    {
+      "id": "lake-balkhash",
+      "label": "Balchaschsee",
+      "anchor": [
+        803.97,
+        103.14
+      ]
+    },
+    {
+      "id": "lake-issyk-kul",
+      "label": "Yssykköl",
+      "anchor": [
+        817.39,
+        116.55
+      ]
+    },
+    {
+      "id": "lake-dead-sea",
+      "label": "Totes Meer",
+      "anchor": [
+        706.56,
+        158.54
+      ]
+    },
+    {
+      "id": "lake-tonle-sap",
+      "label": "Tonle Sap",
+      "anchor": [
+        931.91,
+        235.63
+      ]
+    },
+    {
+      "id": "lake-ladoga",
+      "label": "Ladogasee",
+      "anchor": [
+        676.8,
+        56.14
+      ]
+    },
+    {
+      "id": "lake-onega",
+      "label": "Onegasee",
+      "anchor": [
+        684.55,
+        53.24
+      ]
+    },
+    {
+      "id": "lake-vanern",
+      "label": "Vänern",
+      "anchor": [
+        632.32,
+        61.59
+      ]
+    },
+    {
+      "id": "lake-constance",
+      "label": "Bodensee",
+      "anchor": [
+        625.37,
+        97.65
+      ]
+    },
+    {
+      "id": "lake-geneva",
+      "label": "Genfersee",
+      "anchor": [
+        618.13,
+        101.96
+      ]
+    },
+    {
+      "id": "lake-balaton",
+      "label": "Balaton",
+      "anchor": [
+        649.21,
+        100.09
+      ]
+    },
+    {
+      "id": "lake-superior",
+      "label": "Oberer See",
+      "anchor": [
+        360.52,
+        97.4
+      ]
+    },
+    {
+      "id": "lake-michigan",
+      "label": "Michigansee",
+      "anchor": [
+        355.4,
+        114.4
+      ]
+    },
+    {
+      "id": "lake-huron",
+      "label": "Huronsee",
+      "anchor": [
+        373.75,
+        105.78
+      ]
+    },
+    {
+      "id": "lake-erie",
+      "label": "Eriesee",
+      "anchor": [
+        367.72,
+        118.33
+      ]
+    },
+    {
+      "id": "lake-ontario",
+      "label": "Ontariosee",
+      "anchor": [
+        382.06,
+        112.17
+      ]
+    },
+    {
+      "id": "lake-great-bear",
+      "label": "Großer Bärensee",
+      "anchor": [
+        324.27,
+        41.98
+      ]
+    },
+    {
+      "id": "lake-great-salt",
+      "label": "Großer Salzsee",
+      "anchor": [
+        280.03,
+        121.39
+      ]
+    },
+    {
+      "id": "lake-titicaca",
+      "label": "Titicacasee",
+      "anchor": [
+        379.25,
+        360.29
+      ]
+    },
+    {
+      "id": "lake-argentino",
+      "label": "Lago Argentino",
+      "anchor": [
+        407.26,
+        495.27
+      ]
+    },
+    {
+      "id": "lake-general-carrera",
+      "label": "Lago General Carrera",
+      "anchor": [
+        404.17,
+        482.31
+      ]
+    },
+    {
+      "id": "lake-taupo",
+      "label": "Tauposee",
+      "anchor": [
+        1107.94,
+        453.81
+      ]
+    },
+    {
+      "id": "lake-te-anau",
+      "label": "Lake Te Anau",
+      "anchor": [
+        1064.24,
+        477.63
+      ]
+    },
+    {
+      "id": "lake-eyre",
+      "label": "Kati Thanda–Lake Eyre",
+      "anchor": [
+        1017.98,
+        413.32
+      ]
+    }
+  ],
+  "viewports": {
+    "Afrika": {
+      "x": 465,
+      "y": 155,
+      "width": 315,
+      "height": 310
+    },
+    "Asien": {
+      "x": 650,
+      "y": 25,
+      "width": 525,
+      "height": 355
+    },
+    "Europa": {
+      "x": 490,
+      "y": 18,
+      "width": 245,
+      "height": 190
+    },
+    "Nordamerika": {
+      "x": 85,
+      "y": 30,
+      "width": 390,
+      "height": 285
+    },
+    "Südamerika": {
+      "x": 260,
+      "y": 275,
+      "width": 265,
+      "height": 275
+    },
+    "Ozeanien": {
+      "x": 860,
+      "y": 285,
+      "width": 325,
+      "height": 220
+    }
+  }
+}
