@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import { useState, type ComponentType } from "react";
 import type { Country, Question } from "../types";
 import WorldMap from "./WorldMap";
 import MapView from "./MapView";
@@ -39,6 +39,36 @@ function MultipleChoice({ question, disabled, pending, onAnswer }: TaskProps) {
         );
       })}
     </div>
+  );
+}
+function TypedAnswer({ question, disabled, onAnswer }: TaskProps) {
+  const [value, setValue] = useState(question.response?.selected || "");
+  const locked = disabled || !!question.response;
+  return (
+    <form
+      className="typed-answer"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (!locked && value.trim()) onAnswer(value);
+      }}
+    >
+      <label>
+        Deine Antwort
+        <input
+          value={value}
+          maxLength={500}
+          required
+          disabled={locked}
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          onChange={(event) => setValue(event.target.value)}
+        />
+      </label>
+      <button className="primary" disabled={locked || !value.trim()}>
+        Antwort prüfen
+      </button>
+    </form>
   );
 }
 function CountryTask({
@@ -85,7 +115,11 @@ export const taskViews: Record<string, ComponentType<TaskProps>> = {
   map: MapTask,
 };
 export default function TaskView(props: TaskProps) {
-  const View = taskViews[props.question.task_type];
+  const View =
+    props.question.task_type === "multiple_choice" &&
+    props.question.answer_style === "typed"
+      ? TypedAnswer
+      : taskViews[props.question.task_type];
   return View ? (
     <View {...props} />
   ) : (

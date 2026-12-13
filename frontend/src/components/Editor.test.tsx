@@ -32,12 +32,37 @@ describe("list editor", () => {
     await waitFor(() => expect(saved).toHaveBeenCalledOnce());
     const body = JSON.parse(fetcher.mock.calls[0][1]!.body as string);
     expect(body.cover_image).toBe(collection.cover_image);
+    expect(body.answer_style).toBe("multiple_choice");
     expect(body.items[1]).toEqual({
       id: "de",
       question: "Hauptstadt Deutschlands?",
       answer: "Bonn",
     });
     expect(fetcher.mock.calls[0][1]?.method).toBe("PUT");
+  });
+  it("loads and saves the answer style without changing question data", async () => {
+    const fetcher = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response("{}"));
+    const saved = vi.fn();
+    render(
+      <Editor
+        collection={{ ...collection, answer_style: "typed" }}
+        onSaved={saved}
+        onCancel={vi.fn()}
+      />,
+    );
+    const user = userEvent.setup();
+    expect(screen.getByLabelText("Antwortstil")).toHaveValue("typed");
+    await user.selectOptions(
+      screen.getByLabelText("Antwortstil"),
+      "multiple_choice",
+    );
+    await user.click(screen.getByRole("button", { name: "Liste speichern" }));
+    await waitFor(() => expect(saved).toHaveBeenCalledOnce());
+    const body = JSON.parse(fetcher.mock.calls.at(-1)![1]!.body as string);
+    expect(body.answer_style).toBe("multiple_choice");
+    expect(body.items).toEqual(collection.items);
   });
   it("retains user input when saving fails", async () => {
     vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("offline"));

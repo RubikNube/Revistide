@@ -1,7 +1,7 @@
 import { useState } from "react";
 import CoverInput from "./CoverInput";
 import { api } from "../api";
-import type { Collection, CollectionInput, Item } from "../types";
+import type { AnswerStyle, Collection, CollectionInput, Item } from "../types";
 const newItem = (): Item => ({
   id: crypto.randomUUID(),
   question: "",
@@ -19,6 +19,9 @@ export default function Editor({
   const [cover, setCover] = useState(collection?.cover_image || "");
   const [processingCover, setProcessingCover] = useState(false);
   const [title, setTitle] = useState(collection?.title || "");
+  const [answerStyle, setAnswerStyle] = useState<AnswerStyle>(
+    collection?.answer_style || "multiple_choice",
+  );
   const [items, setItems] = useState<Item[]>(
     collection ? (collection.items as Item[]) : [newItem(), newItem()],
   );
@@ -37,6 +40,7 @@ export default function Editor({
     const input: CollectionInput = {
       schema_version: 1,
       task_type: "multiple_choice",
+      answer_style: answerStyle,
       title,
       cover_image: cover.trim() || undefined,
       items: items.map((item) => ({
@@ -75,16 +79,29 @@ export default function Editor({
         disabled={busy || processingCover}
         onBusyChange={setProcessingCover}
       />
+      <label>
+        Antwortstil
+        <select
+          value={answerStyle}
+          disabled={busy}
+          onChange={(e) => setAnswerStyle(e.target.value as AnswerStyle)}
+        >
+          <option value="multiple_choice">Multiple Choice</option>
+          <option value="typed">Antwort eingeben</option>
+        </select>
+      </label>
       <p className="muted">
-        Die Anwendung wählt falsche Antwortoptionen aus den anderen Antworten
-        dieser Liste. Für ein Quiz braucht die Liste mindestens zwei
-        unterschiedliche Antworten.
+        {answerStyle === "typed"
+          ? "Du gibst die Antwort selbst ein. Groß- und Kleinschreibung, zusätzliche Leerzeichen und einzelne Tippfehler in längeren Antworten werden toleriert. Eine Frage genügt für ein Quiz."
+          : "Die Anwendung wählt falsche Antwortoptionen aus den anderen Antworten dieser Liste. Für ein Quiz braucht die Liste mindestens zwei unterschiedliche Antworten."}
       </p>
       {collection && (
         <p className="notice">
           Wenn du eine Frage oder Antwort änderst, beginnt ihr Lernstand neu.
           Die bisherige Antwortstatistik bleibt erhalten. Die Anwendung beendet
-          laufende Runden mit dieser Liste.
+          laufende Runden mit dieser Liste bei Inhaltsänderungen. Ein Wechsel
+          des Antwortstils erhält deinen Lernstand und laufende Runden.
+          Bestehende Wiederholungen behalten ihren ursprünglichen Stil.
         </p>
       )}
       {items.map((item, i) => (

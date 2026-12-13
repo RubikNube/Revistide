@@ -1,7 +1,7 @@
 use crate::{
     AppState,
     review::{self, Review},
-    tasks::{self, CollectionDocument, Feedback, Question, Task},
+    tasks::{self, AnswerStyle, CollectionDocument, Feedback, Question, Task},
 };
 use axum::{
     Json, Router,
@@ -202,7 +202,7 @@ async fn collection_value(state: &AppState, id: &str) -> Result<Value> {
         .collect::<HashSet<_>>()
         .len();
     Ok(
-        json!({"id": id, "title": row.get::<String,_>("title"), "builtin": builtin, "cover_image": row.get::<Option<String>,_>("cover_image"), "task_type": kind, "items": tasks.iter().map(|t| t.payload.clone()).collect::<Vec<_>>(), "quiz_ready": !tasks.is_empty() && (kind != "multiple_choice" || distinct >= 2), "map": if builtin { Some(tasks::MapReference::current("world", None).map_err(bad)?) } else { None }, "map_viewports": if builtin { crate::maps::current("world").map_err(bad)?.definition.viewports.keys().cloned().collect::<Vec<_>>() } else { vec![] } }),
+        json!({"id": id, "title": row.get::<String,_>("title"), "builtin": builtin, "cover_image": row.get::<Option<String>,_>("cover_image"), "task_type": kind, "items": tasks.iter().map(|t| t.payload.clone()).collect::<Vec<_>>(), "answer_style": row.get::<String,_>("answer_style"), "quiz_ready": !tasks.is_empty() && (kind != "multiple_choice" || row.get::<String,_>("answer_style") == "typed" || distinct >= 2), "map": if builtin { Some(tasks::MapReference::current("world", None).map_err(bad)?) } else { None }, "map_viewports": if builtin { crate::maps::current("world").map_err(bad)?.definition.viewports.keys().cloned().collect::<Vec<_>>() } else { vec![] } }),
     )
 }
 async fn collections(State(state): State<AppState>) -> Result<Json<Value>> {
@@ -229,10 +229,11 @@ async fn create_collection(
     let _guard = state.writes.lock().await;
     let id = uuid::Uuid::new_v4().to_string();
     let mut tx = state.db.begin().await?;
-    sqlx::query("INSERT INTO collections(id,title,cover_image) VALUES(?,?,?)")
+    sqlx::query("INSERT INTO collections(id,title,cover_image,answer_style) VALUES(?,?,?,?)")
         .bind(&id)
         .bind(&input.title)
         .bind(&input.cover_image)
+        .bind(input.answer_style.as_str())
         .execute(&mut *tx)
         .await?;
     for item in &input.items {
@@ -317,17 +318,19 @@ async fn update_collection(
                 .is_some_and(|task| task.payload == *item)
         })
     {
-        sqlx::query("UPDATE collections SET cover_image=? WHERE id=?")
+        sqlx::query("UPDATE collections SET cover_image=?, answer_style=? WHERE id=?")
             .bind(&input.cover_image)
+            .bind(input.answer_style.as_str())
             .bind(&id)
             .execute(&state.db)
             .await?;
         return Ok(Json(collection_value(&state, &id).await?));
     }
     let mut tx = state.db.begin().await?;
-    sqlx::query("UPDATE collections SET title = ?, cover_image = ? WHERE id = ?")
+    sqlx::query("UPDATE collections SET title = ?, cover_image = ?, answer_style = ? WHERE id = ?")
         .bind(&input.title)
         .bind(&input.cover_image)
+        .bind(input.answer_style.as_str())
         .bind(&id)
         .execute(&mut *tx)
         .await?;
@@ -433,6 +436,9 @@ async fn export_collection(
         ));
     }
     let mut document = json!({"schema_version": 1, "task_type": c["task_type"], "title": c["title"], "items": c["items"]});
+    if c["task_type"] == "multiple_choice" {
+        document["answer_style"] = c["answer_style"].clone();
+    }
     if !c["cover_image"].is_null() {
         document["cover_image"] = c["cover_image"].clone();
     }
@@ -492,8 +498,9 @@ async fn create_session(
     let now = (state.clock)();
     let pool = all_tasks(&state).await?;
     let mut selected: Vec<Task>;
+    let mut styles = HashMap::<String, AnswerStyle>::new();
     if start.mode == "review" {
-        let rows = sqlx::query("SELECT task_id,state FROM reviews")
+        let rows = sqlx::query("SELECT task_id,state,answer_style FROM reviews")
             .fetch_all(&state.db)
             .await?;
         let mut eligible = Vec::new();
@@ -505,11 +512,10 @@ async fn create_session(
                     .find(|t| t.id == row.get::<String, _>("task_id"))
             {
                 // A shortened collection may temporarily lack distractors.
-                if tasks::handler(&task.kind)
-                    .map_err(bad)?
-                    .generate(task, &pool)
-                    .is_ok()
-                {
+                let style: AnswerStyle =
+                    serde_json::from_value(json!(row.get::<String, _>("answer_style")))?;
+                styles.insert(task.id.clone(), style);
+                if tasks::generate(task, &pool, style).is_ok() {
                     eligible.push((priority, task.clone()));
                 }
             }
@@ -525,7 +531,11 @@ async fn create_session(
         let id = start
             .collection_id
             .ok_or_else(|| bad("Bitte eine Sammlung wählen."))?;
-        collection_value(&state, &id).await?;
+        let collection = collection_value(&state, &id).await?;
+        let style: AnswerStyle = serde_json::from_value(collection["answer_style"].clone())?;
+        for task in pool.iter().filter(|t| t.collection_id == id) {
+            styles.insert(task.id.clone(), style);
+        }
         let region = start.region.as_deref().unwrap_or("Welt");
         selected = pool
             .iter()
@@ -544,7 +554,7 @@ async fn create_session(
     selected.shuffle(&mut rand::rng());
     let questions = selected
         .iter()
-        .map(|t| tasks::handler(&t.kind)?.generate(t, &pool))
+        .map(|t| tasks::generate(t, &pool, styles.get(&t.id).copied().unwrap_or_default()))
         .collect::<std::result::Result<Vec<_>, _>>()
         .map_err(bad)?;
     let session = Session {
@@ -644,7 +654,7 @@ async fn answer(
         .transpose()?;
     match review::advance(previous, correct, now) {
         Some(review) => {
-            sqlx::query("INSERT INTO reviews(task_id,state) VALUES(?,?) ON CONFLICT(task_id) DO UPDATE SET state=excluded.state").bind(&q.task.id).bind(serde_json::to_string(&review)?).execute(&mut *tx).await?;
+            sqlx::query("INSERT INTO reviews(task_id,state,answer_style) VALUES(?,?,?) ON CONFLICT(task_id) DO UPDATE SET state=excluded.state").bind(&q.task.id).bind(serde_json::to_string(&review)?).bind(q.answer_style.as_str()).execute(&mut *tx).await?;
         }
         None => {
             sqlx::query("DELETE FROM reviews WHERE task_id=?")
@@ -702,7 +712,7 @@ async fn progress(State(state): State<AppState>) -> Result<Json<Value>> {
         .fetch_all(&state.db)
         .await?;
     let tasks = all_tasks(&state).await?;
-    let rows = sqlx::query("SELECT task_id,state FROM reviews")
+    let rows = sqlx::query("SELECT task_id,state,answer_style FROM reviews")
         .fetch_all(&state.db)
         .await?;
     let mut entries = Vec::new();
@@ -729,7 +739,7 @@ async fn progress(State(state): State<AppState>) -> Result<Json<Value>> {
                 }
             }
         }
-        entries.push(json!({"task_id": task.id, "task_type": task.kind, "label": task.payload["question"].as_str().or(task.payload["name"].as_str()), "state": review}));
+        entries.push(json!({"task_id": task.id, "task_type": task.kind, "label": task.payload["question"].as_str().or(task.payload["name"].as_str()), "state": review, "answer_style": row.get::<String,_>("answer_style")}));
     }
     let available_reviews = entries
         .iter()
@@ -741,7 +751,12 @@ async fn progress(State(state): State<AppState>) -> Result<Json<Value>> {
                     .iter()
                     .find(|t| t.id == e["task_id"])
                     .is_some_and(|t| {
-                        tasks::handler(&t.kind).is_ok_and(|h| h.generate(t, &tasks).is_ok())
+                        tasks::generate(
+                            t,
+                            &tasks,
+                            serde_json::from_value(e["answer_style"].clone()).unwrap_or_default(),
+                        )
+                        .is_ok()
                     })
         })
         .count();

@@ -24,11 +24,11 @@ Prüfe vor dem Lernen die fachliche Richtigkeit und die Wikipedia-Links. Revisti
 
 Bei der Auswahl falscher Antwortoptionen normalisiert die Anwendung Groß-/Kleinschreibung und Leerraum. Dadurch zählen doppelte Antworttexte nur einmal. Es gibt höchstens vier Optionen. Bei zwei oder drei unterschiedlichen Antworten gibt es entsprechend weniger Optionen.
 
-Du kannst Listen mit nur einer unterschiedlichen Antwort speichern und lesen. Für diese Listen kannst du kein Quiz starten. Wenn eine bereits gelernte Liste später zu wenige unterschiedliche Antworten enthält, pausieren ihre verfügbaren Wiederholungen. Ergänze die Liste, um diese Wiederholungen fortzusetzen.
+Du kannst Listen mit nur einer unterschiedlichen Antwort speichern und lesen. Im Stil Multiple Choice kannst du für diese Listen kein Quiz starten. Mit **Antwort eingeben** genügt bereits eine Frage. Wenn eine bereits gelernte Liste später zu wenige unterschiedliche Antworten enthält, pausieren ihre verfügbaren Wiederholungen. Ergänze die Liste, um diese Wiederholungen fortzusetzen.
 
 Wenn du eine Frage oder Antwort änderst, erhöht die Anwendung die Inhaltsversion. Sie setzt nur den aktiven Lernstand dieses Eintrags zurück. Änderungen an Titel oder Link erhalten den Lernstand.
 
-Entfernte Einträge verschwinden aus den aktiven Wiederholungen. Die Antwortstatistik und die damaligen Inhalte bleiben erhalten. Bearbeitungen beenden offene Runden mit dieser Sammlung. So verwendet die Anwendung keine alten Antwortoptionen weiter.
+Entfernte Einträge verschwinden aus den aktiven Wiederholungen. Die Antwortstatistik und die damaligen Inhalte bleiben erhalten. Inhaltsänderungen beenden offene Runden mit dieser Sammlung. Ein alleiniger Wechsel des Antwortstils erhält offene Runden und Lernstand; bestehende Wiederholungen behalten ihren ursprünglichen Stil. So verwendet die Anwendung keine alten Antwortoptionen weiter.
 
 ## Weitere Aufgabenarten entwickeln
 
@@ -79,3 +79,9 @@ Eine KI kann eine direkte HTTPS-Bild-URL ergänzen, zum Beispiel `"cover_image":
 Über **Titelbild** kannst du eine URL eingeben, ein Bild hochladen, ersetzen oder entfernen. PNG, JPEG und WebP bis 10 MiB sind möglich. Uploads werden im Browser ohne Vergrößerung auf höchstens 1024 Pixel an der längsten Seite reduziert und als WebP, ersatzweise JPEG, mit höchstens 512 KiB gespeichert. Transparenz wird bei JPEG weiß hinterlegt. Speichern übernimmt das Bild, Abbrechen verwirft Änderungen. Im Frageneditor gibt es dieselben Bildfelder.
 
 Uploads werden als Bild-Daten-URL mit der Sammlung in SQLite gespeichert und beim JSON-Export eingebettet. Dadurch bleiben sie beim Übertragen der JSON-Datei erhalten. Bildänderungen über **Titelbild** erhalten Lernstand und laufende Runden. Ältere JSON-Dateien ohne Bild bleiben gültig; vollständiges Ersetzen über die API ohne `cover_image` entfernt ein vorhandenes Bild.
+
+## Antworten eingeben
+
+Wähle im Listeneditor unter **Antwortstil** zwischen **Multiple Choice** und **Antwort eingeben**. Neue Listen verwenden zunächst Multiple Choice. Import und Export unterstützen dafür das optionale Feld `answer_style` mit `multiple_choice` oder `typed`; das Importformat und die Fragen bleiben ansonsten unverändert.
+
+Bei getippten Antworten werden Groß-/Kleinschreibung und zusätzliche Leerzeichen ignoriert. Enthalten beide Antworten mindestens fünf Buchstaben, ist ein eingefügter, fehlender, ersetzter oder benachbart vertauschter Buchstabe erlaubt. Satzzeichen und normalisierte Leerzeichen müssen gleich bleiben. Antworten mit Zahlen und kurze Antworten müssen nach der Normalisierung exakt stimmen. Nach dem Prüfen zeigt die Anwendung die gespeicherte Schreibweise an.

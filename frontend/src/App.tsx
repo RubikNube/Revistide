@@ -574,9 +574,9 @@ export default function App() {
                   {selectSource}
                   <h2>Quizrunde</h2>
                   <p>
-                    Eine Runde enthält bis zu zehn Fragen. Du wählst eine
-                    Antwort pro Frage. Die Anwendung speichert Fehler für
-                    spätere Wiederholungen.
+                    Eine Runde enthält bis zu zehn Fragen. Du beantwortest jede
+                    Frage im eingestellten Antwortstil. Die Anwendung speichert
+                    Fehler für spätere Wiederholungen.
                   </p>
                   {currentCollection && !currentCollection.quiz_ready && (
                     <p className="notice">
@@ -725,7 +725,9 @@ export default function App() {
                       ? "Tippe auf das gesuchte Land."
                       : question.task_type === "map"
                         ? "Wähle die gesuchte Fläche oder den gesuchten Punkt."
-                        : "Wähle die richtige Antwort."}
+                        : question.answer_style === "typed"
+                          ? "Gib die richtige Antwort ein."
+                          : "Wähle die richtige Antwort."}
                   </p>
                 </div>
                 {question.response && (
@@ -739,7 +741,9 @@ export default function App() {
                       </strong>
                       <p>
                         {question.response.correct
-                          ? "Die Antwort ist gespeichert."
+                          ? question.answer_style === "typed"
+                            ? `Die richtige Antwort: ${question.response.answer_label}`
+                            : "Die Antwort ist gespeichert."
                           : `Die richtige Antwort: ${question.response.answer_label}`}
                       </p>
                       <ReadingLink url={question.response.wikipedia_url} />

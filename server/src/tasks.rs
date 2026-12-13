@@ -3,6 +3,22 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::HashSet;
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AnswerStyle {
+    #[default]
+    MultipleChoice,
+    Typed,
+}
+impl AnswerStyle {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::MultipleChoice => "multiple_choice",
+            Self::Typed => "typed",
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Item {
@@ -15,6 +31,8 @@ pub struct Item {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct CollectionInput {
+    #[serde(default)]
+    pub answer_style: AnswerStyle,
     pub schema_version: u32,
     pub task_type: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -70,6 +88,8 @@ impl CollectionInput {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct CollectionDocument {
+    #[serde(default)]
+    pub answer_style: AnswerStyle,
     pub schema_version: u32,
     pub task_type: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -86,7 +106,10 @@ impl CollectionDocument {
                     .map_err(|e| e.to_string())?;
             return input.validate();
         }
-        if self.schema_version != 1 || self.task_type != "map" {
+        if self.schema_version != 1
+            || self.task_type != "map"
+            || self.answer_style != AnswerStyle::MultipleChoice
+        {
             return Err("Unbekannte Formatversion oder Aufgabenart.".into());
         }
         if self.title.trim().is_empty()
@@ -179,6 +202,8 @@ pub struct OptionChoice {
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Question {
+    #[serde(default)]
+    pub answer_style: AnswerStyle,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub map: Option<MapReference>,
     pub id: String,
@@ -224,6 +249,7 @@ fn text<'a>(payload: &'a Value, key: &str) -> &'a str {
 }
 fn base(task: &Task) -> Question {
     Question {
+        answer_style: AnswerStyle::default(),
         map: None,
         id: uuid::Uuid::new_v4().to_string(),
         task: task.clone(),
@@ -235,6 +261,54 @@ fn base(task: &Task) -> Question {
         response: None,
     }
 }
+/// Generation style is separate from task identity and learning progress.
+pub fn generate(task: &Task, pool: &[Task], style: AnswerStyle) -> Result<Question, String> {
+    if task.kind == "multiple_choice" && style == AnswerStyle::Typed {
+        MULTIPLE_CHOICE.validate(&task.payload)?;
+        let mut q = base(task);
+        q.answer_style = style;
+        q.prompt = text(&task.payload, "question").into();
+        q.answer_label = text(&task.payload, "answer").trim().into();
+        q.expected = q.answer_label.clone();
+        Ok(q)
+    } else {
+        handler(&task.kind)?.generate(task, pool)
+    }
+}
+
+fn typed_matches(expected: &str, selected: &str) -> bool {
+    let a: Vec<char> = normalized(expected).chars().collect();
+    let b: Vec<char> = normalized(selected).chars().collect();
+    if a == b {
+        return true;
+    }
+    if a.iter().chain(&b).any(|c| c.is_numeric())
+        || a.iter().filter(|c| c.is_alphabetic()).count() < 5
+        || b.iter().filter(|c| c.is_alphabetic()).count() < 5
+        || a.len().abs_diff(b.len()) > 1
+    {
+        return false;
+    }
+    let i = a
+        .iter()
+        .zip(&b)
+        .position(|(x, y)| x != y)
+        .unwrap_or(a.len().min(b.len()));
+    if a.len() == b.len() {
+        (a[i].is_alphabetic() && b[i].is_alphabetic() && a[i + 1..] == b[i + 1..])
+            || (i + 1 < a.len()
+                && a[i].is_alphabetic()
+                && a[i + 1].is_alphabetic()
+                && a[i] == b[i + 1]
+                && a[i + 1] == b[i]
+                && a[i + 2..] == b[i + 2..])
+    } else if a.len() > b.len() {
+        a[i].is_alphabetic() && a[i + 1..] == b[i..]
+    } else {
+        b[i].is_alphabetic() && a[i..] == b[i + 1..]
+    }
+}
+
 impl TaskHandler for MultipleChoice {
     fn validate(&self, payload: &Value) -> Result<(), String> {
         let _: Item = serde_json::from_value(payload.clone()).map_err(|e| e.to_string())?;
@@ -282,6 +356,12 @@ impl TaskHandler for MultipleChoice {
         Ok(q)
     }
     fn check(&self, question: &Question, selected: &str) -> Result<bool, String> {
+        if question.answer_style == AnswerStyle::Typed {
+            if selected.trim().is_empty() || selected.chars().count() > 500 {
+                return Err("Bitte eine Antwort mit 1–500 Zeichen eingeben.".into());
+            }
+            return Ok(typed_matches(&question.answer_label, selected));
+        }
         if !question.options.iter().any(|o| o.id == selected) {
             return Err("Ungültige Antwortoption.".into());
         }
@@ -368,7 +448,7 @@ impl TaskHandler for MapTask {
 }
 impl Question {
     pub fn public(&self) -> Value {
-        let mut value = json!({"id": self.id, "task_type": self.task.kind, "prompt": self.prompt, "options": self.options, "response": self.response});
+        let mut value = json!({"id": self.id, "task_type": self.task.kind, "answer_style": self.answer_style, "prompt": self.prompt, "options": self.options, "response": self.response});
         let reference = self.map.clone().or_else(|| {
             if self.task.kind == "country" {
                 MapReference::current("world", None).ok()
@@ -422,6 +502,48 @@ mod tests {
         assert!(q.public().get("task").is_none());
     }
     #[test]
+    fn typed_answer_matching_and_validation() {
+        for (expected, answer) in [
+            ("Berlin", "  BERLIN "),
+            ("New York", "new   york"),
+            ("Berlin", "Berrlin"),
+            ("Berlin", "Berln"),
+            ("Berlin", "Berlon"),
+            ("Berlin", "Berlni"),
+            ("München", "München"),
+            ("München", "Münchn"),
+        ] {
+            assert!(typed_matches(expected, answer), "{expected} / {answer}");
+        }
+        for (expected, answer) in [
+            ("Berlin", "Borlun"),
+            ("Paris", "Pari"),
+            ("Rom", "Ron"),
+            ("12345", "12346"),
+            ("Berlin 1", "Berlon 1"),
+            ("New York", "NewYork"),
+            ("Berlin!", "Berlin?"),
+        ] {
+            assert!(!typed_matches(expected, answer), "{expected} / {answer}");
+        }
+        let task = task("only", "Berlin");
+        let q = generate(&task, &[], AnswerStyle::Typed).unwrap();
+        assert!(q.options.is_empty());
+        assert!(q.public().get("answer_label").is_none());
+        assert!(q.public().get("expected").is_none());
+        assert!(MULTIPLE_CHOICE.check(&q, "Berln").unwrap());
+        assert!(MULTIPLE_CHOICE.check(&q, "  ").is_err());
+        assert!(MULTIPLE_CHOICE.check(&q, &"x".repeat(501)).is_err());
+        let mut legacy = serde_json::to_value(&q).unwrap();
+        legacy.as_object_mut().unwrap().remove("answer_style");
+        assert_eq!(
+            serde_json::from_value::<Question>(legacy)
+                .unwrap()
+                .answer_style,
+            AnswerStyle::MultipleChoice
+        );
+    }
+    #[test]
     fn small_pool() {
         let pool = vec![task("a", "A"), task("b", "B")];
         assert_eq!(
@@ -440,6 +562,7 @@ mod tests {
         assert!(!valid_wikipedia("https://wikipedia.org.evil.test/"));
         assert!(!valid_wikipedia("javascript:alert(1)"));
         let input = CollectionInput {
+            answer_style: AnswerStyle::default(),
             cover_image: None,
             schema_version: 1,
             task_type: "multiple_choice".into(),

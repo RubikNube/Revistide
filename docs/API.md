@@ -89,3 +89,11 @@ Sammlungsantworten enthalten `cover_image` als Zeichenkette oder `null`. Im Impo
 `PUT /collections/{id}/cover` erwartet `{"cover_image":"https://images.example.org/europa.webp"}` oder zum Entfernen `{"cover_image":null}` und liefert die aktualisierte Sammlung. Das Feld ist erforderlich. Dieser Endpunkt ändert ausschließlich das Titelbild; Aufgaben, Wiederholungen und Runden bleiben erhalten. Eingebaute Sammlungen sind nicht bearbeitbar. Es gelten dieselben Authentifizierungsregeln wie für die anderen API-Endpunkte.
 
 `POST /collections`, Import und vollständiges `PUT /collections/{id}` akzeptieren ebenfalls `cover_image`. Beim vollständigen Ersetzen wird ein ausgelassenes Feld wie `null` behandelt. Die vorhandene Grenze von 5 MiB für den gesamten JSON-Request gilt weiterhin.
+
+## Antwortstil für Fragenlisten
+
+Textlisten (`task_type: "multiple_choice"`) unterstützen auf Sammlungsebene `answer_style: "multiple_choice" | "typed"`. Das Feld wird gespeichert und exportiert; fehlt es beim Erstellen, Importieren oder vollständigen Ersetzen, gilt `multiple_choice`. Karten und Länder bleiben unverändert. Ein alleiniger Stilwechsel erhält Inhaltsversionen, Lernstand und offene Runden. Neue Quizrunden verwenden den gespeicherten Stil.
+
+Sessionfragen enthalten `answer_style`. Bei `typed` sind `options` leer; die Lösung wird erst mit dem Feedback ausgeliefert. `selected` enthält den eingegebenen Text (1–500 Zeichen, nicht nur Leerraum). Der Server ignoriert Groß-/Kleinschreibung und zusätzlichen Leerraum. Ab fünf Buchstaben in beiden Antworten akzeptiert er einen eingefügten, fehlenden, ersetzten oder benachbart vertauschten Buchstaben. Satzzeichen und normalisierte Leerzeichen müssen übereinstimmen; bei Zahlen ist nur der normalisierte exakte Vergleich erlaubt. Feedback zeigt immer die gespeicherte Lösung.
+
+Bereits eine Textfrage genügt für eine Runde im Stil `typed`. Multiple Choice benötigt weiterhin mindestens zwei unterschiedliche Antworten. Wiederholungen speichern den ursprünglichen Antwortstil bis zum Abschluss ihres Lernzyklus. Spätere Quizantworten ändern diesen Stil nicht. Bestehende Text-Wiederholungen und gespeicherte Fragen ohne Stil verwenden Multiple Choice. Der Lernstand bleibt je Frage gemeinsam.

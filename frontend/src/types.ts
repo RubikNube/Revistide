@@ -46,7 +46,9 @@ export interface Country {
   flag: string;
   fact: string;
 }
+export type AnswerStyle = "multiple_choice" | "typed";
 export interface Collection {
+  answer_style?: AnswerStyle;
   cover_image?: string | null;
   id: string;
   title: string;
@@ -58,6 +60,7 @@ export interface Collection {
   quiz_ready: boolean;
 }
 export interface MultipleChoiceInput {
+  answer_style?: AnswerStyle;
   cover_image?: string | null;
   schema_version: 1;
   task_type: "multiple_choice";
@@ -80,6 +83,7 @@ export interface Feedback {
   wikipedia_url?: string;
 }
 export interface Question {
+  answer_style?: AnswerStyle;
   map?: MapReference;
   id: string;
   task_type: string;
@@ -114,6 +118,7 @@ export interface Progress {
   reviews: {
     task_id: string;
     task_type: string;
+    answer_style?: AnswerStyle;
     label: string;
     state: ReviewState;
   }[];

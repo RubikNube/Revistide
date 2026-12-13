@@ -1591,3 +1591,10 @@ textarea::placeholder {
   stroke: var(--focus);
   stroke-width: 2;
 }
+.typed-answer {
+  display: grid;
+  gap: 1rem;
+}
+.typed-answer .primary {
+  justify-self: start;
+}

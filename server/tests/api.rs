@@ -146,7 +146,9 @@ async fn imports_are_atomic_and_export_round_trips() {
     let id = create(&app).await;
     let (status, export) = request(&app, "GET", &format!("/collections/{id}/export"), None).await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(export, content());
+    let mut exported_content = content();
+    exported_content["answer_style"] = json!("multiple_choice");
+    assert_eq!(export, exported_content);
     assert_eq!(
         request(&app, "POST", "/collections/import", Some(export))
             .await
@@ -694,6 +696,9 @@ async fn covers_round_trip_for_both_collection_kinds_and_updates_are_atomic() {
         let exported = request(&app, "GET", &format!("{path}/export"), None)
             .await
             .1;
+        if document["task_type"] == "multiple_choice" {
+            document["answer_style"] = json!("multiple_choice");
+        }
         assert_eq!(exported, document);
         assert_eq!(
             request(&app, "POST", "/collections/import", Some(exported))
@@ -840,4 +845,200 @@ async fn cover_endpoint_preserves_progress_task_versions_and_active_sessions() {
             .1["cover_image"],
         Value::Null
     );
+}
+
+#[tokio::test]
+async fn typed_lists_roundtrip_and_preserve_sessions_reviews_and_progress() {
+    let (state, app) = setup().await;
+    let mut input = content();
+    input["answer_style"] = json!("typed");
+    input["items"] = json!([{"id":"de","question":"Hauptstadt Deutschlands?","answer":"Berlin"}]);
+    let (status, list) = request(&app, "POST", "/collections/import", Some(input.clone())).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(list["quiz_ready"], true);
+    let id = list["id"].as_str().unwrap();
+    let (_, export) = request(&app, "GET", &format!("/collections/{id}/export"), None).await;
+    assert_eq!(export, input);
+    assert_eq!(
+        request(&app, "POST", "/collections/import", Some(export))
+            .await
+            .0,
+        StatusCode::CREATED
+    );
+    let session = quiz(&app, id).await;
+    let sid = session["id"].as_str().unwrap();
+    let q = &session["questions"][0];
+    assert_eq!(q["answer_style"], "typed");
+    assert_eq!(q["options"], json!([]));
+    assert!(q.get("expected").is_none());
+    assert!(q.get("answer_label").is_none());
+    let path = format!("/sessions/{sid}/answers");
+    for selected in [" ".to_string(), "a".repeat(501)] {
+        assert_eq!(
+            request(
+                &app,
+                "POST",
+                &path,
+                Some(json!({"question_id":q["id"],"selected":selected}))
+            )
+            .await
+            .0,
+            StatusCode::BAD_REQUEST
+        );
+    }
+    input["answer_style"] = json!("multiple_choice");
+    let (status, changed) = request(
+        &app,
+        "PUT",
+        &format!("/collections/{id}"),
+        Some(input.clone()),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(changed["quiz_ready"], false);
+    assert_eq!(
+        request(&app, "GET", "/sessions/active", None).await.1,
+        session
+    );
+    let wrong = json!({"question_id":q["id"],"selected":"Hamburg"});
+    let result = request(&app, "POST", &path, Some(wrong.clone())).await;
+    assert_eq!(result.0, StatusCode::OK);
+    assert_eq!(result.1["questions"][0]["response"]["correct"], false);
+    assert_eq!(request(&app, "POST", &path, Some(wrong)).await, result);
+    assert_eq!(
+        request(&app, "GET", "/sessions/active", None).await.1,
+        result.1
+    );
+    let (_, progress) = request(&app, "GET", "/progress", None).await;
+    assert_eq!(progress["attempts"], 1);
+    assert_eq!(progress["available_reviews"], 1);
+    let (_, review) = request(&app, "POST", "/sessions", Some(json!({"mode":"review"}))).await;
+    assert_eq!(review["questions"][0]["answer_style"], "typed");
+    let rpath = format!("/sessions/{}/answers", review["id"].as_str().unwrap());
+    let body = json!({"question_id":review["questions"][0]["id"],"selected":"  BERLNI  "});
+    let (status, answered) = request(&app, "POST", &rpath, Some(body)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(answered["questions"][0]["response"]["correct"], true);
+    assert_eq!(
+        answered["questions"][0]["response"]["answer_label"],
+        "Berlin"
+    );
+    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM attempts")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(count, 2);
+    let version: i64 = sqlx::query_scalar("SELECT version FROM tasks WHERE collection_id=?")
+        .bind(id)
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(version, 1);
+    // Cover-only updates must preserve the saved style.
+    input["answer_style"] = json!("typed");
+    request(&app, "PUT", &format!("/collections/{id}"), Some(input)).await;
+    let (status, covered) = request(
+        &app,
+        "PUT",
+        &format!("/collections/{id}/cover"),
+        Some(json!({"cover_image":null})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(covered["answer_style"], "typed");
+}
+
+#[tokio::test]
+async fn legacy_lists_default_to_multiple_choice_and_unknown_styles_fail() {
+    let (_, app) = setup().await;
+    let id = create(&app).await;
+    assert_eq!(
+        request(&app, "GET", &format!("/collections/{id}"), None)
+            .await
+            .1["answer_style"],
+        "multiple_choice"
+    );
+    assert_eq!(
+        quiz(&app, &id).await["questions"][0]["answer_style"],
+        "multiple_choice"
+    );
+    let mut input = content();
+    input["answer_style"] = json!("unknown");
+    assert!(
+        request(&app, "POST", "/collections", Some(input))
+            .await
+            .0
+            .is_client_error()
+    );
+}
+
+#[tokio::test]
+async fn later_quizzes_cannot_change_existing_review_style() {
+    let (state, app) = setup().await;
+    let id = create(&app).await;
+    let session = quiz(&app, &id).await;
+    let sid = session["id"].as_str().unwrap();
+    let q = &session["questions"][0];
+    let good = expected(&state, sid, 0).await;
+    let wrong = q["options"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|o| o["id"] != good)
+        .unwrap()["id"]
+        .clone();
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("/sessions/{sid}/answers"),
+            Some(json!({"question_id":q["id"],"selected":wrong}))
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    let mut input = content();
+    input["answer_style"] = json!("typed");
+    assert_eq!(
+        request(&app, "PUT", &format!("/collections/{id}"), Some(input))
+            .await
+            .0,
+        StatusCode::OK
+    );
+    let typed = quiz(&app, &id).await;
+    for tq in typed["questions"].as_array().unwrap() {
+        let path = format!("/sessions/{}/answers", typed["id"].as_str().unwrap());
+        assert_eq!(
+            request(
+                &app,
+                "POST",
+                &path,
+                Some(json!({"question_id":tq["id"],"selected":"Wrong answer"}))
+            )
+            .await
+            .0,
+            StatusCode::OK
+        );
+        assert_eq!(
+            request(
+                &app,
+                "POST",
+                &format!("/sessions/{}/next", typed["id"].as_str().unwrap()),
+                Some(json!({"question_id":tq["id"]}))
+            )
+            .await
+            .0,
+            StatusCode::OK
+        );
+    }
+    let (_, review) = request(&app, "POST", "/sessions", Some(json!({"mode":"review"}))).await;
+    let original = review["questions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["prompt"] == q["prompt"])
+        .unwrap();
+    assert_eq!(original["answer_style"], "multiple_choice");
+    assert!(!original["options"].as_array().unwrap().is_empty());
 }
