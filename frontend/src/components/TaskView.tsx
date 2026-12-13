@@ -3,6 +3,9 @@ import type { Country, Question } from "../types";
 import WorldMap from "./WorldMap";
 import MapView from "./MapView";
 import GeographicTask from "./GeographicTask";
+const populationNumber = new Intl.NumberFormat("de-DE", {
+  maximumFractionDigits: 2,
+});
 export interface TaskProps {
   question: Question;
   countries: Country[];
@@ -33,7 +36,11 @@ function MultipleChoice({ question, disabled, pending, onAnswer }: TaskProps) {
             onClick={() => onAnswer(option.id)}
           >
             <span className="choice-letter">{String.fromCharCode(65 + i)}</span>
-            <span>{option.label}</span>
+            <span>
+              {question.task_type === "population"
+                ? populationNumber.format(Number(option.label))
+                : option.label}
+            </span>
             {state === "correct" && <span aria-label="Richtig">✓</span>}
             {state === "wrong" && <span aria-label="Falsch">×</span>}
           </button>
