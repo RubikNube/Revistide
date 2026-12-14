@@ -145,6 +145,7 @@ test("imports mapped GeoJSON, edits shared metadata, explores polygon holes and 
       ),
     ).toBeAttached();
     async function clickMap(lon: number, lat: number) {
+      await page.locator(".mapHost svg").scrollIntoViewIfNeeded();
       const point = await page.locator(".mapHost svg").evaluate(
         (svg, args) => {
           const [lon, lat] = args;

@@ -3,6 +3,7 @@ import type { PointItem } from "../types";
 import MapView from "./MapView";
 import { pointFeatures } from "./point-geometry";
 import { ReadingLink } from "./ReadingLink";
+import { useLearningScroll } from "../use-learning-scroll";
 export default function PointLearningView({
   items,
   region,
@@ -13,13 +14,17 @@ export default function PointLearningView({
   const [selected, setSelected] = useState("");
   const points = useMemo(() => pointFeatures(items), [items]);
   const item = items.find((item) => item.id === selected);
+  const { root, revealInfo } = useLearningScroll(".panel", !!item);
   return (
-    <div className="point-learning">
+    <div className="point-learning" ref={root}>
       <MapView
         points={points}
         region={region}
         selected={selected}
-        onSelect={setSelected}
+        onSelect={(key) => {
+          setSelected(key);
+          revealInfo();
+        }}
       />
       {item && (
         <article className="panel" aria-live="polite">

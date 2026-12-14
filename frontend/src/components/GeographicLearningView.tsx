@@ -4,6 +4,7 @@ import MapView from "./MapView";
 import GeoDetails from "./GeoDetails";
 import { ReadingLink } from "./ReadingLink";
 import { defaultGeography, detailRows } from "./geographic-geometry";
+import { useLearningScroll } from "../use-learning-scroll";
 export default function GeographicLearningView({
   collection,
   region,
@@ -21,13 +22,17 @@ export default function GeographicLearningView({
     [collection],
   );
   const feature = data.features.find((f) => f.id === selected);
+  const { root, revealInfo } = useLearningScroll(".panel", !!feature);
   return (
-    <div className="point-learning">
+    <div className="point-learning" ref={root}>
       <MapView
         geography={data}
         region={region}
         selected={selected}
-        onSelect={setSelected}
+        onSelect={(key) => {
+          setSelected(key);
+          revealInfo();
+        }}
       />
       {feature && (
         <article className="panel" aria-live="polite">

@@ -16,6 +16,7 @@ import MapView from "./MapView";
 import CountryInfo from "./CountryInfo";
 import { ReadingLink } from "./ReadingLink";
 import { COUNTRY_LAYER, layerColor, learningKey } from "./learning-layers";
+import { useLearningScroll } from "../use-learning-scroll";
 
 type Asset = {
   data?: { definition: MapDefinition; svg: string };
@@ -234,6 +235,7 @@ export default function WorldLearningView({
       if (feature) return { layer, feature };
     }
   }, [resolved, enabled, selected]);
+  const { root, revealInfo } = useLearningScroll(".country-info", !!selection);
   useEffect(() => {
     setSelected("");
   }, [region]);
@@ -248,7 +250,7 @@ export default function WorldLearningView({
     onEnabledChange(next);
   }
   return (
-    <div className="world-learning">
+    <div className="world-learning" ref={root}>
       <section
         className="learning-layer-panel"
         aria-labelledby="learning-layer-heading"
@@ -327,7 +329,10 @@ export default function WorldLearningView({
           region={region}
           learningLayers={resolved}
           enabledLayers={enabled}
-          onSelect={setSelected}
+          onSelect={(key) => {
+            setSelected(key);
+            revealInfo();
+          }}
           selected={selected}
         />
         {selection?.feature.country ||
