@@ -53,7 +53,7 @@ for (const answerStyle of ["multiple_choice", "typed"] as const) {
       await route.fulfill({ json: session });
     });
     await page.goto("/");
-    const continuation = page.locator(".question-heading .question-continue");
+    const continuation = page.locator(".quiz-actions .question-continue");
     await expect(page.getByRole("heading", { name: prompt })).toBeVisible();
     await expect(continuation).toHaveCount(0);
     if (answerStyle === "typed") {

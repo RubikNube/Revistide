@@ -167,13 +167,13 @@ test("learn, import, edit, answer, reload and repeat on desktop and mobile", asy
   )!.answer;
   const wrong = page.locator(".choice").filter({ hasNotText: correct }).first();
   await wrong.click();
-  await expect(page.locator(".feedback")).toContainText("Falsch");
-  await expect(page.locator(".question-heading .question-continue")).toHaveText(
+  await expect(page.locator(".feedback")).toContainText("Richtige Antwort:");
+  await expect(page.locator(".quiz-actions .question-continue")).toHaveText(
     "Weiter",
   );
   await page.screenshot({ path: info.outputPath("quiz.png"), fullPage: true });
   await page.reload();
-  await expect(page.locator(".feedback")).toContainText("Falsch");
+  await expect(page.locator(".feedback")).toContainText("Richtige Antwort:");
   if (info.project.name === "mobile") {
     await page.locator(".choice").last().scrollIntoViewIfNeeded();
     await expect(page.locator(".question-continue")).toBeInViewport({
@@ -188,7 +188,7 @@ test("learn, import, edit, answer, reload and repeat on desktop and mobile", asy
   await expect(page.locator(".question-heading h2")).toHaveText(question);
   await page.locator(".choice").filter({ hasText: correct }).click();
   await expect(page.locator(".feedback")).toContainText("Richtig");
-  await expect(page.locator(".question-heading .question-continue")).toHaveText(
+  await expect(page.locator(".quiz-actions .question-continue")).toHaveText(
     "Ergebnis ansehen",
   );
   await page.getByRole("button", { name: "Ergebnis ansehen" }).click();
@@ -258,14 +258,18 @@ test("learn, import, edit, answer, reload and repeat on desktop and mobile", asy
     exact: true,
   });
   await expect(continuation).toBeInViewport();
-  await expect(
-    page.locator(".question-heading .question-continue"),
-  ).toHaveCount(1);
-  const feedbackBox = await page.locator(".feedback").boundingBox();
-  const answeredMapBox = await page.locator(".map-shell").boundingBox();
-  expect(feedbackBox!.y + feedbackBox!.height).toBeLessThanOrEqual(
-    answeredMapBox!.y,
-  );
+  await expect(page.locator(".quiz-actions .question-continue")).toHaveCount(1);
+  await expect(page.locator(".quiz-task .feedback")).toHaveCount(0);
+  if (info.project.name === "mobile") {
+    // The pinned header stays visible while the map scrolls behind it.
+    await expect(page.locator(".feedback")).toBeInViewport();
+  } else {
+    const feedbackBox = await page.locator(".feedback").boundingBox();
+    const answeredMapBox = await page.locator(".map-shell").boundingBox();
+    expect(feedbackBox!.y + feedbackBox!.height).toBeLessThanOrEqual(
+      answeredMapBox!.y,
+    );
+  }
   await page.locator('[data-country="de"]').first().dispatchEvent("click");
   await expect(page.locator(".country-info h3")).toHaveText("Deutschland");
   await expect(continuation).toBeInViewport();

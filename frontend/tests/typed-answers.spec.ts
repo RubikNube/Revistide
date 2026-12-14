@@ -92,7 +92,7 @@ test("saves typed style, retries, resumes, reviews in the original style and swi
   );
   await expect(page.getByLabel("Deine Antwort")).toHaveValue("Hamburg");
   await page.getByRole("button", { name: "Antwort erneut speichern" }).click();
-  await expect(page.locator(".feedback")).toContainText("Falsch");
+  await expect(page.locator(".feedback")).toContainText("Richtige Antwort:");
   await page.reload();
   await expect(page.getByLabel("Deine Antwort")).toHaveValue("Hamburg");
   await expect(page.locator(".feedback")).toContainText("Berlin");
@@ -108,7 +108,7 @@ test("saves typed style, retries, resumes, reviews in the original style and swi
   await expect(page.getByLabel("Deine Antwort")).toHaveValue("");
   await page.getByLabel("Deine Antwort").fill("  BERLNI  ");
   await page.getByLabel("Deine Antwort").press("Enter");
-  await expect(page.locator(".feedback")).toContainText("✓ Richtig");
+  await expect(page.locator(".feedback")).toContainText("Richtig!");
   await expect(page.locator(".feedback")).toContainText("Berlin");
   await expect(page.locator(".results")).toBeVisible();
 

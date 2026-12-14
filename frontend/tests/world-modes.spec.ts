@@ -239,9 +239,9 @@ test("creates, edits, exports, imports and reviews a custom location list", asyn
   await expect(marker).toBeAttached();
   await marker.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".feedback")).toContainText("Falsch");
+  await expect(page.locator(".feedback")).toContainText("Richtige Antwort:");
   await page.reload();
-  await expect(page.locator(".feedback")).toContainText("Falsch");
+  await expect(page.locator(".feedback")).toContainText("Richtige Antwort:");
   await expect(page.locator(`[data-feature-id="${wrong.id}"]`)).toHaveClass(
     /is-wrong/,
   );

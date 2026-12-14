@@ -4,16 +4,18 @@ const countryNumber = new Intl.NumberFormat("de-DE");
 export default function CountryInfo({
   country,
   onClose,
+  announce = true,
 }: {
   country?: Country;
   onClose: () => void;
+  announce?: boolean;
 }) {
   const details = country;
   return (
     <aside
       className="country-info"
       aria-label="Länderinformationen"
-      aria-live="polite"
+      aria-live={announce ? "polite" : undefined}
     >
       {country ? (
         <article className="country-card" key={country.code}>

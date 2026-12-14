@@ -78,11 +78,14 @@ for (const mode of ["quiz", "review"] as const) {
       .dispatchEvent("click");
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(beforeZoom);
 
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
     // Keyboard selection follows the same path as a pointer selection.
     await page.locator('[data-feature-id="de"]').first().focus();
     await page.keyboard.press("Enter");
-    const feedback = page.locator(".quiz-task > .feedback");
+    const feedback = page.locator(".quiz-header > .feedback");
     await expect(feedback).toContainText("Richtig");
+    await page.clock.runFor(1000);
     await expect
       .poll(() =>
         page.evaluate(() => {
@@ -92,7 +95,7 @@ for (const mode of ["quiz", "review"] as const) {
               ? header.getBoundingClientRect().bottom + 12
               : 12;
           const rect = document
-            .querySelector(".feedback")!
+            .querySelector(".country-info")!
             .getBoundingClientRect();
           const bottom = innerHeight - 12;
           return rect.height > bottom - top
@@ -101,29 +104,47 @@ for (const mode of ["quiz", "review"] as const) {
         }),
       )
       .toBeLessThan(3);
-    await expect(page.locator(".quiz-header .feedback")).toHaveCount(0);
-    // Correct map answers remain available for reading beyond the old delay.
-    await page.waitForTimeout(1700);
+    await expect(page.locator(".quiz-header .feedback")).toHaveCount(1);
+    await expect(page.locator(".quiz-task .feedback")).toHaveCount(0);
+    await expect(page.locator(".country-info h3")).toHaveText("Deutschland");
+    await expect(feedback).not.toContainText("Informationen über");
+    await page.clock.runFor(599);
     expect(nextRequests).toBe(0);
-
-    await page.locator('[data-feature-id="fr"]').first().focus();
-    await page.keyboard.press("Enter");
-    await expect(page.locator(".country-info h3")).toHaveText("Frankreich");
-    await expect(page.locator(".country-info")).toBeInViewport({ ratio: 1 });
-    await page.getByRole("button", { name: "Weiter", exact: true }).click();
+    await page.clock.runFor(1);
     await expect(
       page.getByRole("heading", { name: "Wo liegt Frankreich?" }),
     ).toBeFocused();
+    await page.clock.resume();
     await settled(page);
     expect(nextRequests).toBe(1);
 
     await page.locator('[data-feature-id="fr"]').first().focus();
     await page.keyboard.press("Enter");
-    await expect(feedback).toContainText("Falsch");
-    await expect(feedback).toBeInViewport();
+    await expect(feedback).toContainText(
+      "Deine Antwort: Frankreich. Richtige Antwort: Deutschland.",
+    );
+    await page.waitForTimeout(1700);
+    expect(nextRequests).toBe(1);
+    await expect(page.locator(".country-info h3")).toHaveText("Deutschland");
+    await page
+      .getByRole("button", { name: "Länderinformationen schließen" })
+      .click();
+    await expect(page.locator(".country-info")).toHaveCount(0);
+    await page.locator('[data-feature-id="fr"]').first().focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".country-info h3")).toHaveText("Frankreich");
+    await expect(page.locator(".country-info")).toBeInViewport({ ratio: 1 });
     await page.reload();
-    await expect(feedback).toContainText("Falsch");
-    await expect(feedback).toBeInViewport();
+    await expect(feedback).toContainText(
+      "Deine Antwort: Frankreich. Richtige Antwort: Deutschland.",
+    );
+    await expect(page.locator(".country-info h3")).toHaveText("Deutschland");
+    if (test.info().project.name === "mobile")
+      await expect(feedback).toBeInViewport();
+    await page.screenshot({
+      path: test.info().outputPath("compact-feedback.png"),
+      fullPage: true,
+    });
   });
 }
 
@@ -190,9 +211,11 @@ test("city markers reveal short information boxes and return to a long next ques
   await page.goto("/");
   await settled(page);
   await page.locator('[data-feature-id="melbourne"]').click();
-  const feedback = page.locator(".quiz-task > .feedback");
-  await expect(feedback).toContainText("Melbourne liegt in Australien.");
-  await expect(feedback).toBeInViewport({ ratio: 1 });
+  const feedback = page.locator(".quiz-header > .feedback");
+  await expect(feedback).toHaveText("Richtig! Das ist Melbourne.");
+  const details = page.locator(".answer-details");
+  await expect(details).toContainText("Melbourne liegt in Australien.");
+  await expect(details).toBeInViewport({ ratio: 1 });
   await page.getByRole("button", { name: "Weiter", exact: true }).click();
   await expect(page.locator(".question-heading h2")).toHaveText(
     session.questions[1].prompt,

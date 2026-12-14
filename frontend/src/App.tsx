@@ -15,6 +15,7 @@ import type {
 import WorldLearningView from "./components/WorldLearningView";
 import CountryInfo from "./components/CountryInfo";
 import TaskView from "./components/TaskView";
+import AnswerFeedback from "./components/AnswerFeedback";
 import { ReadingLink } from "./components/ReadingLink";
 export { ReadingLink } from "./components/ReadingLink";
 import CoverImage from "./components/CoverImage";
@@ -92,8 +93,11 @@ export default function App() {
   const [collections, setCollections] = useState<Collection[]>([]),
     [progress, setProgress] = useState<Progress | null>(null);
   const [source, setSource] = useState("countries"),
-    [region, setRegion] = useState("Welt"),
-    [explored, setExplored] = useState("");
+    [region, setRegion] = useState("Welt");
+  const [explored, setExplored] = useState<{
+    questionKey: string;
+    code: string | null;
+  } | null>(null);
   const [topic, setTopic] = useState("country");
   const [learningEnabled, setLearningEnabled] = useState(["world:country"]);
   const [session, setSession] = useState<Session | null>(null),
@@ -196,7 +200,7 @@ export default function App() {
     setError("");
     setPending(null);
     setAnswerError("");
-    setExplored("");
+    setExplored(null);
     try {
       setSession(
         await api<Session>("/sessions", "POST", {
@@ -258,7 +262,7 @@ export default function App() {
           question_id: session.questions[session.cursor].id,
         }),
       );
-      setExplored("");
+      setExplored(null);
     } catch (e) {
       setAnswerError(message(e));
     } finally {
@@ -368,71 +372,67 @@ export default function App() {
       "geographic",
     ].includes(question.task_type);
   useEffect(() => {
-    if (mapQuestion || !question?.response?.correct || busy || answerError)
-      return;
+    if (!question?.response?.correct || busy || answerError) return;
     const timer = window.setTimeout(() => void next(), 1600);
     return () => window.clearTimeout(timer);
-  }, [question, mapQuestion, busy, answerError, next]);
+  }, [question, busy, answerError, next]);
   const questionId = question?.id;
   useEffect(() => {
     questionHeading.current?.focus({ preventScroll: true });
-    if (!questionId) return;
-    if (mapQuestion) {
-      return scheduleQuizScroll(
-        () => quizArea.current,
-        () => quizTask.current,
-        "question",
-      );
-    }
-    questionHeading.current?.scrollIntoView?.({ block: "nearest" });
-  }, [questionId, mapQuestion]);
-  useEffect(() => {
-    if (!mapQuestion || !question?.response) return;
-    return scheduleQuizScroll(
-      () => quizArea.current,
-      () => answerInfo.current,
-      "info",
+  }, [questionId]);
+  const countryQuestion =
+    !!question && ["country", "capital", "flag"].includes(question.task_type);
+  const questionKey = `${session?.id}:${questionId}`;
+  const countryCode =
+    explored?.questionKey === questionKey
+      ? explored.code
+      : question?.response?.expected;
+  const exploredCountry = countryQuestion
+    ? countries.find((country) => country.code === countryCode)
+    : undefined;
+  const response = question?.response;
+  const hasAnswerDetails =
+    !!response &&
+    !countryQuestion &&
+    !!(
+      response.description ||
+      response.details?.length ||
+      response.wikipedia_url
     );
-  }, [question?.id, question?.response, mapQuestion]);
   useEffect(() => {
-    if (!mapQuestion || !explored || !question?.response) return;
+    if (!questionId) return;
     return scheduleQuizScroll(
       () => quizArea.current,
       () =>
-        quizArea.current?.querySelector<HTMLElement>(".country-info") ?? null,
-      "info",
+        !response
+          ? quizTask.current
+          : exploredCountry
+            ? (quizArea.current?.querySelector<HTMLElement>(".country-info") ??
+              null)
+            : hasAnswerDetails
+              ? answerInfo.current
+              : (quizArea.current?.querySelector<HTMLElement>(".feedback") ??
+                null),
+      response ? "info" : "question",
     );
-  }, [exploration, explored, question?.id, question?.response, mapQuestion]);
-  const exploredCountry = countries.find((c) => c.code === explored);
+  }, [questionId, response, exploredCountry, hasAnswerDetails, exploration]);
   const feedback = question && (
-    <>
-      {question.response && (
-        <div
-          ref={answerInfo}
-          className={`feedback ${question.response.correct ? "success" : "failure"}`}
-          role="status"
-        >
-          <div>
-            <strong>
-              {question.response.correct ? "✓ Richtig" : "Falsch"}
-            </strong>
-            <p>
-              {question.response.correct
-                ? question.answer_style === "typed" ||
-                  (question.topic && question.topic !== "country")
-                  ? `Die richtige Antwort: ${question.response.answer_label}`
-                  : "Die Antwort ist gespeichert."
-                : `Die richtige Antwort: ${question.response.answer_label}`}
-            </p>
-            {question.response.description && (
-              <p>{question.response.description}</p>
-            )}
-            <GeoDetails details={question.response.details} />
-            <ReadingLink url={question.response.wikipedia_url} />
-          </div>
-        </div>
-      )}
-    </>
+    <AnswerFeedback
+      key={question.id}
+      question={question}
+      countries={countries}
+    />
+  );
+  const answerDetails = hasAnswerDetails && response && (
+    <div
+      ref={answerInfo}
+      className="answer-details country-card"
+      aria-label="Antwortdetails"
+    >
+      {response.description && <p>{response.description}</p>}
+      <GeoDetails details={response.details} />
+      <ReadingLink url={response.wikipedia_url} />
+    </div>
   );
   const selectSource = (
     <div className="selection-bar">
@@ -442,7 +442,7 @@ export default function App() {
           value={currentCollection?.id || ""}
           onChange={(e) => {
             setSource(e.target.value);
-            setExplored("");
+            setExplored(null);
           }}
         >
           {collections.map((c) => (
@@ -486,7 +486,7 @@ export default function App() {
               value={region}
               onChange={(e) => {
                 setRegion(e.target.value);
-                setExplored("");
+                setExplored(null);
               }}
             >
               {[
@@ -779,26 +779,6 @@ export default function App() {
               aria-label="Aktuelle Frage"
             >
               <div className="quiz-header">
-                <div className="round-meta">
-                  <span>
-                    {session.mode === "review" ? "Wiederholung" : "Quizrunde"} ·{" "}
-                    {session.cursor + 1} / {session.questions.length}
-                  </span>
-                  <button
-                    className="text-button"
-                    disabled={busy}
-                    onClick={() => void abandon()}
-                  >
-                    Runde beenden
-                  </button>
-                </div>
-                <div className="round-track">
-                  <span
-                    style={{
-                      width: `${((session.cursor + (question.response ? 1 : 0)) / session.questions.length) * 100}%`,
-                    }}
-                  />
-                </div>
                 <div className="question-heading">
                   <span className="eyebrow">
                     {question.topic_label ||
@@ -824,17 +804,37 @@ export default function App() {
                       alt="Gesuchte Flagge"
                     />
                   )}
-                  <p>
-                    {["country", "capital", "flag"].includes(question.task_type)
-                      ? "Tippe auf das gesuchte Land."
-                      : ["map", "point_location", "geographic"].includes(
-                            question.task_type,
-                          )
-                        ? "Wähle die gesuchte Fläche oder den gesuchten Punkt."
-                        : question.answer_style === "typed"
-                          ? "Gib die richtige Antwort ein."
-                          : "Wähle die richtige Antwort."}
-                  </p>
+                  {!question.response && (
+                    <p>
+                      {["country", "capital", "flag"].includes(
+                        question.task_type,
+                      )
+                        ? "Tippe auf das gesuchte Land."
+                        : ["map", "point_location", "geographic"].includes(
+                              question.task_type,
+                            )
+                          ? "Wähle die gesuchte Fläche oder den gesuchten Punkt."
+                          : question.answer_style === "typed"
+                            ? "Gib die richtige Antwort ein."
+                            : "Wähle die richtige Antwort."}
+                    </p>
+                  )}
+                </div>
+                <div className="round-meta">
+                  <span>
+                    {session.mode === "review" ? "Wiederholung" : "Quizrunde"} ·{" "}
+                    {session.cursor + 1} / {session.questions.length}
+                  </span>
+                </div>
+                <div className="round-track">
+                  <span
+                    style={{
+                      width: `${((session.cursor + (question.response ? 1 : 0)) / session.questions.length) * 100}%`,
+                    }}
+                  />
+                </div>
+                {feedback}
+                <div className="quiz-actions">
                   {question.response && (
                     <button
                       className="primary question-continue"
@@ -846,13 +846,18 @@ export default function App() {
                         : "Weiter"}
                     </button>
                   )}
+                  <button
+                    className="text-button"
+                    disabled={busy}
+                    onClick={() => void abandon()}
+                  >
+                    Runde beenden
+                  </button>
                 </div>
-                {!mapQuestion && feedback}
               </div>
               <div
                 className={
-                  ["country", "capital", "flag"].includes(question.task_type) &&
-                  question.response
+                  countryQuestion && question.response && exploredCountry
                     ? "map-explorer"
                     : undefined
                 }
@@ -867,19 +872,19 @@ export default function App() {
                     pending={pending}
                     onAnswer={(code) => void submit(code)}
                     onExplore={(code) => {
-                      setExplored(code);
+                      setExplored({ questionKey, code });
                       setExploration((value) => value + 1);
                     }}
                   />
-                  {mapQuestion && feedback}
+                  {answerDetails}
                 </div>
-                {["country", "capital", "flag"].includes(question.task_type) &&
-                  question.response && (
-                    <CountryInfo
-                      country={exploredCountry}
-                      onClose={() => setExplored("")}
-                    />
-                  )}
+                {countryQuestion && question.response && exploredCountry && (
+                  <CountryInfo
+                    country={exploredCountry}
+                    announce={false}
+                    onClose={() => setExplored({ questionKey, code: null })}
+                  />
+                )}
               </div>
               {answerError && (
                 <div className="error" role="alert">

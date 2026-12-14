@@ -87,11 +87,11 @@ test("imports map questions, answers by keyboard, resumes and reuses cached SVGs
   await france.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".feedback")).toContainText(
-    "Die richtige Antwort: Deutschland",
+    "Richtige Antwort: Deutschland",
   );
   await page.reload();
   await expect(page.locator(".feedback")).toContainText(
-    "Die richtige Antwort: Deutschland",
+    "Richtige Antwort: Deutschland",
   );
   await expect(page.locator('[data-feature-id="de"]').first()).toHaveClass(
     /is-correct/,

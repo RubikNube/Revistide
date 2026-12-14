@@ -9,9 +9,22 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App, { ReadingLink } from "./App";
 import type { Session } from "./types";
+import type { TaskProps } from "./components/TaskView";
 vi.mock("./components/WorldMap", () => ({
-  default: () => <div>Karte</div>,
+  default: ({ onSelect }: { onSelect: (id: string) => void }) => (
+    <button onClick={() => onSelect("a")}>Paris</button>
+  ),
   regions: ["Welt", "Europa"],
+}));
+vi.mock("./components/MapView", () => ({
+  default: ({ onSelect }: { onSelect: (id: string) => void }) => (
+    <button onClick={() => onSelect("a")}>Paris</button>
+  ),
+}));
+vi.mock("./components/GeographicTask", () => ({
+  default: ({ onAnswer }: TaskProps) => (
+    <button onClick={() => onAnswer("a")}>Paris</button>
+  ),
 }));
 const collections = [
   {
@@ -80,15 +93,105 @@ function mockBackend(active: unknown = null) {
 describe("learning flow", () => {
   afterEach(() => vi.useRealTimers());
 
-  it.each(["quiz", "review"] as const)(
-    "advances a correct %s answer after 1.6 seconds and shows the final result",
-    async (mode) => {
+  it("shows the correct country after a wrong answer, supports exploration and closing, and restores it on reload", async () => {
+    const active = {
+      ...session,
+      questions: [
+        {
+          ...session.questions[0],
+          task_type: "capital",
+          response: {
+            selected: "a",
+            expected: "b",
+            correct: false,
+            answer_label: "Deutschland (Berlin)",
+            wikipedia_url: "https://de.wikipedia.org/wiki/Deutschland",
+          },
+        },
+      ],
+    };
+    const countries = [
+      { code: "a", name: "Frankreich", capitals: ["Paris"] },
+      { code: "b", name: "Deutschland", capitals: ["Berlin"] },
+    ].map((country) => ({
+      ...country,
+      continent: "Europa",
+      flag: "flag.svg",
+      areaKm2: 100,
+      population: 1000,
+      populationYear: 2019,
+      fact: "Ein Land in Europa.",
+      wikipedia_url: `https://de.wikipedia.org/wiki/${country.name}`,
+    }));
+    const fetcher = mockBackend(active);
+    fetcher.mockImplementation(async (url) => {
+      if (String(url).endsWith("/collections"))
+        return Response.json([
+          { ...collections[0], items: countries },
+          collections[1],
+        ]);
+      if (String(url).endsWith("/progress")) return Response.json(progress);
+      return Response.json(active);
+    });
+    const { unmount } = render(<App />);
+    await screen.findByRole("heading", { name: "Deutschland" });
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Deine Antwort: Frankreich. Richtige Antwort: Deutschland (Berlin).",
+    );
+    expect(screen.getAllByRole("link", { name: /Wikipedia/ })).toHaveLength(1);
+    expect(
+      document.querySelector(".quiz-header .feedback"),
+    ).toBeInTheDocument();
+    expect(
+      document.querySelector(".quiz-task .feedback"),
+    ).not.toBeInTheDocument();
+    expect(document.querySelector(".country-info")).not.toHaveAttribute(
+      "aria-live",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Paris" }));
+    expect(
+      screen.getByRole("heading", { name: "Frankreich" }),
+    ).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Länderinformationen schließen" }),
+    );
+    expect(document.querySelector(".country-info")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Paris" }));
+    expect(
+      screen.getByRole("heading", { name: "Frankreich" }),
+    ).toBeInTheDocument();
+    unmount();
+    render(<App />);
+    expect(
+      await screen.findByRole("heading", { name: "Deutschland" }),
+    ).toBeInTheDocument();
+  });
+
+  const timerCases = (["quiz", "review"] as const).flatMap((mode) =>
+    [
+      "multiple_choice",
+      "country",
+      "capital",
+      "flag",
+      "map",
+      "point_location",
+      "geographic",
+    ].map((task_type) => ({ mode, task_type })),
+  );
+  it.each(timerCases)(
+    "advances a correct $task_type answer in $mode after 1.6 seconds and shows the final result",
+    async ({ mode, task_type }) => {
+      const question = {
+        ...session.questions[0],
+        task_type,
+        map: { id: "world", version: "1" },
+      };
       const active: Session = {
         ...session,
         mode,
         questions: [
-          session.questions[0],
-          { ...session.questions[0], id: "second", prompt: "Nächste Frage?" },
+          question,
+          { ...question, id: "second", prompt: "Nächste Frage?" },
         ],
       };
       const fetcher = mockBackend(active);
@@ -126,7 +229,7 @@ describe("learning flow", () => {
       await act(async () => {
         fireEvent.click(screen.getByRole("button", { name: /Paris/ }));
       });
-      expect(screen.getByText("✓ Richtig")).toBeInTheDocument();
+      expect(screen.getByText("Richtig! Das ist Paris.")).toBeInTheDocument();
       await act(() => vi.advanceTimersByTimeAsync(1599));
       expect(
         screen.getByRole("heading", { name: "Hauptstadt Frankreichs?" }),
@@ -148,7 +251,7 @@ describe("learning flow", () => {
     },
   );
 
-  it.each(["wrong", "navigate", "manual", "unmount", "failure"])(
+  it.each(["wrong", "navigate", "manual", "abandon", "unmount", "failure"])(
     "does not auto-advance again after %s",
     async (action) => {
       const fetcher = mockBackend({
@@ -156,6 +259,7 @@ describe("learning flow", () => {
         questions: [
           {
             ...session.questions[0],
+            task_type: "country",
             response: {
               selected: "a",
               correct: action !== "wrong",
@@ -174,6 +278,12 @@ describe("learning flow", () => {
       if (action === "navigate")
         fireEvent.click(screen.getByRole("button", { name: /Lernen/ }));
       if (action === "unmount") unmount();
+      if (action === "abandon")
+        await act(async () => {
+          fireEvent.click(
+            screen.getByRole("button", { name: "Runde beenden" }),
+          );
+        });
       if (action === "manual")
         await act(async () => {
           fireEvent.click(
@@ -253,7 +363,9 @@ describe("learning flow", () => {
     await userEvent.click(
       screen.getByRole("button", { name: "Antwort erneut speichern" }),
     );
-    expect(await screen.findByText("✓ Richtig")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Richtig! Das ist Paris."),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Wikipedia/ })).toHaveAttribute(
       "href",
       "https://de.wikipedia.org/wiki/Paris",

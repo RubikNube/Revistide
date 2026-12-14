@@ -154,8 +154,8 @@ test("dark maps, dialogs and quiz feedback retain readable surfaces", async ({
     "rgb(69, 43, 43)",
   );
   await expect(page.locator(".feedback.failure")).toHaveCSS(
-    "background-color",
-    "rgb(64, 49, 38)",
+    "color",
+    "rgb(240, 199, 151)",
   );
   await page.screenshot({ path: test.info().outputPath("dark-feedback.png") });
 });

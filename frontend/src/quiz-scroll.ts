@@ -10,7 +10,10 @@ export function scheduleQuizScroll(
       const element = target();
       if (!root || !element || !element.getClientRects().length) return;
       const header = root.querySelector<HTMLElement>(".quiz-header");
-      const sticky = header && getComputedStyle(header).position === "sticky";
+      const sticky =
+        header &&
+        getComputedStyle(header).position === "sticky" &&
+        !header.contains(element);
       const viewport = window.visualViewport;
       const top =
         (viewport?.offsetTop ?? 0) +
