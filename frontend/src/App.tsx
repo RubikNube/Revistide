@@ -30,6 +30,7 @@ import GeoCollectionTools, {
 } from "./components/GeoCollectionTools";
 import { continents } from "./components/PointEditor";
 import PwaControls from "./components/PwaControls";
+import { scheduleQuizScroll } from "./quiz-scroll";
 
 type Tab = "learn" | "quiz" | "review" | "progress" | "manage" | "settings";
 const tabs: { id: Tab; label: string; icon: string }[] = [
@@ -114,6 +115,10 @@ export default function App() {
   const [connection, setConnection] = useState(loadConnection);
   const requestBusy = useRef(false);
   const questionHeading = useRef<HTMLHeadingElement>(null);
+  const quizArea = useRef<HTMLElement>(null);
+  const quizTask = useRef<HTMLDivElement>(null);
+  const answerInfo = useRef<HTMLDivElement>(null);
+  const [exploration, setExploration] = useState(0);
   const countries = useMemo(
     () =>
       (collections.find((c) => c.id === "countries")?.items || []) as Country[],
@@ -352,20 +357,83 @@ export default function App() {
       (session.mode === "review" && tab === "review"));
   const question =
     active && !session.completed ? session.questions[session.cursor] : null;
+  const mapQuestion =
+    !!question &&
+    [
+      "country",
+      "capital",
+      "flag",
+      "map",
+      "point_location",
+      "geographic",
+    ].includes(question.task_type);
   useEffect(() => {
-    if (!question?.response?.correct || busy || answerError) return;
+    if (mapQuestion || !question?.response?.correct || busy || answerError)
+      return;
     const timer = window.setTimeout(() => void next(), 1600);
     return () => window.clearTimeout(timer);
-  }, [question, busy, answerError, next]);
+  }, [question, mapQuestion, busy, answerError, next]);
+  const questionId = question?.id;
   useEffect(() => {
     questionHeading.current?.focus({ preventScroll: true });
-    const header = questionHeading.current?.closest(".quiz-header");
-    const target = header?.getClientRects().length
-      ? header
-      : questionHeading.current;
-    target?.scrollIntoView?.({ block: "nearest" });
-  }, [question?.id]);
+    if (!questionId) return;
+    if (mapQuestion) {
+      return scheduleQuizScroll(
+        () => quizArea.current,
+        () => quizTask.current,
+        "question",
+      );
+    }
+    questionHeading.current?.scrollIntoView?.({ block: "nearest" });
+  }, [questionId, mapQuestion]);
+  useEffect(() => {
+    if (!mapQuestion || !question?.response) return;
+    return scheduleQuizScroll(
+      () => quizArea.current,
+      () => answerInfo.current,
+      "info",
+    );
+  }, [question?.id, question?.response, mapQuestion]);
+  useEffect(() => {
+    if (!mapQuestion || !explored || !question?.response) return;
+    return scheduleQuizScroll(
+      () => quizArea.current,
+      () =>
+        quizArea.current?.querySelector<HTMLElement>(".country-info") ?? null,
+      "info",
+    );
+  }, [exploration, explored, question?.id, question?.response, mapQuestion]);
   const exploredCountry = countries.find((c) => c.code === explored);
+  const feedback = question && (
+    <>
+      {question.response && (
+        <div
+          ref={answerInfo}
+          className={`feedback ${question.response.correct ? "success" : "failure"}`}
+          role="status"
+        >
+          <div>
+            <strong>
+              {question.response.correct ? "✓ Richtig" : "Falsch"}
+            </strong>
+            <p>
+              {question.response.correct
+                ? question.answer_style === "typed" ||
+                  (question.topic && question.topic !== "country")
+                  ? `Die richtige Antwort: ${question.response.answer_label}`
+                  : "Die Antwort ist gespeichert."
+                : `Die richtige Antwort: ${question.response.answer_label}`}
+            </p>
+            {question.response.description && (
+              <p>{question.response.description}</p>
+            )}
+            <GeoDetails details={question.response.details} />
+            <ReadingLink url={question.response.wikipedia_url} />
+          </div>
+        </div>
+      )}
+    </>
+  );
   const selectSource = (
     <div className="selection-bar">
       <label>
@@ -706,7 +774,8 @@ export default function App() {
           )}
           {question && session && (
             <section
-              className={`quiz-area${["country", "capital", "flag", "map", "point_location", "geographic"].includes(question.task_type) ? " country-quiz" : ""}`}
+              className={`quiz-area${mapQuestion ? " country-quiz" : ""}`}
+              ref={quizArea}
               aria-label="Aktuelle Frage"
             >
               <div className="quiz-header">
@@ -778,31 +847,7 @@ export default function App() {
                     </button>
                   )}
                 </div>
-                {question.response && (
-                  <div
-                    className={`feedback ${question.response.correct ? "success" : "failure"}`}
-                    role="status"
-                  >
-                    <div>
-                      <strong>
-                        {question.response.correct ? "✓ Richtig" : "Falsch"}
-                      </strong>
-                      <p>
-                        {question.response.correct
-                          ? question.answer_style === "typed" ||
-                            (question.topic && question.topic !== "country")
-                            ? `Die richtige Antwort: ${question.response.answer_label}`
-                            : "Die Antwort ist gespeichert."
-                          : `Die richtige Antwort: ${question.response.answer_label}`}
-                      </p>
-                      {question.response.description && (
-                        <p>{question.response.description}</p>
-                      )}
-                      <GeoDetails details={question.response.details} />
-                      <ReadingLink url={question.response.wikipedia_url} />
-                    </div>
-                  </div>
-                )}
+                {!mapQuestion && feedback}
               </div>
               <div
                 className={
@@ -812,16 +857,22 @@ export default function App() {
                     : undefined
                 }
               >
-                <TaskView
-                  key={question.id}
-                  question={question}
-                  countries={countries}
-                  region={session.mode === "review" ? "Welt" : session.region}
-                  disabled={busy || !!pending}
-                  pending={pending}
-                  onAnswer={(code) => void submit(code)}
-                  onExplore={setExplored}
-                />
+                <div className="quiz-task" ref={quizTask}>
+                  <TaskView
+                    key={question.id}
+                    question={question}
+                    countries={countries}
+                    region={session.mode === "review" ? "Welt" : session.region}
+                    disabled={busy || !!pending}
+                    pending={pending}
+                    onAnswer={(code) => void submit(code)}
+                    onExplore={(code) => {
+                      setExplored(code);
+                      setExploration((value) => value + 1);
+                    }}
+                  />
+                  {mapQuestion && feedback}
+                </div>
                 {["country", "capital", "flag"].includes(question.task_type) &&
                   question.response && (
                     <CountryInfo

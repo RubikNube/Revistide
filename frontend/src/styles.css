@@ -651,8 +651,15 @@ main {
 .map-explorer > * {
   min-width: 0;
 }
-.map-explorer > .map-shell {
+.map-explorer > .map-shell,
+.map-explorer > .quiz-task {
   grid-area: map;
+}
+.quiz-task > .feedback {
+  margin-top: 16px;
+}
+.quiz-task {
+  display: flow-root;
 }
 .map-explorer > .country-info {
   grid-area: info;
@@ -871,6 +878,10 @@ main {
 }
 .quiz-header {
   display: contents;
+}
+.country-quiz {
+  /* Leave enough document height to bring each new question to the top. */
+  min-height: calc(100dvh - 12px);
 }
 .quiz-header .feedback {
   margin: 0 0 20px;
