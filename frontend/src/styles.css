@@ -907,6 +907,7 @@ main {
 .question-heading h2 {
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   margin: 10px 0;
+  overflow-wrap: anywhere;
 }
 .question-heading p {
   font-size: 0.85rem;
@@ -1378,7 +1379,7 @@ main {
     gap: 15px;
     padding: 20px;
   }
-  .feedback button {
+  .question-continue {
     width: 100%;
   }
   .round-meta {
@@ -1527,8 +1528,9 @@ main {
   .country-quiz .quiz-header .feedback strong {
     font-size: 0.9rem;
   }
-  .country-quiz .quiz-header .feedback button {
+  .country-quiz .question-continue {
     padding: 8px 14px;
+    margin-top: 6px;
   }
 }
 

@@ -766,6 +766,17 @@ export default function App() {
                           ? "Gib die richtige Antwort ein."
                           : "Wähle die richtige Antwort."}
                   </p>
+                  {question.response && (
+                    <button
+                      className="primary question-continue"
+                      disabled={busy}
+                      onClick={() => void next()}
+                    >
+                      {session.cursor + 1 === session.questions.length
+                        ? "Ergebnis ansehen"
+                        : "Weiter"}
+                    </button>
+                  )}
                 </div>
                 {question.response && (
                   <div
@@ -790,15 +801,6 @@ export default function App() {
                       <GeoDetails details={question.response.details} />
                       <ReadingLink url={question.response.wikipedia_url} />
                     </div>
-                    <button
-                      className="primary"
-                      disabled={busy}
-                      onClick={() => void next()}
-                    >
-                      {session.cursor + 1 === session.questions.length
-                        ? "Ergebnis ansehen"
-                        : "Weiter"}
-                    </button>
                   </div>
                 )}
               </div>

@@ -157,6 +157,7 @@ test("learn, import, edit, answer, reload and repeat on desktop and mobile", asy
   await page.getByRole("button", { name: "Zum Quiz" }).click();
   await page.getByRole("button", { name: "Quiz starten" }).click();
   await expect(page.locator(".choice")).toHaveCount(4);
+  await expect(page.locator(".question-continue")).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "Auf Wikipedia weiterlesen" }),
   ).toHaveCount(0);
@@ -167,9 +168,18 @@ test("learn, import, edit, answer, reload and repeat on desktop and mobile", asy
   const wrong = page.locator(".choice").filter({ hasNotText: correct }).first();
   await wrong.click();
   await expect(page.locator(".feedback")).toContainText("Falsch");
+  await expect(page.locator(".question-heading .question-continue")).toHaveText(
+    "Weiter",
+  );
   await page.screenshot({ path: info.outputPath("quiz.png"), fullPage: true });
   await page.reload();
   await expect(page.locator(".feedback")).toContainText("Falsch");
+  if (info.project.name === "mobile") {
+    await page.locator(".choice").last().scrollIntoViewIfNeeded();
+    await expect(page.locator(".question-continue")).toBeInViewport({
+      ratio: 1,
+    });
+  }
   await page.getByRole("button", { name: "Weiter" }).click();
   await expect(page.locator(".round-meta")).toContainText("2 / 4");
   await page.getByRole("button", { name: "Runde beenden" }).click();
@@ -178,6 +188,9 @@ test("learn, import, edit, answer, reload and repeat on desktop and mobile", asy
   await expect(page.locator(".question-heading h2")).toHaveText(question);
   await page.locator(".choice").filter({ hasText: correct }).click();
   await expect(page.locator(".feedback")).toContainText("Richtig");
+  await expect(page.locator(".question-heading .question-continue")).toHaveText(
+    "Ergebnis ansehen",
+  );
   await page.getByRole("button", { name: "Ergebnis ansehen" }).click();
   await expect(page.locator(".results")).toContainText("Ergebnis");
 
@@ -245,6 +258,9 @@ test("learn, import, edit, answer, reload and repeat on desktop and mobile", asy
     exact: true,
   });
   await expect(continuation).toBeInViewport();
+  await expect(
+    page.locator(".question-heading .question-continue"),
+  ).toHaveCount(1);
   const feedbackBox = await page.locator(".feedback").boundingBox();
   const answeredMapBox = await page.locator(".map-shell").boundingBox();
   expect(feedbackBox!.y + feedbackBox!.height).toBeLessThanOrEqual(
