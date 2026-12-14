@@ -15,5 +15,12 @@
     "checkJs": false,
     "types": ["vite/client", "vitest/globals"]
   },
-  "include": ["src", "vite.config.ts", "playwright.config.ts", "tests"]
+  "include": [
+    "src",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "playwright.pwa.config.ts",
+    "tests",
+    "pwa-tests/*.ts"
+  ]
 }

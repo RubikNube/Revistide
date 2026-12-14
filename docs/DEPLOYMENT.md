@@ -14,6 +14,24 @@ Rust und Node brauchst du nur zum Bauen. Zur Laufzeit genügt das zum Server pas
 
 Der Browser speichert beide Werte nur lokal. Trage sie nicht in das Frontend-Bundle oder in GitHub-Variablen ein.
 
+## PWA ausliefern
+
+`npm run build --prefix frontend` erzeugt das Frontend in `frontend/dist/`. Das Verzeichnis enthält auch das Manifest, die Icons und einen versionierten Service Worker. Veröffentliche das gesamte Verzeichnis gemeinsam.
+
+Der vorhandene GitHub-Pages-Workflow berücksichtigt den Unterpfad des Repositorys. Für eine eigene Domain verwende `VITE_BASE_PATH=/`.
+
+Die Installation und der Service Worker brauchen HTTPS. Auf localhost ist auch HTTP möglich. Liefere die Dateien so aus:
+
+- Verwende für `sw.js` einen JavaScript-MIME-Typ. Vermeide einen langlebigen HTTP-Cache, zum Beispiel mit `Cache-Control: no-cache`.
+- Verwende für `manifest.webmanifest` den MIME-Typ `application/manifest+json`.
+- Leite fehlende Assets oder API-Anfragen nicht auf `index.html` um.
+
+Der Service Worker speichert nur die gebündelten statischen Frontend-Dateien in seinem Cache. Er speichert dort keine Backend-Antworten oder Token. Wenn ein Download abbricht, bleibt die bisherige Version erhalten. Updates warten, bis du alle App-Fenster und Tabs schließt.
+
+Wenn du Website-Daten löschst, entfernt der Browser auch den Offline-Cache und die lokal gespeicherten Einstellungen.
+
+`npm run test:pwa:browser --prefix frontend` baut temporäre Versionen für `/` und `/Revistide/`. Der Test prüft den Offline-Start und das Update-Verhalten auf Desktop und Mobilgeräten.
+
 ## Backend auf Debian/Ubuntu installieren
 
 Baue das Binary auf dem VPS oder einem kompatiblen Linux-Buildsystem:

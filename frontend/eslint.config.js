@@ -5,6 +5,20 @@ import globals from "globals";
 export default ts.config(
   { ignores: ["dist", "src/components/map-zoom.js"] },
   js.configs.recommended,
+  {
+    files: ["scripts/**/*.mjs", "pwa-tests/**/*.mjs"],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ["scripts/service-worker.js"],
+    languageOptions: {
+      globals: {
+        ...globals.serviceworker,
+        __PRECACHE_FILES__: "readonly",
+        __BUILD_VERSION__: "readonly",
+      },
+    },
+  },
   ...ts.configs.recommended,
   {
     files: ["**/*.{ts,tsx}"],

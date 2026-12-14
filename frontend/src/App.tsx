@@ -29,6 +29,7 @@ import GeoCollectionTools, {
   ArchivedGeography,
 } from "./components/GeoCollectionTools";
 import { continents } from "./components/PointEditor";
+import PwaControls from "./components/PwaControls";
 
 type Tab = "learn" | "quiz" | "review" | "progress" | "manage" | "settings";
 const tabs: { id: Tab; label: string; icon: string }[] = [
@@ -493,6 +494,7 @@ export default function App() {
         <header className="topbar">
           <span>{tabs.find((t) => t.id === tab)?.label}</span>
           <span className="topbar-tag">In deinem Tempo</span>
+          <PwaControls />
         </header>
         <div className="page-content">
           <div className="hero">

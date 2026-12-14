@@ -49,6 +49,20 @@ Kleine Länder haben zusätzliche Auswahlpunkte. Wikipedia-Links öffnen neue Ta
 
 Beim Lernen öffnet die Länderauswahl links neben der Karte eine Informationskarte mit Flagge, Hauptstadt, Fläche und Einwohnerzahl samt Bezugsjahr. Auf schmalen Bildschirmen steht sie kompakt unter der Karte. Mit × schließt du die Auswahl. Nach einer Quizantwort kannst du ebenfalls Länderinformationen aufrufen.
 
+## Als App installieren
+
+Die gebaute Version ist eine Progressive Web App. Öffne sie über HTTPS. Lokal kannst du auch localhost verwenden.
+
+Je nach Browser kannst du die App so installieren:
+
+- Wenn dein Browser die Installation anbietet, klicke oben auf **App installieren**.
+- Wähle im Browsermenü **App installieren** oder **Zum Startbildschirm**.
+- Auf iPhone und iPad findest du **Zum Startbildschirm** im Teilen-Menü von Safari.
+
+Nach dem ersten vollständigen Download ist die App-Oberfläche offline verfügbar. Zum Lernen und für Quiz, Wiederholungen und Fortschritt brauchst du eine Verbindung zum persönlichen Backend. Die App merkt offline keine Antworten für den späteren Versand vor. Der Browser speichert deine Verbindungseinstellungen und dein Farbschema.
+
+Die App lädt neue Versionen im Hintergrund. Sobald du alle App-Fenster und Tabs schließt, aktiviert der Browser die neue Version. Ein Update lädt eine laufende Runde nicht neu. Der Vite-Entwicklungsserver registriert keinen Service Worker.
+
 ## Konfiguration
 
 | Variable                    | Standard                                      | Bedeutung                                                   |
@@ -71,13 +85,17 @@ cargo test --workspace --locked
 npm run lint --prefix frontend
 npm test --prefix frontend
 npm run build --prefix frontend
+npm run test:pwa --prefix frontend
+npm run test:pwa:browser --prefix frontend
 ```
 
 Die Backend-Logik steht in `server/src/tasks.rs` und `review.rs`. `server/src/api.rs` verwaltet HTTP-Anfragen, Transaktionen und Runden. Neue React-Interaktionen ergänzt du über die Task-Registry.
 
 Weitere Informationen: [Inhaltsformat und Erweiterungen](docs/CONTENT.md), [HTTP API](docs/API.md), [JSON-Beispiel](examples/collection.json).
 
-Der Server speichert Lerninhalte, Wiederholungen und Runden zentral. Der Browser speichert die Verbindungseinstellungen und darf versionierte Kartenassets zwischenspeichern. Diese Version unterstützt keinen Offlinebetrieb und keine Benutzerkonten. Sie führt keine KI-Aufrufe aus und übernimmt keine bisherigen WorldQuiz-Browserfortschritte.
+Der Server speichert Lerninhalte, Wiederholungen und Runden zentral. Der Browser speichert die Verbindungseinstellungen und darf versionierte Kartenassets zwischenspeichern. Die installierbare App kann ihre Oberfläche offline öffnen. Für Lerninhalte, Quizantworten und Fortschritt brauchst du weiterhin das Backend.
+
+Diese Version unterstützt keine Benutzerkonten. Sie führt keine KI-Aufrufe aus und übernimmt keine bisherigen WorldQuiz-Browserfortschritte.
 
 ## Quellen und Lizenz
 

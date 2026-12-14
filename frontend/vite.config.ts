@@ -10,6 +10,6 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./src/test-setup.ts",
     restoreMocks: true,
-    exclude: ["tests/**", "node_modules/**"],
+    exclude: ["tests/**", "pwa-tests/**", "node_modules/**"],
   },
 });

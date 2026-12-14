@@ -1891,3 +1891,37 @@ textarea::placeholder {
   align-items: end;
   gap: 10px;
 }
+
+/* Keep installation and connection status accessible on narrow screens. */
+.pwa-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+.pwa-status {
+  max-width: 290px;
+  font-size: 0.75rem;
+}
+.pwa-controls button {
+  flex-shrink: 0;
+}
+.topbar {
+  gap: 16px;
+  min-height: 83px;
+  height: auto;
+  padding-block: 12px;
+}
+@media (max-width: 720px) {
+  .topbar:has(.pwa-controls) {
+    display: flex;
+    min-height: 0;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+  }
+  .pwa-controls {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}

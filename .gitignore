@@ -43,3 +43,5 @@ data/
 artifacts/
 frontend/test-results/
 frontend/playwright-report/
+
+frontend/pwa-test-results/

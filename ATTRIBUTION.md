@@ -10,3 +10,5 @@ Vollständige Originalnachweise: [WorldQuiz-ATTRIBUTION.md](docs/WorldQuiz-ATTRI
 
 
 Die editierbaren geografischen Originale unter server/data/geography werden aus den mitgelieferten Koordinaten und Katalogen abgeleitet. Flusskorrekturen und die Zuordnung zusätzlicher Meeresregionen bleiben erhalten. d3-geo (ISC-Lizenz) projiziert die GeoJSON-Geometrien in Equal Earth; importierte Koordinaten und Eigenschaften bleiben beim Rendern unverändert. SVG-Pakete bleiben für alte Runden verfügbar.
+
+Die PWA-Buildgenerierung, der Service Worker und zugehörige Cache-Tests wurden aus WorldQuiz übernommen und an Revistide, Vite und die Backend-Abhängigkeit angepasst (GPL-3.0-or-later).
