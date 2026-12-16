@@ -27,7 +27,9 @@ export default function AnswerFeedback({
       : option
         ? question.task_type === "population"
           ? populationNumber.format(Number(option.label))
-          : option.label
+          : question.package?.format === "flags"
+            ? "Flagge " + (question.options.indexOf(option) + 1)
+            : option.label
         : question.point_features?.find((point) => point.id === selected)
             ?.label;
   const [resolved, setResolved] = useState<{ key: string; label?: string }>();

@@ -97,9 +97,13 @@ Import und Export verwenden dasselbe Format. Eigene Ortslisten unterstützen Ler
 
 Die Punktdarstellung verwendet die Equal-Earth-Projektion der mitgelieferten Weltkarte. Kartenpakete bleiben unveränderlich; dynamische Punkte werden aus gespeicherten geografischen Koordinaten darübergelegt. Generierte Fragen speichern ihre auswählbaren Punkte und Kartenreferenz, damit die Darstellung beim Fortsetzen erhalten bleibt.
 
+## Alle Themen
+
+Im Quiz kannst du zwischen 1 und 100 Fragen wählen. Die Voreinstellung ist 10. „Alle Themen“ berücksichtigt jede quizbereite Sammlung einschließlich importierter Pakete und eigener Listen. Die Mindestzahl steigt auf die Zahl der Sammlungen, bei Bedarf auch über 100. Jede Sammlung liefert zunächst eine Frage. Weitere Fragen verteilen sich gleichmäßig auf die Sammlungen mit verbleibenden Aufgaben. Innerhalb einer Sammlung wechseln die Spielmodi. Am Ende mischt die Anwendung die Reihenfolge. Jede Aufgabe kommt höchstens einmal vor.
+
 ## Welt-Quizthemen
 
-Die eingebaute Sammlung enthält Länder, Hauptstädte, Flaggen, Einwohnerzahlen, Flüsse, Berge, Ozeane und Meere, Seen und berühmte Städte. Berge und Städte nutzen dieselbe generische Punktaufgabe wie eigene Ortslisten. Flüsse und Gewässer nutzen Linien-/Flächenpakete. Der gemischte Modus verteilt bis zu zehn Fragen über die verfügbaren Themen und verwendet jedes Ziel höchstens einmal. Länderfragen teilen sich dabei einen Zielpool. Kontinentale Runden enthalten keine Meeresfragen; der reine Meeresmodus wird weltweit gespielt. Eigene Ortslisten bleiben separate Quizthemen und werden in der globalen Wiederholung berücksichtigt.
+Die eingebaute Sammlung enthält Länder, Hauptstädte, Flaggen, Einwohnerzahlen, Flüsse, Berge, Ozeane und Meere, Seen und berühmte Städte. Berge und Städte nutzen dieselbe generische Punktaufgabe wie eigene Ortslisten. Flüsse und Gewässer nutzen Linien-/Flächenpakete. Der gemischte Modus verteilt die gewählte Anzahl an Fragen über die verfügbaren Themen und verwendet jedes Ziel höchstens einmal. Länderfragen teilen sich dabei einen Zielpool. Kontinentale Runden enthalten keine Meeresfragen; der reine Meeresmodus wird weltweit gespielt. Eigene Ortslisten bleiben separate Quizthemen und werden in der globalen Wiederholung berücksichtigt.
 
 
 ## Ebenen in der Welt-Lernkarte
@@ -117,7 +121,7 @@ Unter **Neue Liste → Geografische Liste** lassen sich Point, MultiPoint, LineS
 
 Native Dokumente enthalten `schema_version: 2`, `task_type: "geographic"`, `title`, `items` und optional `geography` und `cover_image`. Ein Eintrag ist ein GeoJSON-Feature mit stabiler `id`, `geometry` und `properties.name`; optional sind `question`, `description`, `wikipedia_url`, `region` und beliebige weitere Eigenschaften. Ohne Frage wird „Wo liegt {Name}?“ verwendet. [Beispiel](../examples/geographic-collection.json).
 
-`geography` enthält `style` (Farbe, Punktsymbol, Linienbreite, Flächendeckkraft), `render_plane` (`above_land` oder `below_land`), `order`, `worldwide`, `include_in_mixed` und `fields` (Schlüssel, Beschriftung, optionale Einheit). Das Informationsfenster rendert diese Felder ohne kategoriespezifischen Code. Ein leerer Pool bleibt bearbeitbar, ist aber nicht quizbereit. Neue eigene Listen sind standardmäßig nicht Teil gemischter Runden; das lässt sich pro Liste aktivieren.
+`geography` enthält `style` (Farbe, Punktsymbol, Linienbreite, Flächendeckkraft), `render_plane` (`above_land` oder `below_land`), `order`, `worldwide`, `include_in_mixed` und `fields` (Schlüssel, Beschriftung, optionale Einheit). Das Informationsfenster rendert diese Felder ohne kategoriespezifischen Code. Ein leerer Pool bleibt bearbeitbar, ist aber nicht quizbereit. Mit `include_in_mixed` kannst du eine eigene Liste in das gemischte Weltquiz aufnehmen. „Alle Themen“ berücksichtigt sie unabhängig von dieser Einstellung.
 
 Standard-GeoJSON-FeatureCollections können ebenfalls importiert werden. Die Oberfläche zeigt zunächst eine Feldzuordnung für Name, Beschreibung, Wikipedia-Link und Kontinent, anschließend den Editor mit Kartenvorschau. Fehlende IDs werden erzeugt, numerische IDs in Text umgewandelt; doppelte IDs werden abgewiesen. Native Exporte erhalten Einstellungen und Eigenschaften; **GeoJSON exportieren** liefert eine Standard-FeatureCollection.
 
@@ -126,3 +130,98 @@ Standard-GeoJSON-FeatureCollections können ebenfalls importiert werden. Die Obe
 **Archivieren** blendet geografische Listen und ihre Fragen aus, bewahrt aber Wiederholungen und Statistiken. Das Archiv bietet **Aktivieren**. Für gebündelte Listen zeigt **Original wiederherstellen** zunächst hinzugefügte, geänderte und entfernte Features an. Die Bestätigung stellt das aktuell mitgelieferte Original einschließlich Darstellung und Quizeinstellungen wieder her. Upgrades überschreiben keine bearbeiteten Listen; sie aktualisieren nur die verfügbare Originalversion.
 
 Vorhandene Punktlisten werden automatisch auf Version 2 migriert. Bestehende Aufgaben-IDs, Lernstände und gespeicherte Runden bleiben erhalten; alte Handler und SVG-Pakete bleiben für diese Runden sowie bestehende `map`-Importe verfügbar. Die neue Anwendung benötigt keine benachbarte WorldQuiz-Installation. `python3 server/scripts/bundle-geography.py` erstellt die unveränderlichen Originaldokumente aus den mitgelieferten Quellständen neu.
+
+## Regionale Geografiepakete
+
+### Paket importieren
+
+1. Öffne unter **Meine Listen** den Bereich **Geografiepakete verwalten**.
+2. Wähle die ZIP-Datei aus.
+3. Prüfe den Titel und die Quizmodi.
+4. Klicke auf **Paket importieren**.
+
+Bei jedem Import erstellt Revistide eine neue Sammlung mit eigenem Lernstand. Unter **Lernen** und **Quiz** findest du das Paket im Menü **Thema**.
+
+Die erste Kartenebene bildet den Hintergrund. Im Quiz kannst du nur Ziele auf der Ebene auswählen, auf die sich die Frage bezieht. Das Weltquiz nutzt weiterhin die bestehenden Länder- und GeoJSON-Listen.
+
+### Paket erstellen
+
+1. Entpacke das vollständige Beispiel [Zwei Inseln](../examples/inseln.zip).
+2. Passe `manifest.json` und `map.svg` an dein Paket an.
+3. Wenn du Bilder verwendest, füge sie als PNG, JPEG oder WebP hinzu.
+4. Gib die Bildnachweise in `credits` an.
+5. Lege alle Dateien direkt im Hauptverzeichnis der ZIP-Datei ab.
+
+| Umfang | Höchstgröße |
+| --- | --- |
+| ZIP-Datei | 32 MiB |
+| Alle Dateien nach dem Entpacken | 64 MiB |
+| Einzelne Datei | 12 MiB |
+
+### Paket und Kartenformen
+
+Die Datei `manifest.json` enthält `schema_version: 1`, `id`, `title`, `layers` und `modes`. Das optionale Feld `credits` enthält Text. Für IDs sind ASCII-Buchstaben, Ziffern, Unterstriche und Bindestriche zulässig.
+
+In `map.svg` besteht der Wert von `viewBox` aus vier Zahlen mit Leerzeichen dazwischen. Direkt unter dem Element `svg` sind nur diese Elemente zulässig.
+
+| Element | Attribute |
+| --- | --- |
+| `path` | `id`, `d` |
+| `circle` | `id`, `cx`, `cy` |
+
+Fasse alle Teile einer Form in einem Pfad zusammen. Revistide zeichnet die Karte aus den Formdaten.
+
+### Ebenen und Ziele
+
+Jede Ebene hat die Felder `id`, `label`, `kind` und `items`. Für `kind` sind die Werte `area`, `line` und `point` zulässig.
+
+Jedes Ziel in `items` hat einen Namen (`name`) und eine im Paket eindeutige `id`. Bei einer SVG-Form muss die `id` des Ziels mit der `id` der Form übereinstimmen.
+
+Alternativ kannst du die Geometrie des Ziels als GeoJSON in `geometry` angeben. Revistide verwendet dafür die Equal-Earth-Projektion der Weltkarte mit der Skalierung 215 und dem Ursprung (600, 292).
+
+| Optionales Feld | Inhalt |
+| --- | --- |
+| `description` | Beschreibung des Ziels |
+| `wikipedia_url` | HTTPS-Link zu Wikipedia |
+| `image` | Dateiname des Bildes |
+| `answer` | Antwort, zum Beispiel die Hauptstadt |
+
+### Quizmodi
+
+Jeder Modus hat die Felder `id`, `label` und `format`. Für einzelne Modi gibst du außerdem die Ebene (`layer`) und den Fragetext (`prompt`) an. Für `mixed` gibst du stattdessen in `members` die Liste der Modus-IDs an.
+
+Im Fragetext ersetzt Revistide `{name}` und `{answer}` durch die Werte des Ziels. Mit `highlight: true` markiert Revistide das Ziel schon vor der Antwort.
+
+| Format | Aufgabe |
+| --- | --- |
+| `map` | Das Ziel auf der Karte finden |
+| `text_map` | Das Ziel anhand von `{answer}` auf der Karte finden |
+| `image_map` | Das Ziel anhand des Bildes aus `image` auf der Karte finden |
+| `text` | Die passende Antwort aus `answer` auswählen |
+| `flags` | Das passende Bild auswählen |
+| `photo` | Den passenden Namen zum Bild aus `image` auswählen |
+| `mixed` | Fragen aus den Modi in `members` beantworten |
+
+Bei Auswahlfragen bietet Revistide vier verschiedene Antworten aus derselben Ebene an. Für `text` kannst du alternativ pro Ziel drei Listen mit falschen Antworten in `groups` angeben. Revistide wählt aus jeder Liste eine Antwort aus.
+
+Im gemischten Paketquiz verteilt Revistide die gewählte Anzahl an Fragen gleichmäßig auf die enthaltenen Modi. Bei der Wiederholung bleibt der ursprüngliche Modus erhalten.
+
+### API für Geografiepakete
+
+Alle Pfade beginnen mit `/api/v1`. Die API erfordert eine Authentifizierung. Sende die ZIP-Datei für die Vorschau und den Import als Binärdaten.
+
+| Anfrage | Funktion |
+| --- | --- |
+| `POST /packages/preview` | Paketvorschau abrufen |
+| `POST /packages/import` | Paket importieren |
+| `GET /packages/{id}/{version}` | Alle Ebenen mit Formdaten abrufen |
+| `DELETE /packages/{id}` | Eigenes Paket deaktivieren |
+| `POST /packages/{id}/restore` | Mitgeliefertes Paket wiederherstellen |
+
+Im Sammlungseintrag enthält `package` die ID und die SHA-256-Version des Pakets. Hänge an `GET /packages/{id}/{version}` den Unterpfad `/media/{name}` für ein Bild oder `/export` für die ursprüngliche ZIP-Datei an.
+
+### Mitgelieferte Pakete neu erstellen
+
+Dafür brauchst du die benachbarten Projekte UsaQuiz und BayernQuiz sowie Node.js und rsvg-convert. Führe `python3 server/scripts/packages.py` aus.
+
+Server und Frontend benötigen die beiden Projekte weder beim Build noch zur Laufzeit.

@@ -90,10 +90,7 @@ test("plays all Welt topics with the appropriate interaction and restores mixed 
         (option) => Number(option.label) === rounded,
       )!.id;
       await page
-        .locator(".choice")
-        .filter({
-          hasText: q.options.find((option) => option.id === selected)!.label,
-        })
+        .getByText(rounded.toLocaleString("de-DE"), { exact: true })
         .click();
     } else {
       if (q.flag)

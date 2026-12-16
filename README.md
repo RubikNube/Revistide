@@ -25,7 +25,7 @@ Wenn du `npm ci` in `frontend/` ausgeführt hast, kannst du beide Prozesse auch 
 ## Lernen und Quiz
 
 - **Lernen:** Lies eigene Listen mit Frage, Antwort und optionalem Wikipedia-Link. Du kannst auch Länder auf der Karte antippen.
-- **Quiz:** Beantworte bis zu zehn unterschiedliche Fragen einer Liste oder einer Weltregion. Die Anwendung wählt Antwortoptionen aus anderen Antworten derselben Liste. Für ein Quiz braucht die Liste mindestens zwei unterschiedliche Antworten.
+- **Quiz:** Wähle 1 bis 100 Fragen pro Runde (Standard 10). Unter „Alle Themen“ mischt die Anwendung Welt, Kartenpakete und alle quizbereiten eigenen Listen. Jedes verfügbare Thema kommt mindestens einmal vor. Bei Bedarf steigt die Mindestzahl auf die Anzahl der Themen, auch über 100 hinaus. Reichen die unterschiedlichen Fragen nicht aus, endet die Runde früher. Die Einstellung für das gemischte Weltquiz gilt nur innerhalb von „Welt“. Die Anwendung wählt Antwortoptionen aus anderen Antworten derselben Liste. Für Multiple Choice braucht die Liste mindestens zwei unterschiedliche Antworten.
 - **Wiederholen:** Ein Fehler startet eine Korrektur. Nach zwei richtigen Antworten hintereinander folgen Wiederholungen nach **1, 3, 7, 14, 30, 30 und 30 Tagen**. Nach sieben erfolgreichen fälligen Wiederholungen endet die Folge. Ein neuer Fehler setzt die Korrektur und die Termine zurück. Richtige Antworten vor dem Termin verändern ihn nicht. Fällige Antworten im normalen Quiz zählen mit. Fragen ohne vorherigen Fehler kommen nicht in die Wiederholung.
 - **Fortschritt:** Die Übersicht zeigt die Antwortstatistik, offene Fehler, Wiederholungstermine und die Abdeckung. Die Abdeckung zählt Inhalte, die du ausprobiert hast. Sie zeigt nicht, welche Inhalte du beherrschst. Frühere Versuche bleiben erhalten, wenn du Inhalte änderst oder Listen löschst.
 - **Meine Listen:** Bearbeite Inhalte, importiere oder exportiere JSON-Dateien oder füge mit KI erstelltes JSON ein. Wenn du eine Frage oder Antwort änderst, beginnt der Lernstand dieses Eintrags neu. Inhaltsänderungen beenden offene Runden mit dieser Liste.
@@ -114,3 +114,5 @@ Das Weltquiz bietet zusätzlich Hauptstädte, Flaggen, Einwohnerzahlen, Flüsse,
 
 
 Geografische Listen sind jetzt direkt bearbeitbar: Punkte, Linien und Flächen werden als GeoJSON-Koordinaten gespeichert und für Lernkarte sowie Quiz gemeinsam verwendet. Gebündelte Listen können mit Änderungsvorschau auf ihr Original zurückgesetzt werden; Länder bleiben geschützt. Eigene Listen können an gemischten Quizrunden teilnehmen. [Geografische Sammlungen und Migration](docs/CONTENT.md#editierbare-geografische-sammlungen-version-2).
+
+Unter **Lernen** und **Quiz** kannst du auch **USA** oder **Bayern** wählen. Unter **Meine Listen** kannst du weitere [Geografiepakete](docs/CONTENT.md#regionale-geografiepakete) als ZIP-Dateien importieren und exportieren.

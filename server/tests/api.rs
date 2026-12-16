@@ -142,7 +142,7 @@ async fn imports_are_atomic_and_export_round_trips() {
         .fetch_one(&state.db)
         .await
         .unwrap();
-    assert_eq!(count, 6);
+    assert_eq!(count, 8);
     let id = create(&app).await;
     let (status, export) = request(&app, "GET", &format!("/collections/{id}/export"), None).await;
     assert_eq!(status, StatusCode::OK);
@@ -156,7 +156,7 @@ async fn imports_are_atomic_and_export_round_trips() {
         StatusCode::CREATED
     );
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 8);
+    assert_eq!(collections.as_array().unwrap().len(), 10);
 }
 #[tokio::test]
 async fn answers_and_next_are_idempotent_and_recover_on_reload() {
@@ -357,7 +357,7 @@ async fn editing_resets_changed_items_only_and_preserves_history() {
         StatusCode::NO_CONTENT
     );
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 6);
+    assert_eq!(collections.as_array().unwrap().len(), 8);
     let (_, p) = request(&app, "GET", "/progress", None).await;
     assert_eq!(p["attempts"], 1);
     assert_eq!(p["mistakes"], 0);
@@ -419,7 +419,7 @@ async fn restart_and_consistent_backup_restore() {
         let (_, active) = request(&app, "GET", "/sessions/active", None).await;
         assert_eq!(active["id"], s["id"]);
         let (_, collections) = request(&app, "GET", "/collections", None).await;
-        assert_eq!(collections.as_array().unwrap().len(), 7);
+        assert_eq!(collections.as_array().unwrap().len(), 9);
         reopened.db.close().await;
     }
 }
@@ -544,7 +544,7 @@ async fn map_import_quiz_feedback_reviews_and_updates() {
             .as_array()
             .unwrap()
             .len(),
-        6
+        8
     );
     let (status, collection) =
         request(&app, "POST", "/collections/import", Some(map_collection())).await;
@@ -1047,7 +1047,7 @@ async fn later_quizzes_cannot_change_existing_review_style() {
 async fn world_topics_seed_once_generate_and_balance_without_duplicate_targets() {
     let (state, app) = setup().await;
     api::seed(&state).await.unwrap();
-    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM tasks")
+    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM tasks WHERE kind <> 'package'")
         .fetch_one(&state.db)
         .await
         .unwrap();
@@ -1286,7 +1286,7 @@ async fn point_import_validation_is_atomic_and_accepts_boundaries_and_shared_coo
         assert_eq!(status, StatusCode::BAD_REQUEST, "{key}");
     }
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 6);
+    assert_eq!(collections.as_array().unwrap().len(), 8);
     let mut content = point_content();
     content["items"][1]["id"] = json!("eiffel");
     assert_eq!(
@@ -1660,7 +1660,7 @@ async fn geographic_validation_and_bare_geojson_import_are_atomic() {
         );
     }
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 6);
+    assert_eq!(collections.as_array().unwrap().len(), 8);
     let mut input = json!({"type":"FeatureCollection","features":geographic_content()["items"]});
     input["features"][0]["id"] = json!(123);
     input["features"][2]["id"] = json!("node/park:part-a");
@@ -1717,4 +1717,127 @@ async fn legacy_shape_sessions_keep_their_handler_and_follow_stable_task_identit
     .await;
     assert_eq!(status, StatusCode::OK, "{answered}");
     assert_eq!(answered["questions"][0]["response"]["correct"], true);
+}
+
+#[tokio::test]
+async fn configurable_quiz_lengths_and_limits() {
+    let (_, app) = setup().await;
+    for id in ["countries", "pack-usa", "geo-river"] {
+        for count in [1, 5, 10, 20, 50] {
+            let (status, round) = request(
+                &app,
+                "POST",
+                "/sessions",
+                Some(json!({"mode":"quiz","collection_id":id,"question_count":count})),
+            )
+            .await;
+            assert_eq!(status, StatusCode::OK, "{id} {round}");
+            let n = round["questions"].as_array().unwrap().len();
+            if id == "geo-river" {
+                assert!(n > 0 && n <= count);
+            } else {
+                assert_eq!(n, count);
+            }
+        }
+    }
+    let id = create(&app).await;
+    for count in [0, 101] {
+        for all in [true, false] {
+            assert_eq!(request(&app,"POST","/sessions",Some(json!({"mode":"quiz","collection_id":id,"all_collections":all,"question_count":count}))).await.0, StatusCode::BAD_REQUEST);
+        }
+    }
+    for count in [1, 50] {
+        let (_, round) = request(
+            &app,
+            "POST",
+            "/sessions",
+            Some(json!({"mode":"quiz","collection_id":id,"question_count":count})),
+        )
+        .await;
+        assert_eq!(round["questions"].as_array().unwrap().len(), count.min(3));
+    }
+}
+
+#[tokio::test]
+async fn mixed_quiz_covers_ready_sources_and_preserves_task_identity() {
+    let (state, app) = setup().await;
+    let mut list = content();
+    list["items"].as_array_mut().unwrap().truncate(1);
+    let (status, skipped) = request(&app, "POST", "/collections", Some(list.clone())).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(skipped["quiz_ready"], false);
+    list["answer_style"] = json!("typed");
+    let (_, typed) = request(&app, "POST", "/collections/import", Some(list)).await;
+    for _ in 0..3 {
+        create(&app).await;
+    }
+    let (_, catalog) = request(&app, "GET", "/collections", None).await;
+    let ready: std::collections::HashSet<_> = catalog
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|c| c["quiz_ready"] == true)
+        .map(|c| c["id"].as_str().unwrap())
+        .collect();
+    assert!(ready.len() > 10);
+    for count in [1, 25] {
+        let (status, round) = request(
+            &app,
+            "POST",
+            "/sessions",
+            Some(json!({"mode":"quiz","all_collections":true,"question_count":count})),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{round}");
+        let questions = round["questions"].as_array().unwrap();
+        assert_eq!(questions.len(), count.max(ready.len()));
+        assert_eq!(
+            questions
+                .iter()
+                .map(|q| q["collection_id"].as_str().unwrap())
+                .collect::<std::collections::HashSet<_>>(),
+            ready
+        );
+        assert!(
+            questions
+                .iter()
+                .any(|q| q["collection_id"] == typed["id"] && q["answer_style"] == "typed")
+        );
+        assert_eq!(
+            request(&app, "GET", "/sessions/active", None).await.1,
+            round
+        );
+        if count == 1 {
+            continue;
+        }
+        let sid = round["id"].as_str().unwrap();
+        let raw: String = sqlx::query_scalar("SELECT state FROM sessions WHERE id=?")
+            .bind(sid)
+            .fetch_one(&state.db)
+            .await
+            .unwrap();
+        let stored: Value = serde_json::from_str(&raw).unwrap();
+        let mut ids = std::collections::HashSet::new();
+        for (i, q) in questions.iter().enumerate() {
+            let saved = &stored["questions"][i];
+            assert!(ids.insert(saved["task"]["id"].as_str().unwrap()));
+            let (status, answered) = request(
+                &app,
+                "POST",
+                &format!("/sessions/{sid}/answers"),
+                Some(json!({"question_id":q["id"],"selected":saved["expected"]})),
+            )
+            .await;
+            assert_eq!(status, StatusCode::OK, "{answered}");
+            assert_eq!(answered["questions"][i]["response"]["correct"], true);
+            let (_, next) = request(
+                &app,
+                "POST",
+                &format!("/sessions/{sid}/next"),
+                Some(json!({"question_id":q["id"]})),
+            )
+            .await;
+            assert_eq!(next["completed"], i + 1 == questions.len());
+        }
+    }
 }

@@ -82,6 +82,9 @@ pub fn select(
     if region != "Welt" && !CONTINENTS.contains(&region) {
         return Err("Unbekannte Region.".into());
     }
+    if requested == "package" {
+        return Err("Unbekanntes Quizthema.".into());
+    }
     if !TOPICS.iter().any(|(id, _)| *id == requested) && !pool.iter().any(|t| topic(t) == requested)
     {
         return Err("Unbekanntes Quizthema.".into());

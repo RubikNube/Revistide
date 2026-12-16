@@ -98,7 +98,7 @@ test("imports mapped GeoJSON, edits shared metadata, explores polygon holes and 
     ).toBeVisible();
     await page
       .getByRole("checkbox", {
-        name: "In gemischten Quizrunden verwenden",
+        name: "Im gemischten Quiz für „Welt“ verwenden",
         exact: true,
       })
       .check();

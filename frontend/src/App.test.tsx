@@ -425,11 +425,18 @@ it("selects Welt topics and preserves the continent when switching out of marine
   expect(screen.queryByLabelText("Region")).not.toBeInTheDocument();
   await user.selectOptions(screen.getByLabelText("Spielmodus"), "flag");
   expect(screen.getByLabelText("Region")).toHaveValue("Europa");
+  const count = screen.getByLabelText("Anzahl der Fragen");
+  await user.clear(count);
+  await user.type(count, "101");
+  expect(screen.getByRole("button", { name: "Quiz starten" })).toBeDisabled();
+  await user.clear(count);
+  await user.type(count, "20");
   await user.click(screen.getByRole("button", { name: "Quiz starten" }));
   await screen.findByRole("heading", { name: "Hauptstadt Frankreichs?" });
   const start = fetcher.mock.calls.find(([, init]) => init?.method === "POST");
   expect(JSON.parse(start![1]!.body as string)).toMatchObject({
     topic: "flag",
+    question_count: 20,
     region: "Europa",
     collection_id: "countries",
   });

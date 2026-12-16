@@ -145,6 +145,7 @@ export interface Country {
 }
 export type AnswerStyle = "multiple_choice" | "typed";
 export interface Collection {
+  package?: PackageRef;
   answer_style?: AnswerStyle;
   cover_image?: string | null;
   id: string;
@@ -194,6 +195,8 @@ export interface Feedback {
   wikipedia_url?: string;
 }
 export interface Question {
+  collection_id?: string;
+  package?: PackageQuestion;
   geo?: GeoReference;
   topic_label?: string;
   topic?: string;
@@ -208,6 +211,8 @@ export interface Question {
   response: Feedback | null;
 }
 export interface Session {
+  all_collections?: boolean;
+  question_count?: number | null;
   collection_id?: string | null;
   topic?: string | null;
   id: string;
@@ -240,4 +245,16 @@ export interface Progress {
     label: string;
     state: ReviewState;
   }[];
+}
+
+export interface PackageRef {
+  id: string;
+  version: string;
+}
+export interface PackageQuestion extends PackageRef {
+  layer: string;
+  format: string;
+  image?: string;
+  target?: string;
+  highlight: boolean;
 }

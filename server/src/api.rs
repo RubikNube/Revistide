@@ -68,6 +68,16 @@ pub fn router(state: AppState, origins: Vec<HeaderValue>) -> Router {
         .nest(
             "/api/v1",
             Router::new()
+                .route(
+                    "/packages/{action}",
+                    post(package_upload)
+                        .layer(DefaultBodyLimit::max(32 * 1024 * 1024))
+                        .delete(package_delete),
+                )
+                .route("/packages/{id}/{version}", get(package_document))
+                .route("/packages/{id}/{version}/media/{name}", get(package_media))
+                .route("/packages/{id}/{version}/export", get(package_export))
+                .route("/packages/{id}/restore", post(package_restore))
                 .route("/maps", get(maps_catalog))
                 .route("/learning/layers", get(learning_layers))
                 .route("/geography/{id}/{version}", get(geographic_snapshot))
@@ -188,6 +198,7 @@ pub async fn seed(state: &AppState) -> anyhow::Result<()> {
             .bind(task.id).bind(task.local_id).bind(task.kind).bind(serde_json::to_string(&task.payload)?).execute(&mut *tx).await?;
     }
     crate::geography::migrate(&mut tx).await?;
+    crate::packages::seed(&mut tx).await?;
     tx.commit().await?;
     Ok(())
 }
@@ -332,6 +343,13 @@ async fn collection_value(state: &AppState, id: &str) -> Result<Value> {
         .await?
         .ok_or_else(missing)?;
 
+    if id.starts_with("pack-") {
+        let data: String = sqlx::query_scalar("SELECT catalog FROM packages WHERE id=?")
+            .bind(id)
+            .fetch_one(&state.db)
+            .await?;
+        return Ok(serde_json::from_str(&data)?);
+    }
     let builtin = row.get::<bool, _>("builtin");
     let geography: Option<String> = row.get("geo_settings");
     if let Some(settings) = geography {
@@ -388,6 +406,9 @@ async fn collection_value(state: &AppState, id: &str) -> Result<Value> {
     )
 }
 async fn collections(State(state): State<AppState>) -> Result<Json<Value>> {
+    Ok(Json(Value::Array(collection_catalog(&state).await?)))
+}
+async fn collection_catalog(state: &AppState) -> Result<Vec<Value>> {
     let rows = sqlx::query(
         "SELECT id FROM collections WHERE deleted=0 ORDER BY (id='countries') DESC, builtin DESC, title COLLATE NOCASE",
     )
@@ -395,9 +416,9 @@ async fn collections(State(state): State<AppState>) -> Result<Json<Value>> {
     .await?;
     let mut result = Vec::new();
     for row in rows {
-        result.push(collection_value(&state, row.get("id")).await?);
+        result.push(collection_value(state, row.get("id")).await?);
     }
-    Ok(Json(json!(result)))
+    Ok(result)
 }
 async fn collection(State(state): State<AppState>, Path(id): Path<String>) -> Result<Json<Value>> {
     Ok(Json(collection_value(&state, &id).await?))
@@ -682,7 +703,7 @@ async fn export_collection(
             json!({"schema_version":2,"task_type":"geographic","title":c["title"],"geography":c["geography"],"cover_image":c["cover_image"],"items":c["items"]}),
         ));
     }
-    if c["builtin"] == true {
+    if c["builtin"] == true || c["task_type"] == "package" {
         return Err(bad(
             "Der JSON-Export ist für eigene Fragenlisten vorgesehen.",
         ));
@@ -706,17 +727,24 @@ struct Session {
     topic: Option<String>,
     #[serde(default)]
     collection_id: Option<String>,
+    #[serde(default)]
+    all_collections: bool,
+    #[serde(default)]
+    question_count: Option<usize>,
     cursor: usize,
     completed: bool,
     questions: Vec<Question>,
 }
 impl Session {
     fn public(&self) -> Value {
-        json!({"id": self.id, "mode": self.mode, "region": self.region, "topic": self.topic, "collection_id": self.collection_id, "cursor": self.cursor, "completed": self.completed, "questions": self.questions.iter().map(Question::public).collect::<Vec<_>>()})
+        json!({"id": self.id, "all_collections": self.all_collections, "question_count": self.question_count, "mode": self.mode, "region": self.region, "topic": self.topic, "collection_id": self.collection_id, "cursor": self.cursor, "completed": self.completed, "questions": self.questions.iter().map(Question::public).collect::<Vec<_>>()})
     }
 }
 #[derive(Deserialize)]
 struct Start {
+    #[serde(default)]
+    all_collections: bool,
+    question_count: Option<usize>,
     mode: String,
     collection_id: Option<String>,
     region: Option<String>,
@@ -744,6 +772,61 @@ async fn save_session(
         .await?;
     Ok(())
 }
+// Each pass gives every nonempty group one turn in random order.
+fn draw_balanced<T>(mut groups: Vec<Vec<T>>, count: usize) -> Vec<T> {
+    let mut selected = Vec::new();
+    let mut rng = rand::rng();
+    while !groups.is_empty() {
+        groups.shuffle(&mut rng);
+        for group in &mut groups {
+            if let Some(item) = group.pop() {
+                selected.push(item);
+                if selected.len() == count {
+                    return selected;
+                }
+            }
+        }
+        groups.retain(|group| !group.is_empty());
+    }
+    selected
+}
+
+fn mixed_tasks(pool: &[Task], styles: &HashMap<String, AnswerStyle>, count: usize) -> Vec<Task> {
+    let mut groups = HashMap::<&str, HashMap<&str, Vec<&Task>>>::new();
+    for task in pool
+        .iter()
+        .filter(|t| styles.contains_key(&t.collection_id))
+    {
+        let topic = task.payload["mode"]
+            .as_str()
+            .unwrap_or_else(|| crate::world::topic(task));
+        groups
+            .entry(&task.collection_id)
+            .or_default()
+            .entry(topic)
+            .or_default()
+            .push(task);
+    }
+    let mut rng = rand::rng();
+    let collections: Vec<_> = groups
+        .into_values()
+        .map(|modes| {
+            let mut modes: Vec<_> = modes.into_values().collect();
+            for tasks in &mut modes {
+                tasks.shuffle(&mut rng);
+            }
+            // Build each collection's draw order from its underlying modes.
+            let mut queue = draw_balanced(modes, count);
+            queue.reverse();
+            queue
+        })
+        .collect();
+    draw_balanced(collections, count)
+        .into_iter()
+        .cloned()
+        .collect()
+}
+
 async fn create_session(
     State(state): State<AppState>,
     Json(start): Json<Start>,
@@ -755,6 +838,10 @@ async fn create_session(
     let now = (state.clock)();
     let pool = all_tasks(&state).await?;
     let mut selected: Vec<Task>;
+    let mut count = start.question_count.unwrap_or(10);
+    if start.mode == "quiz" && (count == 0 || (!start.all_collections && count > 100)) {
+        return Err(bad("Bitte 1 bis 100 Fragen wählen."));
+    }
     let mut effective_region = start.region.clone().unwrap_or_else(|| "Welt".into());
     let mut styles = HashMap::<String, AnswerStyle>::new();
     if start.mode == "review" {
@@ -785,6 +872,25 @@ async fn create_session(
             .take(10)
             .map(|(_, task)| task)
             .collect();
+    } else if start.all_collections {
+        effective_region = "Welt".into();
+        let mut sources = HashMap::new();
+        for c in collection_catalog(&state).await? {
+            if c["quiz_ready"] == true {
+                sources.insert(
+                    serde_json::from_value(c["id"].clone())?,
+                    serde_json::from_value(c["answer_style"].clone())?,
+                );
+            }
+        }
+        if count > 100.max(sources.len()) {
+            return Err(bad("Zu viele Fragen für diese Runde."));
+        }
+        count = count.max(sources.len());
+        selected = mixed_tasks(&pool, &sources, count);
+        for task in &selected {
+            styles.insert(task.id.clone(), sources[&task.collection_id]);
+        }
     } else {
         let id = start
             .collection_id
@@ -798,7 +904,11 @@ async fn create_session(
         for task in pool.iter().filter(|t| t.collection_id == id) {
             styles.insert(task.id.clone(), style);
         }
-        if id == "countries" {
+        if collection["task_type"] == "package" {
+            selected = crate::packages::select(&pool, &collection, start.topic.as_deref(), count)
+                .map_err(bad)?;
+            effective_region = "Welt".into();
+        } else if id == "countries" {
             let topic = start.topic.as_deref().unwrap_or("country");
             if pool
                 .iter()
@@ -806,7 +916,7 @@ async fn create_session(
             {
                 effective_region = "Welt".into();
             }
-            selected = crate::world::select(&pool, topic, &effective_region, 10).map_err(bad)?;
+            selected = crate::world::select(&pool, topic, &effective_region, count).map_err(bad)?;
         } else {
             selected = pool
                 .iter()
@@ -819,7 +929,7 @@ async fn create_session(
                 .cloned()
                 .collect();
             selected.shuffle(&mut rand::rng());
-            selected.truncate(10);
+            selected.truncate(count);
         }
     }
     if selected.is_empty() {
@@ -835,8 +945,14 @@ async fn create_session(
         id: uuid::Uuid::new_v4().to_string(),
         mode: start.mode.clone(),
         region: effective_region,
-        topic: start.topic,
-        collection_id: if start.mode == "review" {
+        all_collections: start.mode == "quiz" && start.all_collections,
+        question_count: (start.mode == "quiz").then_some(count),
+        topic: if start.all_collections {
+            None
+        } else {
+            start.topic
+        },
+        collection_id: if start.mode == "review" || start.all_collections {
             None
         } else {
             start.collection_id
@@ -1045,4 +1161,118 @@ async fn progress(State(state): State<AppState>) -> Result<Json<Value>> {
     Ok(Json(
         json!({"attempts": counts.get::<i64,_>("attempts"), "correct": counts.get::<i64,_>("correct"), "covered": counts.get::<i64,_>("covered"), "available": tasks.len(), "recent_attempts": recent.len(), "recent_correct": recent.iter().filter(|r| r.get::<bool,_>("correct")).count(), "mistakes": mistakes, "due": due, "scheduled": scheduled, "available_reviews": available_reviews, "next_due_at": next_due, "reviews": entries, "server_time": now}),
     ))
+}
+
+async fn package_upload(
+    State(state): State<AppState>,
+    Path(action): Path<String>,
+    bytes: axum::body::Bytes,
+) -> Result<Json<Value>> {
+    if !matches!(action.as_str(), "preview" | "import") {
+        return Err(missing());
+    }
+    let id = format!("pack-{}", uuid::Uuid::new_v4());
+    let (p, bytes) = tokio::task::spawn_blocking(move || {
+        crate::packages::parse(&bytes, &id, false).map(|p| (p, bytes))
+    })
+    .await
+    .map_err(|_| bad("Ungültiges Paket"))?
+    .map_err(|e| bad(e.to_string()))?;
+    if action == "import" {
+        let _guard = state.writes.lock().await;
+        let mut tx = state.db.begin().await?;
+        crate::packages::install(&mut tx, &p, Some(&bytes)).await?;
+        tx.commit().await?;
+    }
+    Ok(Json(p.catalog))
+}
+async fn package_delete(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+) -> Result<StatusCode> {
+    let _guard = state.writes.lock().await;
+    let mut tx = state.db.begin().await?;
+    if sqlx::query("UPDATE collections SET deleted=1 WHERE id=? AND builtin=0 AND id IN (SELECT id FROM packages)").bind(&id).execute(&mut *tx).await?.rows_affected()==0{return Err(missing())}
+    sqlx::query("UPDATE tasks SET active=0 WHERE collection_id=?")
+        .bind(&id)
+        .execute(&mut *tx)
+        .await?;
+    invalidate_sessions(&mut tx, &id).await?;
+    tx.commit().await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+async fn package_restore(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+) -> Result<StatusCode> {
+    let _guard = state.writes.lock().await;
+    let p = crate::packages::original(&id).ok_or_else(missing)?;
+    let mut tx = state.db.begin().await?;
+    crate::packages::install(&mut tx, p, None).await?;
+    tx.commit().await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+async fn package_document(
+    State(state): State<AppState>,
+    Path((id, v)): Path<(String, String)>,
+) -> Result<Response> {
+    let doc: String =
+        sqlx::query_scalar("SELECT document FROM package_snapshots WHERE id=? AND version=?")
+            .bind(id)
+            .bind(v)
+            .fetch_optional(&state.db)
+            .await?
+            .ok_or_else(missing)?;
+    Ok(([(header::CONTENT_TYPE, "application/json")], doc).into_response())
+}
+async fn archive(state: &AppState, id: String, v: String) -> Result<axum::body::Bytes> {
+    let data: Vec<u8> =
+        sqlx::query_scalar("SELECT archive FROM package_snapshots WHERE id=? AND version=?")
+            .bind(&id)
+            .bind(v)
+            .fetch_optional(&state.db)
+            .await?
+            .ok_or_else(missing)?;
+    Ok(data.into())
+}
+async fn package_export(
+    State(state): State<AppState>,
+    Path((id, v)): Path<(String, String)>,
+) -> Result<Response> {
+    Ok((
+        [(header::CONTENT_TYPE, "application/zip")],
+        archive(&state, id, v).await?,
+    )
+        .into_response())
+}
+async fn package_media(
+    State(state): State<AppState>,
+    Path((id, v, name)): Path<(String, String, String)>,
+) -> Result<Response> {
+    use std::io::Read;
+    let bytes = archive(&state, id, v).await?;
+    let mut z = zip::ZipArchive::new(std::io::Cursor::new(bytes)).map_err(|_| missing())?;
+    let mut data = vec![];
+    z.by_name(&name)
+        .map_err(|_| missing())?
+        .take(12 * 1024 * 1024)
+        .read_to_end(&mut data)
+        .map_err(|_| missing())?;
+    let mime = match image::guess_format(&data) {
+        Ok(image::ImageFormat::Png) => "image/png",
+        Ok(image::ImageFormat::Jpeg) => "image/jpeg",
+        Ok(image::ImageFormat::WebP) => "image/webp",
+        _ => return Err(missing()),
+    };
+    Ok((
+        [
+            (header::CONTENT_TYPE, mime),
+            (
+                header::CACHE_CONTROL,
+                "private, max-age=31536000, immutable",
+            ),
+        ],
+        data,
+    )
+        .into_response())
 }

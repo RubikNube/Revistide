@@ -254,6 +254,7 @@ static COUNTRY: Country = Country;
 pub fn handler(kind: &str) -> Result<&'static dyn TaskHandler, String> {
     match kind {
         "multiple_choice" => Ok(&MULTIPLE_CHOICE),
+        "package" => Ok(&crate::packages::Regional),
         "country" => Ok(&COUNTRY),
         "map" => Ok(&MAP),
         "point_location" => Ok(&crate::locations::POINT),
@@ -478,7 +479,7 @@ impl TaskHandler for MapTask {
 }
 impl Question {
     pub fn public(&self) -> Value {
-        let mut value = json!({"id": self.id, "task_type": self.task.kind, "answer_style": self.answer_style, "prompt": self.prompt, "options": self.options, "response": self.response});
+        let mut value = json!({"id": self.id, "collection_id": self.task.collection_id, "task_type": self.task.kind, "answer_style": self.answer_style, "prompt": self.prompt, "options": self.options, "response": self.response});
         let reference = self.map.clone().or_else(|| {
             if self.task.kind == "country" {
                 MapReference::current("world", None).ok()
@@ -487,6 +488,14 @@ impl Question {
             }
         });
         value["topic"] = json!(crate::world::topic(&self.task));
+        if self.task.kind == "package" {
+            let p = &self.task.payload;
+            value["package"] = p["package"].clone();
+            value["topic_label"] = p["topic_label"].clone();
+            if self.response.is_some() || p["package"]["highlight"] == true {
+                value["package"]["target"] = p["target"].clone();
+            }
+        }
         if let Some(geo) = &self.geo {
             value["geo"] = json!(geo);
             value["topic_label"] = self.task.payload["collection_title"].clone();

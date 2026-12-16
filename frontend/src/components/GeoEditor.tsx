@@ -301,7 +301,7 @@ export default function GeoEditor({
               setSettings({ ...settings, include_in_mixed: e.target.checked })
             }
           />
-          In gemischten Quizrunden verwenden
+          Im gemischten Quiz für „Welt“ verwenden
         </label>
         <label className="check-label">
           <input

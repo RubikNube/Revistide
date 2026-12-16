@@ -3,6 +3,7 @@ pub mod covers;
 pub mod geography;
 pub mod locations;
 pub mod maps;
+pub mod packages;
 pub mod review;
 pub mod tasks;
 pub mod world;

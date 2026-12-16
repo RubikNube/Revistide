@@ -1,3 +1,4 @@
+import { PackageManager, PackageView } from "./components/Packages";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTheme, type ThemePreference } from "./theme";
 import { api, download, loadConnection, saveConnection } from "./api";
@@ -10,6 +11,7 @@ import type {
   PointItem,
   GeoDocument,
   Progress,
+  Question,
   Session,
 } from "./types";
 import WorldLearningView from "./components/WorldLearningView";
@@ -51,7 +53,7 @@ const headings: Record<Tab, [string, string, string]> = {
   quiz: [
     "Quiz",
     "Fragen beantworten",
-    "Wähle ein Thema und starte eine Runde mit bis zu zehn Fragen.",
+    "Wähle ein Thema und die Anzahl der Fragen.",
   ],
   review: [
     "Wiederholen",
@@ -87,6 +89,38 @@ function date(value: number | null) {
         timeStyle: "short",
       }).format(value);
 }
+function questionLabel(
+  question: Question,
+  collections: Collection[],
+  mixed: boolean,
+) {
+  // Package labels already include both the package title and mode.
+  if (question.topic_label && (!mixed || question.package))
+    return question.topic_label;
+  const source = collections.find((c) => c.id === question.collection_id);
+  const world = collections.find((c) => c.id === "countries");
+  const topic = world?.quiz_topics?.find((t) => t.id === question.topic)?.label;
+  const labels: Record<string, string> = {
+    geographic: "Auf Karte finden",
+    map: "Auf Karte finden",
+    point_location: "Orte finden",
+    country: "Länder finden",
+    multiple_choice:
+      question.answer_style === "typed" ? "Texteingabe" : "Multiple Choice",
+  };
+  if (!mixed)
+    return (
+      topic ||
+      (question.task_type === "multiple_choice"
+        ? "Fragenliste"
+        : labels[question.task_type]) ||
+      "Fragenliste"
+    );
+  const title = source?.id === "countries" ? "Welt" : source?.title;
+  const mode = labels[question.task_type] || topic || "Quiz";
+  return title ? `${title} · ${mode}` : mode;
+}
+
 export default function App() {
   const [theme, changeTheme] = useTheme();
   const [tab, setTab] = useState<Tab>("learn");
@@ -98,6 +132,15 @@ export default function App() {
     questionKey: string;
     code: string | null;
   } | null>(null);
+  const [allCollections, setAllCollections] = useState(false);
+  const [countInput, setCountInput] = useState("10");
+  const mixed = tab === "quiz" && allCollections;
+  const readyCount = collections.filter((c) => c.quiz_ready).length;
+  const minimum = mixed ? Math.max(1, readyCount) : 1;
+  const maximum = Math.max(100, minimum);
+  const count = Number(countInput);
+  const validCount =
+    Number.isInteger(count) && count >= minimum && count <= maximum;
   const [topic, setTopic] = useState("country");
   const [learningEnabled, setLearningEnabled] = useState(["world:country"]);
   const [session, setSession] = useState<Session | null>(null),
@@ -146,6 +189,10 @@ export default function App() {
         setSession(active);
         if (active) {
           setTab(active.mode === "review" ? "review" : "quiz");
+          if (active.mode === "quiz") {
+            setAllCollections(!!active.all_collections);
+            setCountInput(String(active.question_count ?? 10));
+          }
           if (active.topic) setTopic(active.topic);
           if (active.collection_id) setSource(active.collection_id);
           setRegion(active.region);
@@ -161,10 +208,10 @@ export default function App() {
     void refresh(true);
   }, [refresh]);
   useEffect(() => {
-    const topics = collections.find((c) => c.id === "countries")?.quiz_topics;
+    const topics = currentCollection?.quiz_topics;
     if (topics?.length && !topics.some((t) => t.id === topic))
-      setTopic("country");
-  }, [collections, topic]);
+      setTopic(topics[0].id);
+  }, [currentCollection, topic]);
   useEffect(() => {
     const update = () => {
       if (!document.hidden)
@@ -205,14 +252,21 @@ export default function App() {
       setSession(
         await api<Session>("/sessions", "POST", {
           mode,
-          collection_id: currentCollection?.id,
-          region:
-            currentCollection?.id === "countries" &&
-            currentCollection.quiz_topics?.find((t) => t.id === topic)
-              ?.worldwide
-              ? "Welt"
-              : region,
-          topic: currentCollection?.id === "countries" ? topic : undefined,
+          ...(mode === "quiz" ? { question_count: count } : {}),
+          ...(mode === "quiz" && allCollections
+            ? { all_collections: true }
+            : {
+                collection_id: currentCollection?.id,
+                region:
+                  currentCollection?.id === "countries" &&
+                  currentCollection.quiz_topics?.find((t) => t.id === topic)
+                    ?.worldwide
+                    ? "Welt"
+                    : region,
+                topic: currentCollection?.quiz_topics?.length
+                  ? topic
+                  : undefined,
+              }),
         }),
       );
     } catch (e) {
@@ -370,6 +424,7 @@ export default function App() {
       "map",
       "point_location",
       "geographic",
+      "package",
     ].includes(question.task_type);
   useEffect(() => {
     if (!question?.response?.correct || busy || answerError) return;
@@ -394,6 +449,7 @@ export default function App() {
   const hasAnswerDetails =
     !!response &&
     !countryQuestion &&
+    !question?.package &&
     !!(
       response.description ||
       response.details?.length ||
@@ -406,7 +462,7 @@ export default function App() {
       () =>
         !response
           ? quizTask.current
-          : exploredCountry
+          : exploredCountry || question?.package
             ? (quizArea.current?.querySelector<HTMLElement>(".country-info") ??
               null)
             : hasAnswerDetails
@@ -415,7 +471,14 @@ export default function App() {
                 null),
       response ? "info" : "question",
     );
-  }, [questionId, response, exploredCountry, hasAnswerDetails, exploration]);
+  }, [
+    questionId,
+    response,
+    exploredCountry,
+    question?.package,
+    hasAnswerDetails,
+    exploration,
+  ]);
   const feedback = question && (
     <AnswerFeedback
       key={question.id}
@@ -439,40 +502,44 @@ export default function App() {
       <label>
         Thema
         <select
-          value={currentCollection?.id || ""}
+          value={mixed ? "all" : currentCollection?.id || ""}
           onChange={(e) => {
-            setSource(e.target.value);
+            const all = e.target.value === "all";
+            setAllCollections(all);
+            if (!all) setSource(e.target.value);
+            if (all && count < readyCount) setCountInput(String(readyCount));
+            if (!all && count > 100) setCountInput("100");
             setExplored(null);
           }}
         >
+          {tab === "quiz" && <option value="all">Alle Themen</option>}
           {collections.map((c) => (
             <option value={c.id} key={c.id}>
-              {c.title}
+              {c.id === "countries" ? "Welt" : c.title}
             </option>
           ))}
         </select>
       </label>
-      {tab === "quiz" &&
-        currentCollection?.id === "countries" &&
-        currentCollection.quiz_topics && (
-          <label>
-            Spielmodus
-            <select
-              value={topic}
-              onChange={(event) => setTopic(event.target.value)}
-            >
-              {currentCollection.quiz_topics.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-      {(currentCollection?.id === "countries" ||
-        ["point_location", "geographic"].includes(
-          currentCollection?.task_type || "",
-        )) &&
+      {!mixed && tab === "quiz" && !!currentCollection?.quiz_topics?.length && (
+        <label>
+          Spielmodus
+          <select
+            value={topic}
+            onChange={(event) => setTopic(event.target.value)}
+          >
+            {currentCollection.quiz_topics.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {!mixed &&
+        (currentCollection?.id === "countries" ||
+          ["point_location", "geographic"].includes(
+            currentCollection?.task_type || "",
+          )) &&
         !(
           (tab === "quiz" &&
             currentCollection?.id === "countries" &&
@@ -500,20 +567,37 @@ export default function App() {
             </select>
           </label>
         )}
-      {!(currentCollection?.id === "countries") && (
-        <span className="selection-count">
-          {currentCollection?.items.filter(
-            (item) =>
-              region === "Welt" ||
-              ("properties" in item
-                ? item.properties.region === region
-                : "continent" in item
-                  ? item.continent === region
-                  : true),
-          ).length || 0}{" "}
-          Lerninhalte
-        </span>
+      {tab === "quiz" && (
+        <label>
+          Anzahl der Fragen
+          <input
+            type="number"
+            min={minimum}
+            max={maximum}
+            required
+            value={countInput}
+            onChange={(event) => setCountInput(event.target.value)}
+            aria-invalid={!validCount}
+            aria-describedby="count-help"
+          />
+        </label>
       )}
+      {!mixed &&
+        !currentCollection?.package &&
+        !(currentCollection?.id === "countries") && (
+          <span className="selection-count">
+            {currentCollection?.items.filter(
+              (item) =>
+                region === "Welt" ||
+                ("properties" in item
+                  ? item.properties.region === region
+                  : "continent" in item
+                    ? item.continent === region
+                    : true),
+            ).length || 0}{" "}
+            Lerninhalte
+          </span>
+        )}
     </div>
   );
   return (
@@ -598,7 +682,12 @@ export default function App() {
           {tab === "learn" && (
             <>
               {collections.length > 0 && selectSource}
-              {currentCollection?.id === "countries" ? (
+              {currentCollection?.package ? (
+                <PackageView
+                  pack={currentCollection.package}
+                  key={currentCollection.id}
+                />
+              ) : currentCollection?.id === "countries" ? (
                 <WorldLearningView
                   countries={countries}
                   reference={currentCollection.map || undefined}
@@ -648,7 +737,10 @@ export default function App() {
                 <button
                   className="primary"
                   disabled={!currentCollection}
-                  onClick={() => navigate("quiz")}
+                  onClick={() => {
+                    setAllCollections(false);
+                    navigate("quiz");
+                  }}
                 >
                   Zum Quiz
                 </button>
@@ -661,21 +753,32 @@ export default function App() {
                 <section className="panel">
                   {selectSource}
                   <h2>Quizrunde</h2>
-                  <p>
-                    Eine Runde enthält bis zu zehn Fragen. Du beantwortest jede
-                    Frage im eingestellten Antwortstil. Die Anwendung speichert
-                    Fehler für spätere Wiederholungen.
+                  <p id="count-help">
+                    {mixed &&
+                      (readyCount
+                        ? `Jedes der ${readyCount} verfügbaren Themen kommt mindestens einmal vor. Die Reihenfolge ist zufällig. `
+                        : "Keine Themen verfügbar. ")}
+                    {minimum === maximum
+                      ? `Die Runde enthält ${minimum} Fragen.`
+                      : `Wähle zwischen ${minimum} und ${maximum} Fragen.`}{" "}
+                    Wenn weniger Fragen verfügbar sind, endet die Runde früher.
                   </p>
-                  {currentCollection && !currentCollection.quiz_ready && (
-                    <p className="notice">
-                      {currentCollection.task_type === "geographic"
-                        ? "Füge mindestens einen Ort oder eine Form hinzu."
-                        : "Diese Liste braucht mindestens zwei unterschiedliche Antworten. Du kannst sie unter „Meine Listen“ ergänzen."}
-                    </p>
-                  )}
+                  {!mixed &&
+                    currentCollection &&
+                    !currentCollection.quiz_ready && (
+                      <p className="notice">
+                        {currentCollection.task_type === "geographic"
+                          ? "Füge mindestens einen Ort oder eine Form hinzu."
+                          : "Diese Liste braucht mindestens zwei unterschiedliche Antworten. Du kannst sie unter „Meine Listen“ ergänzen."}
+                      </p>
+                    )}
                   <button
                     className="primary"
-                    disabled={busy || !currentCollection?.quiz_ready}
+                    disabled={
+                      busy ||
+                      !validCount ||
+                      (mixed ? !readyCount : !currentCollection?.quiz_ready)
+                    }
                     onClick={() => void start("quiz")}
                   >
                     Quiz starten
@@ -781,18 +884,11 @@ export default function App() {
               <div className="quiz-header">
                 <div className="question-heading">
                   <span className="eyebrow">
-                    {question.topic_label ||
-                      collections
-                        .find((c) => c.id === "countries")
-                        ?.quiz_topics?.find((t) => t.id === question.topic)
-                        ?.label ||
-                      (question.task_type === "point_location"
-                        ? "Orte finden"
-                        : question.task_type === "map"
-                          ? "Auf Karte finden"
-                          : question.task_type === "country"
-                            ? "Länder finden"
-                            : "Fragenliste")}
+                    {questionLabel(
+                      question,
+                      collections,
+                      !!session.all_collections,
+                    )}
                   </span>
                   <h2 ref={questionHeading} tabIndex={-1}>
                     {question.prompt}
@@ -810,7 +906,8 @@ export default function App() {
                         question.task_type,
                       )
                         ? "Tippe auf das gesuchte Land."
-                        : ["map", "point_location", "geographic"].includes(
+                        : (question.package && !question.options.length) ||
+                            ["map", "point_location", "geographic"].includes(
                               question.task_type,
                             )
                           ? "Wähle die gesuchte Fläche oder den gesuchten Punkt."
@@ -993,6 +1090,12 @@ export default function App() {
               </section>
             ) : (
               <>
+                <PackageManager
+                  collections={collections}
+                  refresh={() => {
+                    void refresh(true);
+                  }}
+                />
                 <div className="manage-toolbar">
                   <button
                     className="primary"

@@ -48,7 +48,7 @@ describe("geographic editor", () => {
     });
     await user.click(
       screen.getByRole("checkbox", {
-        name: "In gemischten Quizrunden verwenden",
+        name: "Im gemischten Quiz für „Welt“ verwenden",
       }),
     );
     await user.click(screen.getByRole("button", { name: "Liste speichern" }));

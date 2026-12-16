@@ -1,3 +1,4 @@
+import { PackageTask } from "./Packages";
 import { useState, type ComponentType } from "react";
 import type { Country, Question } from "../types";
 import WorldMap from "./WorldMap";
@@ -133,6 +134,7 @@ function MapTask({ question, region, disabled, pending, onAnswer }: TaskProps) {
 // Register new interactions here; review/session logic stays shared.
 export const taskViews: Record<string, ComponentType<TaskProps>> = {
   multiple_choice: MultipleChoice,
+  package: PackageTask,
   country: CountryTask,
   map: MapTask,
   point_location: MapTask,
