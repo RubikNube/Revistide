@@ -89,20 +89,75 @@ CORS beschränkt Browserzugriffe und ergänzt den Token. Es ersetzt keine Authen
 
 ## Aktualisieren und zurückrollen
 
-1. Erstelle vor jedem Update eine Sicherung.
-2. Baue das neue Binary.
-3. Stoppe den Dienst.
-4. Ersetze das Binary.
-5. Starte den Dienst. Die Migrationen laufen automatisch.
-6. Prüfe die Logs.
-7. Prüfe `/api/health`.
-8. Prüfe eine authentifizierte Lernanfrage.
+Für Updates brauchst du auf dem VPS einen laufenden `revistide.service`, einen Benutzer mit `sudo` und einen eigenen Checkout von `main` unter `~/Revistide`. Der Benutzer braucht Lesezugriff auf `origin` und eine native Rust-Toolchain mit C-Compiler und Linker. Installiere bei Bedarf die Pakete `git`, `build-essential`, `curl`, `sqlite3` und `util-linux` auf dem VPS.
 
-Bei nicht kompatiblen Schemaänderungen musst du für ein Rollback das alte Binary und die passende Datenbanksicherung wiederherstellen. Diese erste Version enthält eine initiale Migration. Sie enthält keine destruktiven Upgrade-Migrationen.
+Ersetze `mein-vps` durch dein SSH-Ziel und führe den Befehl lokal aus:
+
+```sh
+ssh -t mein-vps '
+    set -e
+    cd "$HOME/Revistide"
+    exec 9>"$HOME/.revistide-update.lock"
+    flock -n 9 || { echo "Ein Revistide-Update läuft bereits." >&2; exit 1; }
+    test "$(git branch --show-current)" = main ||
+        { echo "Der Deployment-Checkout muss auf main stehen." >&2; exit 1; }
+    changes=$(git status --porcelain)
+    test -z "$changes" ||
+        { echo "Der Deployment-Checkout enthält lokale Änderungen." >&2; exit 1; }
+    git fetch origin main
+    git merge --ff-only FETCH_HEAD
+    git merge-base --is-ancestor HEAD FETCH_HEAD ||
+        { echo "main enthält lokale Commits." >&2; exit 1; }
+    status=0
+    bash deploy/update.sh || status=$?
+    exit "$status"
+'
+```
+
+Das Skript baut das neue Binary, während der Dienst läuft. Für den Wechsel stoppt es den Dienst, sichert das alte Binary und die SQLite-Datenbank in einem gemeinsamen Verzeichnis unter `/var/backups/revistide` und prüft die Sicherung. Beim Neustart führt das Backend die Migrationen aus. Das Skript prüft den lokalen Health-Endpunkt und erwartet für eine Anfrage ohne Token an die Sammlungs-API HTTP 401. Anschließend gibt es den installierten Commit und das Sicherungsverzeichnis aus. Prüfe bei Bedarf auch die öffentliche HTTPS-Adresse und eine Lernanfrage im Frontend.
+
+Ein eigener SQLite-Pfad und Port werden aus der laufenden Dienstkonfiguration ermittelt. Setze in `/etc/revistide.env` eine absolute Datei-URL im Format `sqlite:///absoluter/pfad.sqlite` ohne URL-Escapes oder Query-Parameter und eine Adresse wie `127.0.0.1:3100` oder `[::1]:3100`. Bei einem Pfad außerhalb von `/var/lib/revistide` muss der Dienst bereits Schreibzugriff auf das Datenbankverzeichnis haben. Wenn du Pfad oder Port änderst, starte den bestehenden Dienst neu und prüfe die Verbindung vor dem Update.
+
+Schlägt die Sicherung fehl, versucht das Skript, den bisherigen Dienst wieder zu starten. Schlägt die Prüfung nach dem Start des neuen Binarys fehl, stoppt es den Dienst und gibt den Pfad zur Wiederherstellung aus. Eine ältere Version braucht ihre passende Datenbanksicherung, weil Migrationen und Startlogik die Datenbank bereits verändert haben können.
+
+### Ein Update zurückrollen
+
+Bei dieser Wiederherstellung können Änderungen seit dem Update verloren gehen. Der folgende Ablauf sichert deshalb zuerst den aktuellen Datenbankstand. Ersetze den Beispielpfad durch das ausgegebene Sicherungsverzeichnis und führe den Block auf dem VPS aus.
+
+```sh
+sudo bash -se <<'RECOVERY'
+umask 077
+backup=/var/backups/revistide/20261216T200000Z.ABCDEFGH
+binary=/opt/revistide/revistide-server
+exec 9>/var/backups/revistide/.update.lock
+flock -n 9
+database=$(cat -- "$backup/database-path")
+test -s "$database"
+test -x "$backup/revistide-server"
+test -s "$backup/database.sqlite"
+test "$(sqlite3 -batch -bail "$backup/database.sqlite" 'PRAGMA integrity_check;')" = ok
+
+systemctl stop revistide.service
+current=$(mktemp -d /var/backups/revistide/before-restore.XXXXXXXX)
+(cd "$current" && sqlite3 -batch -bail "$database" '.backup database.sqlite')
+test -s "$current/database.sqlite"
+test "$(sqlite3 -batch -bail "$current/database.sqlite" 'PRAGMA integrity_check;')" = ok
+printf 'Aktueller Datenbankstand gesichert unter %s\n' "$current/database.sqlite"
+
+staged=$(mktemp "${binary}.restore.XXXXXXXX")
+trap 'rm -f -- "$staged"' EXIT
+install -m 755 -- "$backup/revistide-server" "$staged"
+(cd "$backup" && sqlite3 -batch -bail "$database" '.restore database.sqlite')
+mv -fT -- "$staged" "$binary"
+systemctl start revistide.service
+RECOVERY
+```
+
+Prüfe anschließend den HTTPS-Health-Endpunkt und den Lernstand im Frontend. Bei Startfehlern zeigt `sudo journalctl -u revistide.service -n 100` die letzten Meldungen.
 
 ## Konsistente SQLite-Sicherung erstellen
 
-Das Paket `sqlite3` brauchst du nur für die Wartung. Lege als Administrator ein geschütztes Backup-Verzeichnis an. Die Online-Backup-Funktion erzeugt auch im WAL-Modus eine konsistente Sicherung:
+Das Paket `sqlite3` brauchst du für Updates und manuelle Sicherungen. Lege als Administrator ein geschütztes Backup-Verzeichnis an. Die Online-Backup-Funktion erzeugt auch im WAL-Modus eine konsistente Sicherung. Ersetze bei einem eigenen Datenbankpfad den Standardpfad in den folgenden Befehlen:
 
 ```sh
 sudo install -d -m 700 /var/backups/revistide
