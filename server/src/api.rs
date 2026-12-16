@@ -100,6 +100,7 @@ pub fn router(state: AppState, origins: Vec<HeaderValue>) -> Router {
                 .route("/sessions", post(create_session))
                 .route("/sessions/active", get(active_session))
                 .route("/sessions/{id}", get(get_session).delete(abandon_session))
+                .route("/sessions/{id}/retry", post(retry_session))
                 .route("/sessions/{id}/answers", post(answer))
                 .route("/sessions/{id}/next", post(next_question))
                 .route("/progress", get(progress))
@@ -731,13 +732,15 @@ struct Session {
     all_collections: bool,
     #[serde(default)]
     question_count: Option<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    retry_of: Option<String>,
     cursor: usize,
     completed: bool,
     questions: Vec<Question>,
 }
 impl Session {
     fn public(&self) -> Value {
-        json!({"id": self.id, "all_collections": self.all_collections, "question_count": self.question_count, "mode": self.mode, "region": self.region, "topic": self.topic, "collection_id": self.collection_id, "cursor": self.cursor, "completed": self.completed, "questions": self.questions.iter().map(Question::public).collect::<Vec<_>>()})
+        json!({"id": self.id, "all_collections": self.all_collections, "question_count": self.question_count, "retry_of": self.retry_of, "mode": self.mode, "region": self.region, "topic": self.topic, "collection_id": self.collection_id, "cursor": self.cursor, "completed": self.completed, "questions": self.questions.iter().map(Question::public).collect::<Vec<_>>()})
     }
 }
 #[derive(Deserialize)]
@@ -751,14 +754,33 @@ struct Start {
     topic: Option<String>,
 }
 async fn load_session(state: &AppState, id: &str) -> Result<Session> {
+    let (mut session, closed) = load_session_record(state, id).await?;
+    session.completed = closed;
+    Ok(session)
+}
+async fn load_session_record(state: &AppState, id: &str) -> Result<(Session, bool)> {
     let row = sqlx::query("SELECT state,completed FROM sessions WHERE id=?")
         .bind(id)
         .fetch_optional(&state.db)
         .await?
         .ok_or_else(missing)?;
-    let mut session: Session = serde_json::from_str(row.get("state"))?;
-    session.completed = row.get("completed");
-    Ok(session)
+    Ok((
+        serde_json::from_str(row.get("state"))?,
+        row.get("completed"),
+    ))
+}
+async fn insert_session(
+    db: &mut sqlx::SqliteConnection,
+    session: &Session,
+    now: i64,
+) -> Result<()> {
+    sqlx::query("INSERT INTO sessions(id,created_at,state) VALUES(?,?,?)")
+        .bind(&session.id)
+        .bind(now)
+        .bind(serde_json::to_string(session)?)
+        .execute(db)
+        .await?;
+    Ok(())
 }
 async fn save_session(
     tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
@@ -947,6 +969,7 @@ async fn create_session(
         region: effective_region,
         all_collections: start.mode == "quiz" && start.all_collections,
         question_count: (start.mode == "quiz").then_some(count),
+        retry_of: None,
         topic: if start.all_collections {
             None
         } else {
@@ -965,24 +988,85 @@ async fn create_session(
     sqlx::query("UPDATE sessions SET completed=1 WHERE completed=0")
         .execute(&mut *tx)
         .await?;
-    sqlx::query("INSERT INTO sessions(id,created_at,state) VALUES(?,?,?)")
-        .bind(&session.id)
-        .bind(now)
-        .bind(serde_json::to_string(&session)?)
-        .execute(&mut *tx)
-        .await?;
+    insert_session(&mut tx, &session, now).await?;
     tx.commit().await?;
     Ok(Json(session.public()))
 }
-async fn active_session(State(state): State<AppState>) -> Result<Json<Value>> {
-    let row =
-        sqlx::query("SELECT id FROM sessions WHERE completed=0 ORDER BY created_at DESC LIMIT 1")
-            .fetch_optional(&state.db)
-            .await?;
-    match row {
-        Some(row) => Ok(Json(load_session(&state, row.get("id")).await?.public())),
-        None => Ok(Json(Value::Null)),
+async fn retry_session(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+) -> Result<Json<Value>> {
+    let _guard = state.writes.lock().await;
+    let (source, closed) = load_session_record(&state, &id).await?;
+    if source.mode != "quiz" {
+        return Err(bad("Nur Quizrunden können hier wiederholt werden."));
     }
+    // Abandoning or invalidating a session only sets the database column.
+    if !closed || !source.completed {
+        return Err(conflict(
+            "Nur abgeschlossene Quizrunden können wiederholt werden.",
+        ));
+    }
+    let missed: Vec<_> = source
+        .questions
+        .iter()
+        .filter(|q| {
+            q.response
+                .as_ref()
+                .is_some_and(|response| !response.correct)
+        })
+        .collect();
+    if missed.is_empty() {
+        return Err(bad("In dieser Runde gibt es keine Fehler zu wiederholen."));
+    }
+    if let Some(active) = load_active_session(&state).await? {
+        if active.retry_of.as_deref() == Some(id.as_str()) {
+            return Ok(Json(active.public()));
+        }
+        return Err(conflict("Es läuft bereits eine andere Runde."));
+    }
+
+    let pool = all_tasks(&state).await?;
+    let mut questions = Vec::with_capacity(missed.len());
+    for previous in missed {
+        let task = pool
+            .iter()
+            .find(|t| t.id == previous.task.id && t.version == previous.task.version)
+            .ok_or_else(|| {
+                conflict("Eine Frage wurde geändert oder entfernt. Bitte eine neue Runde starten.")
+            })?;
+        questions.push(tasks::generate(task, &pool, previous.answer_style).map_err(bad)?);
+    }
+    questions.shuffle(&mut rand::rng());
+    let session = Session {
+        id: uuid::Uuid::new_v4().to_string(),
+        retry_of: Some(id),
+        cursor: 0,
+        completed: false,
+        questions,
+        ..source
+    };
+    let mut db = state.db.acquire().await?;
+    insert_session(&mut db, &session, (state.clock)()).await?;
+    Ok(Json(session.public()))
+}
+async fn load_active_session(state: &AppState) -> Result<Option<Session>> {
+    let raw: Option<String> = sqlx::query_scalar(
+        "SELECT state FROM sessions WHERE completed=0 ORDER BY created_at DESC LIMIT 1",
+    )
+    .fetch_optional(&state.db)
+    .await?;
+    raw.map(|raw| serde_json::from_str(&raw))
+        .transpose()
+        .map_err(ApiError::from)
+}
+async fn active_session(State(state): State<AppState>) -> Result<Json<Value>> {
+    Ok(Json(
+        load_active_session(&state)
+            .await?
+            .map(|session| session.public())
+            .unwrap_or(Value::Null),
+    ))
 }
 async fn get_session(State(state): State<AppState>, Path(id): Path<String>) -> Result<Json<Value>> {
     Ok(Json(load_session(&state, &id).await?.public()))
@@ -1041,7 +1125,7 @@ async fn answer(
     let now = (state.clock)();
     let mut tx = state.db.begin().await?;
     sqlx::query("INSERT INTO attempts(session_id,question_id,task_id,task_version,snapshot,correct,practice,answered_at) VALUES(?,?,?,?,?,?,?,?)")
-        .bind(&id).bind(&q.id).bind(&q.task.id).bind(q.task.version).bind(serde_json::to_string(&q.task.payload)?).bind(correct).bind(session.mode == "review").bind(now).execute(&mut *tx).await?;
+        .bind(&id).bind(&q.id).bind(&q.task.id).bind(q.task.version).bind(serde_json::to_string(&q.task.payload)?).bind(correct).bind(session.mode == "review" || session.retry_of.is_some()).bind(now).execute(&mut *tx).await?;
     let previous = sqlx::query("SELECT state FROM reviews WHERE task_id=?")
         .bind(&q.task.id)
         .fetch_optional(&mut *tx)

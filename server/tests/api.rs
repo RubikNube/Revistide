@@ -79,6 +79,222 @@ async fn expected(state: &AppState, id: &str, index: usize) -> String {
         .unwrap()
         .into()
 }
+
+async fn answer_and_continue(app: &Router, session: &Value, selected: &str) -> Value {
+    let id = session["id"].as_str().unwrap();
+    let question_id = &session["questions"][session["cursor"].as_u64().unwrap() as usize]["id"];
+    let (status, response) = request(
+        app,
+        "POST",
+        &format!("/sessions/{id}/answers"),
+        Some(json!({"question_id": question_id, "selected": selected})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{response}");
+    let (status, response) = request(
+        app,
+        "POST",
+        &format!("/sessions/{id}/next"),
+        Some(json!({"question_id": question_id})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{response}");
+    response
+}
+
+#[tokio::test]
+async fn mixed_quiz_retries_only_misses_with_original_styles_and_updates_progress() {
+    let (state, app) = setup().await;
+    let choices_id = create(&app).await;
+    let mut typed = content();
+    typed["title"] = json!("Texteingabe");
+    typed["answer_style"] = json!("typed");
+    let (status, typed) = request(&app, "POST", "/collections", Some(typed)).await;
+    assert_eq!(status, StatusCode::CREATED, "{typed}");
+    let (status, mut quiz) = request(
+        &app,
+        "POST",
+        "/sessions",
+        Some(json!({"mode": "quiz", "all_collections": true, "question_count": 1})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{quiz}");
+    let source_id = quiz["id"].as_str().unwrap().to_owned();
+    let retry_path = format!("/sessions/{source_id}/retry");
+    assert_eq!(
+        request(&app, "POST", &retry_path, None).await.0,
+        StatusCode::CONFLICT
+    );
+
+    let mut misses = Vec::new();
+    while quiz["completed"] == false {
+        let index = quiz["cursor"].as_u64().unwrap() as usize;
+        let q = &quiz["questions"][index];
+        let correct = expected(&state, &source_id, index).await;
+        let selected = if q["collection_id"] == typed["id"] {
+            misses.push(q.clone());
+            "Falsch"
+        } else if q["collection_id"] == choices_id {
+            misses.push(q.clone());
+            q["options"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find_map(|option| option["id"].as_str().filter(|id| *id != correct))
+                .unwrap()
+        } else {
+            &correct
+        };
+        quiz = answer_and_continue(&app, &quiz, selected).await;
+    }
+    assert_eq!(misses.len(), 2);
+
+    let (status, mut retry) = request(&app, "POST", &retry_path, None).await;
+    assert_eq!(status, StatusCode::OK, "{retry}");
+    assert_eq!(retry["retry_of"], source_id);
+    assert_eq!(retry["all_collections"], true);
+    assert_eq!(retry["question_count"], quiz["question_count"]);
+    assert_eq!(retry["questions"].as_array().unwrap().len(), 2);
+    for missed in &misses {
+        let fresh = retry["questions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|q| q["collection_id"] == missed["collection_id"])
+            .unwrap();
+        for key in ["prompt", "topic", "answer_style"] {
+            assert_eq!(fresh[key], missed[key]);
+        }
+        assert_ne!(fresh["id"], missed["id"]);
+        assert!(fresh["response"].is_null());
+        assert!(fresh.get("expected").is_none());
+    }
+    assert_eq!(request(&app, "POST", &retry_path, None).await.1, retry);
+    assert_eq!(
+        request(&app, "GET", "/sessions/active", None).await.1,
+        retry
+    );
+
+    let retry_id = retry["id"].as_str().unwrap().to_owned();
+    while retry["completed"] == false {
+        let index = retry["cursor"].as_u64().unwrap() as usize;
+        let correct = expected(&state, &retry_id, index).await;
+        let selected = if retry["questions"][index]["collection_id"] == typed["id"] {
+            "Falsch"
+        } else {
+            &correct
+        };
+        retry = answer_and_continue(&app, &retry, selected).await;
+    }
+    let (status, final_retry) =
+        request(&app, "POST", &format!("/sessions/{retry_id}/retry"), None).await;
+    assert_eq!(status, StatusCode::OK, "{final_retry}");
+    assert_eq!(final_retry["questions"].as_array().unwrap().len(), 1);
+    assert_eq!(final_retry["questions"][0]["collection_id"], typed["id"]);
+    assert_eq!(
+        request(&app, "POST", &retry_path, None).await.0,
+        StatusCode::CONFLICT
+    );
+    let final_id = final_retry["id"].as_str().unwrap();
+    let correct = expected(&state, final_id, 0).await;
+    let result = answer_and_continue(&app, &final_retry, &correct).await;
+    assert_eq!(result["completed"], true);
+    assert_eq!(
+        request(&app, "POST", &format!("/sessions/{final_id}/retry"), None)
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+    let practice_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM attempts WHERE practice=1")
+        .fetch_one(&state.db)
+        .await
+        .unwrap();
+    assert_eq!(practice_count, 3);
+    let (_, progress) = request(&app, "GET", "/progress", None).await;
+    assert_eq!(
+        progress["attempts"],
+        quiz["questions"].as_array().unwrap().len() + 3
+    );
+    let reviews = progress["reviews"].as_array().unwrap();
+    assert_eq!(reviews.len(), 2);
+    assert!(
+        reviews
+            .iter()
+            .all(|q| q["state"] == json!({"status": "correction", "streak": 1}))
+    );
+}
+
+#[tokio::test]
+async fn retry_rejects_abandoned_review_and_stale_quiz_sessions() {
+    let (state, app) = setup().await;
+    let collection_id = create(&app).await;
+    let start = || {
+        request(
+            &app,
+            "POST",
+            "/sessions",
+            Some(json!({
+                "mode": "quiz", "collection_id": collection_id, "question_count": 1
+            })),
+        )
+    };
+    let (_, abandoned) = start().await;
+    let abandoned_path = format!("/sessions/{}", abandoned["id"].as_str().unwrap());
+    assert_eq!(
+        request(&app, "DELETE", &abandoned_path, None).await.0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        request(&app, "POST", &format!("{abandoned_path}/retry"), None)
+            .await
+            .0,
+        StatusCode::CONFLICT
+    );
+
+    let (_, quiz) = start().await;
+    let quiz_id = quiz["id"].as_str().unwrap();
+    let correct = expected(&state, quiz_id, 0).await;
+    let wrong = quiz["questions"][0]["options"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find_map(|o| o["id"].as_str().filter(|id| *id != correct))
+        .unwrap();
+    answer_and_continue(&app, &quiz, wrong).await;
+    let (status, review) =
+        request(&app, "POST", "/sessions", Some(json!({"mode": "review"}))).await;
+    assert_eq!(status, StatusCode::OK, "{review}");
+    let review_id = review["id"].as_str().unwrap();
+    let correct = expected(&state, review_id, 0).await;
+    answer_and_continue(&app, &review, &correct).await;
+    assert_eq!(
+        request(&app, "POST", &format!("/sessions/{review_id}/retry"), None)
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        request(
+            &app,
+            "DELETE",
+            &format!("/collections/{collection_id}"),
+            None
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let (status, error) = request(&app, "POST", &format!("/sessions/{quiz_id}/retry"), None).await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert!(error["error"].as_str().unwrap().contains("entfernt"));
+    assert!(
+        request(&app, "GET", "/sessions/active", None)
+            .await
+            .1
+            .is_null()
+    );
+}
+
 #[tokio::test]
 async fn authentication_health_and_cors() {
     let (_, app) = setup().await;

@@ -240,7 +240,7 @@ export default function App() {
         .catch((e) => setError(message(e)));
     }
   }
-  async function start(mode: "quiz" | "review") {
+  async function start(mode: "quiz" | "review" | "retry") {
     if (requestBusy.current) return;
     requestBusy.current = true;
     setBusy(true);
@@ -249,6 +249,11 @@ export default function App() {
     setAnswerError("");
     setExplored(null);
     try {
+      if (mode === "retry") {
+        if (!session?.completed) return;
+        setSession(await api<Session>(`/sessions/${session.id}/retry`, "POST"));
+        return;
+      }
       setSession(
         await api<Session>("/sessions", "POST", {
           mode,
@@ -270,7 +275,8 @@ export default function App() {
         }),
       );
     } catch (e) {
-      setError(message(e));
+      if (mode === "retry") setAnswerError(message(e));
+      else setError(message(e));
     } finally {
       setBusy(false);
       requestBusy.current = false;
@@ -415,6 +421,10 @@ export default function App() {
       (session.mode === "review" && tab === "review"));
   const question =
     active && !session.completed ? session.questions[session.cursor] : null;
+  const missedCount =
+    active && session.completed && session.mode === "quiz"
+      ? session.questions.filter((q) => q.response?.correct === false).length
+      : 0;
   const mapQuestion =
     !!question &&
     [
@@ -854,17 +864,34 @@ export default function App() {
                 Deine Antworten sind gespeichert. Fehler und fällige
                 Wiederholungen findest du unter „Wiederholen“.
               </p>
+              {answerError && (
+                <p className="error" role="alert">
+                  {answerError}
+                </p>
+              )}
               <div className="actions">
+                {missedCount > 0 && (
+                  <button
+                    className="primary"
+                    disabled={busy}
+                    onClick={() => void start("retry")}
+                  >
+                    Fehler wiederholen ({missedCount})
+                  </button>
+                )}
                 <button
-                  className="primary"
+                  className={missedCount ? undefined : "primary"}
+                  disabled={busy}
                   onClick={() => {
                     setSession(null);
+                    setAnswerError("");
                     void refresh();
                   }}
                 >
                   Neue Runde
                 </button>
                 <button
+                  disabled={busy}
                   onClick={() => {
                     setSession(null);
                     navigate("progress");
@@ -919,8 +946,12 @@ export default function App() {
                 </div>
                 <div className="round-meta">
                   <span>
-                    {session.mode === "review" ? "Wiederholung" : "Quizrunde"} ·{" "}
-                    {session.cursor + 1} / {session.questions.length}
+                    {session.retry_of
+                      ? "Fehlerübung"
+                      : session.mode === "review"
+                        ? "Wiederholung"
+                        : "Quizrunde"}{" "}
+                    · {session.cursor + 1} / {session.questions.length}
                   </span>
                 </div>
                 <div className="round-track">

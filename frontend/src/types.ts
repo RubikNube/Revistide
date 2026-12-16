@@ -213,6 +213,7 @@ export interface Question {
 export interface Session {
   all_collections?: boolean;
   question_count?: number | null;
+  retry_of?: string | null;
   collection_id?: string | null;
   topic?: string | null;
   id: string;
