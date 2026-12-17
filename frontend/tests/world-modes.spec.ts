@@ -93,8 +93,13 @@ test("plays all Welt topics with the appropriate interaction and restores mixed 
         .getByText(rounded.toLocaleString("de-DE"), { exact: true })
         .click();
     } else {
-      if (q.flag)
-        await expect(page.getByAltText("Gesuchte Flagge")).toBeVisible();
+      if (q.flag) {
+        await page.getByAltText("Gesuchte Flagge").click();
+        const preview = page.getByRole("dialog", { name: "Gesuchte Flagge" });
+        await expect(preview).toBeVisible();
+        await preview.getByRole("button", { name: "Bild schließen" }).click();
+        await expect(preview).toHaveCount(0);
+      }
       if (q.geo) {
         const data = await (
           await request.get(`${api}/geography/${q.geo.id}/${q.geo.version}`, {

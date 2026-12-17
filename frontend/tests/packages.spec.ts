@@ -84,9 +84,32 @@ test("imports and exports a regional package and checks each quiz mode", async (
   await page.getByLabel("Sehenswürdigkeiten", { exact: true }).check();
   await expect(page.locator(".pack-target")).toHaveCount(40);
   await button("Kap Enniberg").click();
-  await expect(info.getByRole("heading", { name: "Kap Enniberg" })).toBeVisible();
+  await expect(
+    info.getByRole("heading", { name: "Kap Enniberg" }),
+  ).toBeVisible();
   await expect(info).toContainText("754 Meter");
-  await expect(info.locator(".pack-image")).toBeVisible();
+  const thumbnail = info.locator(".pack-image");
+  const preview = page.locator(".image-dialog");
+  await thumbnail.click();
+  await expect(preview).toBeVisible();
+  await expect(preview.locator("img")).toHaveAttribute(
+    "src",
+    (await thumbnail.getAttribute("src"))!,
+  );
+  expect((await preview.locator("img").boundingBox())!.width).toBeGreaterThan(
+    (await thumbnail.boundingBox())!.width,
+  );
+  await expect(preview).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Escape");
+  await expect(preview).toHaveCount(0);
+  await expect(button("Kap Enniberg vergrößern")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(preview).toBeVisible();
+  await page.mouse.click(2, 2);
+  await expect(preview).toHaveCount(0);
+  await expect(
+    info.getByRole("heading", { name: "Kap Enniberg" }),
+  ).toBeVisible();
 
   // Answer a question from the imported package. The exported ZIP must match the original byte for byte.
   await button("Meine Listen").click();
@@ -191,6 +214,11 @@ test("imports and exports a regional package and checks each quiz mode", async (
           await button("Bild erneut laden").click({ timeout: 5000 });
         }
         await expect(page.locator(".choice").first()).toBeEnabled();
+        await page.locator(".pack-image").first().click();
+        await expect(preview).toBeVisible();
+        await button("Bild schließen").click();
+        await expect(preview).toHaveCount(0);
+        await expect(page.locator(".choice").first()).toBeEnabled();
         if (topic === "photo")
           await expect(page.locator(".mapHost")).toHaveCount(0);
         if (region === "faroe") {
@@ -234,10 +262,19 @@ test("imports and exports a regional package and checks each quiz mode", async (
       const selected = q.options.length
         ? q.options.find((o) => o.label === label)!.id
         : item.id;
-      const answer = await request.post(
-        api + "/sessions/" + session.id + "/answers",
-        { headers, data: { question_id: q.id, selected } },
-      );
+      const endpoint = `/sessions/${session.id}/answers`;
+      let answer;
+      if (format === "flags") {
+        const number = q.options.findIndex((o) => o.id === selected) + 1;
+        const response = page.waitForResponse("**" + endpoint);
+        await button(`Flagge ${number}`).click();
+        answer = await response;
+      } else {
+        answer = await request.post(api + endpoint, {
+          headers,
+          data: { question_id: q.id, selected },
+        });
+      }
       expect(answer.ok()).toBeTruthy();
       expect((await answer.json()).questions[0].response.correct).toBe(true);
       await request.delete(api + "/sessions/" + session.id, { headers });

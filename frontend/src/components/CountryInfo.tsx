@@ -1,3 +1,4 @@
+import ImagePreview from "./ImagePreview";
 import type { Country } from "../types";
 import { ReadingLink } from "./ReadingLink";
 const countryNumber = new Intl.NumberFormat("de-DE");
@@ -28,7 +29,7 @@ export default function CountryInfo({
           </button>
           <div className="country-header">
             {details && (
-              <img
+              <ImagePreview
                 className="country-flag"
                 src={`${import.meta.env.BASE_URL}${details.flag}`}
                 alt={`Flagge: ${country.name}`}

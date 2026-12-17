@@ -1,3 +1,4 @@
+import ImagePreview from "./ImagePreview";
 import { useEffect, useRef, useState } from "react";
 import { useLearningScroll } from "../use-learning-scroll";
 import { ReadingLink } from "./ReadingLink";
@@ -56,14 +57,12 @@ function Picture({
   name,
   alt,
   onReady,
-  choose,
   className = "pack-image",
 }: {
   pack: PackageRef;
   name: string;
   alt: string;
   onReady?: () => void;
-  choose?: () => void;
   className?: string;
 }) {
   const [src, setSrc] = useState(""),
@@ -107,10 +106,8 @@ function Picture({
       </span>
     );
   return src ? (
-    <img
+    <ImagePreview
       className={className}
-      onClick={choose}
-      style={{ cursor: choose ? "pointer" : undefined }}
       alt={alt}
       src={src}
       onLoad={onReady}
@@ -462,7 +459,6 @@ export function PackageTask({
                   name={o.label}
                   alt={"Flagge " + (i + 1)}
                   onReady={() => mark(o.id)}
-                  choose={locked ? undefined : () => onAnswer(o.id)}
                 />
               )}
               <button

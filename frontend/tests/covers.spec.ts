@@ -56,6 +56,12 @@ for (const kind of ["collection", "map-collection"]) {
       "src",
       /^data:image\/(webp|jpeg);base64,/,
     );
+    const preview = page.locator(".image-dialog");
+    await dialog.locator("img").click();
+    await expect(preview).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(preview).toHaveCount(0);
+    await expect(dialog).toBeVisible();
     await dialog
       .getByRole("button", { name: "Speichern", exact: true })
       .click();
@@ -71,6 +77,10 @@ for (const kind of ["collection", "map-collection"]) {
       "naturalHeight",
       kind === "map-collection" ? 1024 : 512,
     );
+    await cover.click();
+    await expect(preview).toBeVisible();
+    await preview.getByRole("button", { name: "Bild schließen" }).click();
+    await expect(preview).toHaveCount(0);
     const dimensions = await cover.boundingBox();
     const cardBounds = await card.boundingBox();
     expect(Math.abs(dimensions!.width - cardBounds!.width)).toBeLessThan(3);

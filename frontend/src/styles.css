@@ -1533,7 +1533,7 @@ main {
   object-fit: cover;
   object-position: center;
 }
-.collection-card > .collection-cover {
+.collection-card > .image-preview {
   width: calc(100% + 48px);
   max-width: none;
   margin: -24px -24px 24px;
@@ -1951,4 +1951,43 @@ textarea::placeholder {
 }
 .pack-layers input {
   width: auto;
+}
+
+button.image-preview,
+button.image-preview:hover:not(:disabled) {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+.image-preview {
+  width: 100%;
+}
+.image-dialog {
+  --preview-height: calc(90dvh - 54px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  max-width: 90vw;
+  max-height: 90dvh;
+}
+.image-dialog::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+.image-dialog button {
+  display: block;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  margin: 0 0 8px auto;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.image-dialog img {
+  display: block;
+  max-height: var(--preview-height);
+  object-fit: contain;
 }

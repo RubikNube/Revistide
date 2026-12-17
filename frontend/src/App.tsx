@@ -1,3 +1,4 @@
+import ImagePreview from "./components/ImagePreview";
 import { PackageManager, PackageView } from "./components/Packages";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTheme, type ThemePreference } from "./theme";
@@ -921,7 +922,7 @@ export default function App() {
                     {question.prompt}
                   </h2>
                   {question.flag && (
-                    <img
+                    <ImagePreview
                       className="quiz-flag"
                       src={`${import.meta.env.BASE_URL}${question.flag}`}
                       alt="Gesuchte Flagge"
