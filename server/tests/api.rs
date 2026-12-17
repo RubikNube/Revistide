@@ -12,6 +12,8 @@ use std::sync::{
 };
 use tower::ServiceExt;
 
+const BUILTIN_COLLECTION_COUNT: usize = 9;
+
 async fn setup() -> (AppState, Router) {
     let state = AppState::open("sqlite::memory:", Some("test-token".into()))
         .await
@@ -100,6 +102,53 @@ async fn answer_and_continue(app: &Router, session: &Value, selected: &str) -> V
     .await;
     assert_eq!(status, StatusCode::OK, "{response}");
     response
+}
+
+#[tokio::test]
+async fn faroe_mix_balances_map_modes_and_retries_the_original_question() {
+    let (state, app) = setup().await;
+    let (status, mut session) = request(
+        &app,
+        "POST",
+        "/sessions",
+        Some(json!({"mode":"quiz","collection_id":"pack-faroe","topic":"mix"})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{session}");
+    let questions = session["questions"].as_array().unwrap();
+    assert_eq!(questions.len(), 10);
+    for layer in ["island", "place", "sight"] {
+        let count = questions
+            .iter()
+            .filter(|question| question["package"]["layer"] == layer)
+            .count();
+        assert!((3..=4).contains(&count));
+    }
+
+    let missed = questions[0].clone();
+    let other = questions
+        .iter()
+        .skip(1)
+        .position(|question| question["package"]["layer"] == missed["package"]["layer"])
+        .unwrap()
+        + 1;
+    let session_id = session["id"].as_str().unwrap().to_owned();
+    let wrong = expected(&state, &session_id, other).await;
+    while session["completed"] == false {
+        let index = session["cursor"].as_u64().unwrap() as usize;
+        let correct = expected(&state, &session_id, index).await;
+        let selected = if index == 0 { &wrong } else { &correct };
+        session = answer_and_continue(&app, &session, selected).await;
+    }
+
+    let (status, retry) =
+        request(&app, "POST", &format!("/sessions/{session_id}/retry"), None).await;
+    assert_eq!(status, StatusCode::OK, "{retry}");
+    let questions = retry["questions"].as_array().unwrap();
+    assert_eq!(questions.len(), 1);
+    for key in ["prompt", "topic", "package"] {
+        assert_eq!(questions[0][key], missed[key]);
+    }
 }
 
 #[tokio::test]
@@ -358,7 +407,7 @@ async fn imports_are_atomic_and_export_round_trips() {
         .fetch_one(&state.db)
         .await
         .unwrap();
-    assert_eq!(count, 8);
+    assert_eq!(count, BUILTIN_COLLECTION_COUNT as i64);
     let id = create(&app).await;
     let (status, export) = request(&app, "GET", &format!("/collections/{id}/export"), None).await;
     assert_eq!(status, StatusCode::OK);
@@ -372,7 +421,10 @@ async fn imports_are_atomic_and_export_round_trips() {
         StatusCode::CREATED
     );
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 10);
+    assert_eq!(
+        collections.as_array().unwrap().len(),
+        BUILTIN_COLLECTION_COUNT + 2
+    );
 }
 #[tokio::test]
 async fn answers_and_next_are_idempotent_and_recover_on_reload() {
@@ -573,7 +625,10 @@ async fn editing_resets_changed_items_only_and_preserves_history() {
         StatusCode::NO_CONTENT
     );
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 8);
+    assert_eq!(
+        collections.as_array().unwrap().len(),
+        BUILTIN_COLLECTION_COUNT
+    );
     let (_, p) = request(&app, "GET", "/progress", None).await;
     assert_eq!(p["attempts"], 1);
     assert_eq!(p["mistakes"], 0);
@@ -635,7 +690,10 @@ async fn restart_and_consistent_backup_restore() {
         let (_, active) = request(&app, "GET", "/sessions/active", None).await;
         assert_eq!(active["id"], s["id"]);
         let (_, collections) = request(&app, "GET", "/collections", None).await;
-        assert_eq!(collections.as_array().unwrap().len(), 9);
+        assert_eq!(
+            collections.as_array().unwrap().len(),
+            BUILTIN_COLLECTION_COUNT + 1
+        );
         reopened.db.close().await;
     }
 }
@@ -760,7 +818,7 @@ async fn map_import_quiz_feedback_reviews_and_updates() {
             .as_array()
             .unwrap()
             .len(),
-        8
+        BUILTIN_COLLECTION_COUNT
     );
     let (status, collection) =
         request(&app, "POST", "/collections/import", Some(map_collection())).await;
@@ -1502,7 +1560,10 @@ async fn point_import_validation_is_atomic_and_accepts_boundaries_and_shared_coo
         assert_eq!(status, StatusCode::BAD_REQUEST, "{key}");
     }
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 8);
+    assert_eq!(
+        collections.as_array().unwrap().len(),
+        BUILTIN_COLLECTION_COUNT
+    );
     let mut content = point_content();
     content["items"][1]["id"] = json!("eiffel");
     assert_eq!(
@@ -1876,7 +1937,10 @@ async fn geographic_validation_and_bare_geojson_import_are_atomic() {
         );
     }
     let (_, collections) = request(&app, "GET", "/collections", None).await;
-    assert_eq!(collections.as_array().unwrap().len(), 8);
+    assert_eq!(
+        collections.as_array().unwrap().len(),
+        BUILTIN_COLLECTION_COUNT
+    );
     let mut input = json!({"type":"FeatureCollection","features":geographic_content()["items"]});
     input["features"][0]["id"] = json!(123);
     input["features"][2]["id"] = json!("node/park:part-a");

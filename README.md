@@ -115,4 +115,4 @@ Das Weltquiz bietet zusätzlich Hauptstädte, Flaggen, Einwohnerzahlen, Flüsse,
 
 Geografische Listen sind jetzt direkt bearbeitbar: Punkte, Linien und Flächen werden als GeoJSON-Koordinaten gespeichert und für Lernkarte sowie Quiz gemeinsam verwendet. Gebündelte Listen können mit Änderungsvorschau auf ihr Original zurückgesetzt werden; Länder bleiben geschützt. Eigene Listen können an gemischten Quizrunden teilnehmen. [Geografische Sammlungen und Migration](docs/CONTENT.md#editierbare-geografische-sammlungen-version-2).
 
-Unter **Lernen** und **Quiz** kannst du auch **USA** oder **Bayern** wählen. Unter **Meine Listen** kannst du weitere [Geografiepakete](docs/CONTENT.md#regionale-geografiepakete) als ZIP-Dateien importieren und exportieren.
+Unter **Lernen** und **Quiz** kannst du auch **USA**, **Bayern** oder **Färöer-Inseln** wählen. Unter **Meine Listen** kannst du weitere [Geografiepakete](docs/CONTENT.md#regionale-geografiepakete) als ZIP-Dateien importieren und exportieren.

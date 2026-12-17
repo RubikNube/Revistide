@@ -225,3 +225,7 @@ Im Sammlungseintrag enthält `package` die ID und die SHA-256-Version des Pakets
 Dafür brauchst du die benachbarten Projekte UsaQuiz und BayernQuiz sowie Node.js und rsvg-convert. Führe `python3 server/scripts/packages.py` aus.
 
 Server und Frontend benötigen die beiden Projekte weder beim Build noch zur Laufzeit.
+
+Für **Färöer-Inseln** bearbeitest du `manifest.json` und `map.svg` unter `server/data/packages/faroe/`. Die Karte verwendet eine lokale Projektion mit dem Ursprung bei 7,7° West und 62,45° Nord. Der Maßstab beträgt 1000 SVG-Einheiten pro Breitengrad. Längengrade werden zusätzlich mit cos(62°) skaliert.
+
+`python3 server/scripts/faroe-package.py` erstellt das ZIP neu und übernimmt die Bilder aus dem vorhandenen Archiv. Für neue Bilder oder einen Neuaufbau ohne Archiv gib mit `--photos VERZEICHNIS` alle im Manifest genannten JPEGs an. Die Originalfotos stehen in den Bildnachweisen. Verkleinere sie auf höchstens 960 Pixel pro Seite und aktualisiere die Nachweise bei Änderungen.

@@ -39,7 +39,12 @@ test("Alle Themen includes all sources and resumes with the chosen length", asyn
   expect(session.questions).toHaveLength(25);
   const sources = session.questions.map((q) => q.collection_id);
   expect(sources).toEqual(
-    expect.arrayContaining(["countries", "pack-usa", "pack-bayern"]),
+    expect.arrayContaining([
+      "countries",
+      "pack-usa",
+      "pack-bayern",
+      "pack-faroe",
+    ]),
   );
   await page.reload();
   await expect(page.locator(".question-heading h2")).toHaveText(

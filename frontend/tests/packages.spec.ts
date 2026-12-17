@@ -66,6 +66,28 @@ test("imports and exports a regional package and checks each quiz mode", async (
   await page.getByLabel("Sehenswürdigkeiten", { exact: true }).check();
   await expect(page.locator(".pack-target")).toHaveCount(59);
 
+  await source.selectOption({ label: "Färöer-Inseln" });
+  await expect(page.locator(".pack-target")).toHaveCount(18);
+  const smallIsland = button("Lítla Dímun");
+  await smallIsland.locator("path").click();
+  await expect(
+    info.getByRole("heading", { name: "Lítla Dímun" }),
+  ).toBeVisible();
+  await button("Informationen schließen").click();
+  await smallIsland.focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    info.getByRole("heading", { name: "Lítla Dímun" }),
+  ).toBeVisible();
+  await page.getByLabel("Orte", { exact: true }).check();
+  await expect(page.locator(".pack-target")).toHaveCount(31);
+  await page.getByLabel("Sehenswürdigkeiten", { exact: true }).check();
+  await expect(page.locator(".pack-target")).toHaveCount(40);
+  await button("Kap Enniberg").click();
+  await expect(info.getByRole("heading", { name: "Kap Enniberg" })).toBeVisible();
+  await expect(info).toContainText("754 Meter");
+  await expect(info.locator(".pack-image")).toBeVisible();
+
   // Answer a question from the imported package. The exported ZIP must match the original byte for byte.
   await button("Meine Listen").click();
   await page.getByText("Geografiepakete verwalten").click();
@@ -75,6 +97,16 @@ test("imports and exports a regional package and checks each quiz mode", async (
   await button("Paket importieren").click();
   await expect(page.getByText("Paket importiert.")).toBeVisible();
   await button("Quiz").click();
+  await source.selectOption({ label: "Färöer-Inseln" });
+  const mode = page.getByRole("combobox", { name: "Spielmodus" });
+  await expect(mode).toHaveValue("island");
+  await expect(mode.locator("option")).toHaveText([
+    "Inseln",
+    "Orte",
+    "Sehenswürdigkeiten",
+    "Bilderquiz",
+    "Färöer-Mix",
+  ]);
   await source.selectOption({ label: "Zwei Inseln" });
   const id = await source.inputValue();
   await button("Quiz starten").click();
@@ -102,7 +134,7 @@ test("imports and exports a regional package and checks each quiz mode", async (
     await (await request.get(api + "/sessions/active", { headers })).json(),
   ).toBeNull();
 
-  // Submit one answer in each USA and Bayern quiz mode.
+  // Submit one answer in each built-in package mode.
   for (const [region, modes] of Object.entries({
     usa: [
       "state",
@@ -126,6 +158,7 @@ test("imports and exports a regional package and checks each quiz mode", async (
       "mix",
       "photo",
     ],
+    faroe: ["island", "place", "sight", "photo", "mix"],
   })) {
     for (const topic of modes) {
       const session: Session = await (
@@ -135,12 +168,16 @@ test("imports and exports a regional package and checks each quiz mode", async (
         })
       ).json();
       expect(session.questions).toHaveLength(
-        topic === "seat" || topic === "map" ? 7 : 10,
+        topic === "seat" || topic === "map"
+          ? 7
+          : region === "faroe" && ["sight", "photo"].includes(topic)
+            ? 9
+            : 10,
       );
       if (topic === "mix")
         expect(
           new Set(session.questions.map((q) => q.package?.layer)).size,
-        ).toBe(7);
+        ).toBe(region === "faroe" ? 3 : 7);
       const q = session.questions[0];
       if (["flag", "photo"].includes(topic)) {
         // If the photo fails to load, the choices must stay disabled until the retry succeeds.
@@ -156,6 +193,12 @@ test("imports and exports a regional package and checks each quiz mode", async (
         await expect(page.locator(".choice").first()).toBeEnabled();
         if (topic === "photo")
           await expect(page.locator(".mapHost")).toHaveCount(0);
+        if (region === "faroe") {
+          expect(
+            new Set(await page.locator(".choice").allTextContents()).size,
+          ).toBe(4);
+          expect(q.package?.image).toMatch(/^sight-.+\.jpg$/);
+        }
       }
       const doc = await (
         await request.get(

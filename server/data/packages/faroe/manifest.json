@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "id": "faroe",
+  "title": "Färöer-Inseln",
+  "layers": [
+    {
+      "id": "island",
+      "label": "Inseln",
+      "kind": "area",
+      "items": [
+        {
+          "id": "island-streymoy",
+          "name": "Streymoy",
+          "description": "Auf der größten Insel liegt die Hauptstadt Tórshavn.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Streymoy"
+        },
+        {
+          "id": "island-eysturoy",
+          "name": "Eysturoy",
+          "description": "Hier liegt der Slættaratindur, der höchste Berg der Färöer.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Eysturoy"
+        },
+        {
+          "id": "island-suduroy",
+          "name": "Suðuroy",
+          "description": "Die südlichste der 18 Hauptinseln.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Su%C3%B0uroy"
+        },
+        {
+          "id": "island-vagar",
+          "name": "Vágar",
+          "description": "Auf Vágar liegen der Flughafen und der See Sørvágsvatn.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/V%C3%A1gar"
+        },
+        {
+          "id": "island-sandoy",
+          "name": "Sandoy",
+          "description": "Die Insel liegt südlich von Streymoy und ist für ihre Sandstrände bekannt.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Sandoy"
+        },
+        {
+          "id": "island-bordoy",
+          "name": "Borðoy",
+          "description": "Auf Borðoy liegt die Hafenstadt Klaksvík.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Bor%C3%B0oy"
+        },
+        {
+          "id": "island-vidoy",
+          "name": "Viðoy",
+          "description": "Die nördlichste Insel der Färöer.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Vi%C3%B0oy"
+        },
+        {
+          "id": "island-kunoy",
+          "name": "Kunoy",
+          "description": "Kunoy liegt zwischen Kalsoy und Borðoy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kunoy"
+        },
+        {
+          "id": "island-kalsoy",
+          "name": "Kalsoy",
+          "description": "Am Nordende der langgestreckten Insel steht der Leuchtturm Kallur.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kalsoy"
+        },
+        {
+          "id": "island-svinoy",
+          "name": "Svínoy",
+          "description": "Die Insel liegt zwischen Borðoy und Fugloy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Sv%C3%ADnoy"
+        },
+        {
+          "id": "island-fugloy",
+          "name": "Fugloy",
+          "description": "Die östlichste Insel der Färöer.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Fugloy"
+        },
+        {
+          "id": "island-nolsoy",
+          "name": "Nólsoy",
+          "description": "Die Insel liegt gegenüber der Hauptstadt Tórshavn.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/N%C3%B3lsoy"
+        },
+        {
+          "id": "island-mykines",
+          "name": "Mykines",
+          "description": "Die westlichste der 18 Hauptinseln ist für ihre Papageitaucher bekannt.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Mykines"
+        },
+        {
+          "id": "island-skuvoy",
+          "name": "Skúvoy",
+          "description": "Die Insel südwestlich von Sandoy ist nach der Großen Raubmöwe benannt.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Sk%C3%BAvoy"
+        },
+        {
+          "id": "island-hestur",
+          "name": "Hestur",
+          "description": "Die langgestreckte Insel liegt vor der Westküste von Streymoy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Hestur"
+        },
+        {
+          "id": "island-stora-dimun",
+          "name": "Stóra Dímun",
+          "description": "Die größere der beiden Dímun-Inseln liegt zwischen Skúvoy und Suðuroy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/St%C3%B3ra_D%C3%ADmun"
+        },
+        {
+          "id": "island-koltur",
+          "name": "Koltur",
+          "description": "Koltur liegt nordwestlich von Hestur.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Koltur"
+        },
+        {
+          "id": "island-litla-dimun",
+          "name": "Lítla Dímun",
+          "description": "Die kleinste der 18 Hauptinseln liegt vor der Nordostküste von Suðuroy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/L%C3%ADtla_D%C3%ADmun"
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "label": "Orte",
+      "kind": "point",
+      "items": [
+        {
+          "id": "place-torshavn",
+          "name": "Tórshavn",
+          "description": "Die Hauptstadt der Färöer liegt an der Ostküste von Streymoy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/T%C3%B3rshavn"
+        },
+        {
+          "id": "place-klaksvik",
+          "name": "Klaksvík",
+          "description": "Die Hafenstadt liegt auf Borðoy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Klaksv%C3%ADk"
+        },
+        {
+          "id": "place-runavik",
+          "name": "Runavík",
+          "description": "Der Hafenort liegt am Ostufer des Skálafjørður auf Eysturoy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Runav%C3%ADk"
+        },
+        {
+          "id": "place-fuglafjordur",
+          "name": "Fuglafjørður",
+          "description": "Der Ort liegt an einer Bucht im Osten von Eysturoy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Fuglafj%C3%B8r%C3%B0ur"
+        },
+        {
+          "id": "place-vestmanna",
+          "name": "Vestmanna",
+          "description": "Der Ort an der Westküste von Streymoy ist Ausgangspunkt für Bootsfahrten zu den Vogelklippen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Vestmanna"
+        },
+        {
+          "id": "place-sorvagur",
+          "name": "Sørvágur",
+          "description": "Der Ort liegt am Ende des Sørvágsfjørður auf Vágar.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/S%C3%B8rv%C3%A1gur"
+        },
+        {
+          "id": "place-midvagur",
+          "name": "Miðvágur",
+          "description": "Der Ort liegt an der Südküste von Vágar, östlich des Sørvágsvatn.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Mi%C3%B0v%C3%A1gur"
+        },
+        {
+          "id": "place-sandur",
+          "name": "Sandur",
+          "description": "Der Ort auf Sandoy liegt an der Bucht Sandsvágur.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Sandur_%28F%C3%A4r%C3%B6er%29"
+        },
+        {
+          "id": "place-tvoroyri",
+          "name": "Tvøroyri",
+          "description": "Der Hafenort liegt am Trongisvágsfjørður auf Suðuroy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Tv%C3%B8royri"
+        },
+        {
+          "id": "place-vagur",
+          "name": "Vágur",
+          "description": "Der Ort liegt am Vágsfjørður im Süden von Suðuroy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/V%C3%A1gur"
+        },
+        {
+          "id": "place-vidareidi",
+          "name": "Viðareiði",
+          "description": "Der nördlichste Ort der Färöer liegt auf Viðoy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Vi%C3%B0arei%C3%B0i"
+        },
+        {
+          "id": "place-gjogv",
+          "name": "Gjógv",
+          "description": "Der Ort auf Eysturoy ist nach der Schlucht benannt, die als Naturhafen dient.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Gj%C3%B3gv"
+        },
+        {
+          "id": "place-kirkjubour",
+          "name": "Kirkjubøur",
+          "description": "Der Ort auf Streymoy war im Mittelalter Bischofssitz.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kirkjub%C3%B8ur"
+        }
+      ]
+    },
+    {
+      "id": "sight",
+      "label": "Sehenswürdigkeiten",
+      "kind": "point",
+      "items": [
+        {
+          "id": "sight-tinganes",
+          "name": "Tinganes",
+          "description": "Auf der Halbinsel in Tórshavn stehen die roten Regierungsgebäude.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Tinganes",
+          "image": "sight-tinganes.jpg"
+        },
+        {
+          "id": "sight-magnus",
+          "name": "Magnus-Kathedrale",
+          "description": "Die Ruine der mittelalterlichen Kathedrale steht in Kirkjubøur.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Magnus-Kathedrale",
+          "image": "sight-magnus.jpg"
+        },
+        {
+          "id": "sight-kallur",
+          "name": "Leuchtturm Kallur",
+          "description": "Der Leuchtturm steht an der Nordspitze von Kalsoy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kalsoy",
+          "image": "sight-kallur.jpg"
+        },
+        {
+          "id": "sight-mulafossur",
+          "name": "Múlafossur",
+          "description": "Der Wasserfall bei Gásadalur auf Vágar stürzt direkt ins Meer.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/M%C3%BAlafossur",
+          "image": "sight-mulafossur.jpg"
+        },
+        {
+          "id": "sight-fossa",
+          "name": "Fossá bei Haldórsvík",
+          "description": "Der Wasserfall fällt in zwei Stufen über die Ostküste von Streymoy.",
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Foss%C3%A1",
+          "image": "sight-fossa.jpg"
+        },
+        {
+          "id": "sight-sorvagsvatn",
+          "name": "Sørvágsvatn",
+          "description": "Der größte See der Färöer liegt auf Vágar und heißt auch Leitisvatn.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/S%C3%B8rv%C3%A1gsvatn",
+          "image": "sight-sorvagsvatn.jpg"
+        },
+        {
+          "id": "sight-slaettaratindur",
+          "name": "Slættaratindur",
+          "description": "Der höchste Berg der Färöer liegt im Norden von Eysturoy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Sl%C3%A6ttaratindur",
+          "image": "sight-slaettaratindur.jpg"
+        },
+        {
+          "id": "sight-beinisvord",
+          "name": "Beinisvørð",
+          "description": "Das Steilkliff erhebt sich an der Südwestküste von Suðuroy.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Beinisv%C3%B8r%C3%B0",
+          "image": "sight-beinisvord.jpg"
+        },
+        {
+          "id": "sight-enniberg",
+          "name": "Kap Enniberg",
+          "description": "Die 754 Meter hohe Klippe auf Viðoy markiert den nördlichsten Punkt der Färöer.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kap_Enniberg",
+          "image": "sight-enniberg.jpg"
+        }
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "island",
+      "label": "Inseln",
+      "layer": "island",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "place",
+      "label": "Orte",
+      "layer": "place",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "sight",
+      "label": "Sehenswürdigkeiten",
+      "layer": "sight",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "photo",
+      "label": "Bilderquiz",
+      "layer": "sight",
+      "format": "photo",
+      "prompt": "Welche Sehenswürdigkeit ist das?"
+    },
+    {
+      "id": "mix",
+      "label": "Färöer-Mix",
+      "format": "mixed",
+      "members": [
+        "island",
+        "place",
+        "sight"
+      ]
+    }
+  ],
+  "credits": "Data from the Faroese Environment Agency, Umhvørvisstovan:\nOyggjar, Webservice, abgerufen am 17. Dezember 2026.\nhttps://gis.us.fo/arcgis/rest/services/oyggjar/us_oyggjar/MapServer/0\nhttps://www.foroyakort.fo/um-foeroyakort/terms-and-conditions-in-english\n\nInseln: https://de.wikipedia.org/wiki/Liste_der_f%C3%A4r%C3%B6ischen_Inseln_und_Holme\nOrte und Sehenswürdigkeiten: https://visitfaroeislands.com/en/plan-your-stay/get-ready-for-your-trip/maps-of-the-faroe-islands\n\nFotos: Wikimedia Commons. JPEGs wurden für das Paket verkleinert bzw. neu komprimiert.\n\nTinganes – Stig Nygaard · CC BY 2.0\nhttps://commons.wikimedia.org/wiki/File:Tinganes%2C_T%C3%B3rshavn_%283014960405%29.jpg\nhttps://creativecommons.org/licenses/by/2.0/\n\nMagnus-Kathedrale – Ekrem Canli · CC BY-SA 4.0\nhttps://commons.wikimedia.org/wiki/File:Magnus_Cathedral_1_2022.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/\n\nLeuchtturm Kallur – Ekrem Canli · CC BY-SA 4.0\nhttps://commons.wikimedia.org/wiki/File:Kallur_kalsoy_2.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/\n\nMúlafossur – Ekrem Canli · CC BY-SA 4.0\nhttps://commons.wikimedia.org/wiki/File:M%C3%BAlafossur2.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/\n\nFossá bei Haldórsvík – Ekrem Canli · CC BY-SA 4.0\nhttps://commons.wikimedia.org/wiki/File:Foss%C3%A1_waterfall_2022.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/\n\nSørvágsvatn – Ekrem Canli · CC BY-SA 4.0\nhttps://commons.wikimedia.org/wiki/File:S%C3%B8rv%C3%A1gsvatn_from_Tr%C3%A6lan%C3%ADpa.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/\n\nSlættaratindur – Mulder1982 · Public Domain\nhttps://commons.wikimedia.org/wiki/File:Mynd_Slattarafunning.JPG\n\nBeinisvørð – Erik Christensen · CC BY-SA 3.0\nhttps://commons.wikimedia.org/wiki/File:Beinisvord_from_the_sea.jpg\nhttps://creativecommons.org/licenses/by-sa/3.0/\n\nKap Enniberg – Erik Christensen · CC BY-SA 3.0\nhttps://commons.wikimedia.org/wiki/File:Cape_Enniberg%2C_Faroe_Islands.JPG\nhttps://creativecommons.org/licenses/by-sa/3.0/"
+}

@@ -18,3 +18,5 @@ Die PWA-Buildgenerierung, der Service Worker und zugehörige Cache-Tests wurden 
 [UsaQuiz](https://github.com/RubikNube/UsaQuiz) und [BayernQuiz](https://github.com/RubikNube/BayernQuiz) liefern die regionalen Kartengeometrien, Fragen, Fakten und Bilder. Das Konvertierungsskript übernimmt aus den Karten nur die Pfade und Punktpositionen. Es wandelt die US-Flaggen in PNG-Dateien um.
 
 Das Feld `credits` enthält die Quellen, Lizenzen und Bildnachweise der Ausgangsprojekte. Du findest diese Angaben unter **Lernen → Quellen und Bildnachweise**.
+
+**Färöer-Inseln** verwendet die Inselumrisse aus dem Datensatz **Oyggjar**. Data from the Faroese Environment Agency, Umhvørvisstovan. Der Datensatz wurde am 17. Dezember 2026 über den Webservice abgerufen. Die einzelnen Wikimedia-Commons-Fotos sind mit Urheber und Lizenz im Paket nachgewiesen. [Oyggjar-Webservice](https://gis.us.fo/arcgis/rest/services/oyggjar/us_oyggjar/MapServer/0) · [Nutzungsbedingungen](https://www.foroyakort.fo/um-foeroyakort/terms-and-conditions-in-english)

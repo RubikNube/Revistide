@@ -10,9 +10,10 @@ use std::{
     sync::LazyLock,
 };
 
-pub const ORIGINALS: [(&str, &[u8]); 2] = [
+pub const ORIGINALS: [(&str, &[u8]); 3] = [
     ("pack-usa", include_bytes!("../data/packages/usa.zip")),
     ("pack-bayern", include_bytes!("../data/packages/bayern.zip")),
+    ("pack-faroe", include_bytes!("../data/packages/faroe.zip")),
 ];
 pub struct Package {
     pub document: Value,
@@ -481,6 +482,35 @@ pub fn original(id: &str) -> Option<&'static Package> {
 fn builtins() {
     assert_eq!(BUILTINS[0].tasks.len(), 242);
     assert_eq!(BUILTINS[1].tasks.len(), 166);
+}
+
+#[test]
+fn faroe_has_all_map_layers_and_photo_targets() {
+    let package = original("pack-faroe").unwrap();
+    assert_eq!(package.catalog["title"], "Färöer-Inseln");
+    let layers = package.document["layers"].as_array().unwrap();
+    for (layer, (id, count)) in layers
+        .iter()
+        .zip([("island", 18), ("place", 13), ("sight", 9)])
+    {
+        assert_eq!(layer["id"], id);
+        let items = layer["items"].as_array().unwrap();
+        assert_eq!(items.len(), count);
+        for item in items {
+            if id == "island" {
+                assert!(text(&item["shape"], "d").ends_with('Z'));
+            } else {
+                assert!(item["shape"]["x"].is_number());
+                assert!(item["shape"]["y"].is_number());
+            }
+            if id == "sight" {
+                assert!(text(item, "image").ends_with(".jpg"));
+            }
+        }
+    }
+    assert_eq!(layers.len(), 3);
+    assert_eq!(package.document["modes"].as_array().unwrap().len(), 5);
+    assert_eq!(package.tasks.len(), 49);
 }
 
 #[test]
