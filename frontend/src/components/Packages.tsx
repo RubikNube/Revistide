@@ -34,6 +34,7 @@ type Pack = {
   layers: Layer[];
   modes: { layer?: string; format: string; label: string }[];
   credits?: string;
+  map_credit?: string;
 };
 function path(p: PackageRef) {
   return "/packages/" + p.id + "/" + p.version;
@@ -259,6 +260,7 @@ function RegionalMap({
           })}
         </svg>
       </div>
+      {doc.map_credit && <small className="map-credit">{doc.map_credit}</small>}
     </section>
   );
 }

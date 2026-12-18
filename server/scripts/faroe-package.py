@@ -1,4 +1,4 @@
-"""Rebuild the bundled Färöer quiz from its editable map and manifest."""
+"""Rebuild a bundled regional quiz from its editable map and manifest."""
 
 import argparse
 import json
@@ -8,12 +8,13 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--photos", type=Path, help="directory with prepared quiz JPEGs")
+    parser.add_argument("region", nargs="?", choices=("faroe", "mv"), default="faroe")
+    parser.add_argument("--photos", type=Path, help="directory with all prepared package images")
     args = parser.parse_args()
 
     packages = Path(__file__).resolve().parents[1] / "data" / "packages"
-    source = packages / "faroe"
-    archive = packages / "faroe.zip"
+    source = packages / args.region
+    archive = source.with_suffix(".zip")
     files = {name: (source / name).read_bytes() for name in ("manifest.json", "map.svg")}
     manifest = json.loads(files["manifest.json"])
     photos = {

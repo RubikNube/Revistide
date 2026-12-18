@@ -10,9 +10,10 @@ use std::{
     sync::LazyLock,
 };
 
-pub const ORIGINALS: [(&str, &[u8]); 3] = [
+pub const ORIGINALS: [(&str, &[u8]); 4] = [
     ("pack-usa", include_bytes!("../data/packages/usa.zip")),
     ("pack-bayern", include_bytes!("../data/packages/bayern.zip")),
+    ("pack-mv", include_bytes!("../data/packages/mv.zip")),
     ("pack-faroe", include_bytes!("../data/packages/faroe.zip")),
 ];
 pub struct Package {
@@ -220,7 +221,8 @@ pub fn parse(bytes: &[u8], id: &str, builtin: bool) -> Result<Package> {
     ensure!(
         images.len() == files.len()
             && shapes.is_empty()
-            && (doc["credits"].is_null() || doc["credits"].is_string()),
+            && (doc["credits"].is_null() || doc["credits"].is_string())
+            && (doc["map_credit"].is_null() || field(&doc, "map_credit").is_ok()),
         "Ungültige Karte oder Quellen"
     );
     let mut modes = HashSet::new();
@@ -511,6 +513,26 @@ fn faroe_has_all_map_layers_and_photo_targets() {
     assert_eq!(layers.len(), 3);
     assert_eq!(package.document["modes"].as_array().unwrap().len(), 5);
     assert_eq!(package.tasks.len(), 49);
+}
+
+#[test]
+fn mv_has_complete_learning_and_quiz_content() {
+    let package = original("pack-mv").unwrap();
+    assert_eq!(package.catalog["title"], "Mecklenburg-Vorpommern");
+    assert_eq!(package.tasks.len(), 141);
+    let credits = text(&package.document, "credits");
+    for layer in package.document["layers"].as_array().unwrap() {
+        for item in layer["items"].as_array().unwrap() {
+            assert!(!text(item, "description").is_empty());
+            assert!(text(item, "wikipedia_url").starts_with("https://de.wikipedia.org/wiki/"));
+            if layer["id"] == "map" {
+                assert!(!text(item, "answer").is_empty());
+            }
+            let extension = if layer["id"] == "city" { "png" } else { "jpg" };
+            assert_eq!(item["image"], format!("{}.{extension}", text(item, "id")));
+            assert!(credits.contains(text(item, "name")));
+        }
+    }
 }
 
 #[test]

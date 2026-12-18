@@ -507,6 +507,12 @@ main {
   border-bottom: 1px solid var(--border);
   padding-bottom: 22px;
 }
+.map-credit {
+  display: block;
+  padding: 6px 12px;
+  background: var(--map-toolbar);
+  overflow-wrap: anywhere;
+}
 .map-shell {
   background: var(--map-water);
   border: 1px solid var(--map-border);

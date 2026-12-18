@@ -1,0 +1,937 @@
+{
+  "schema_version": 1,
+  "id": "mv",
+  "title": "Mecklenburg-Vorpommern",
+  "layers": [
+    {
+      "id": "map",
+      "label": "Landkreise und kreisfreie Städte",
+      "kind": "area",
+      "items": [
+        {
+          "id": "map-schwerin",
+          "name": "Schwerin",
+          "description": "Die kreisfreie Landeshauptstadt liegt am Schweriner See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schwerin",
+          "answer": "Schwerin",
+          "image": "map-schwerin.jpg"
+        },
+        {
+          "id": "map-landkreis-mecklenburgische-seenplatte",
+          "name": "Landkreis Mecklenburgische Seenplatte",
+          "description": "Die Müritz liegt im flächengrößten Landkreis Deutschlands.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Landkreis_Mecklenburgische_Seenplatte",
+          "answer": "Neubrandenburg",
+          "image": "map-landkreis-mecklenburgische-seenplatte.jpg"
+        },
+        {
+          "id": "map-landkreis-ludwigslust-parchim",
+          "name": "Landkreis Ludwigslust-Parchim",
+          "description": "Der südwestliche Landkreis reicht bis zur Elbe.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Landkreis_Ludwigslust-Parchim",
+          "answer": "Parchim",
+          "image": "map-landkreis-ludwigslust-parchim.jpg"
+        },
+        {
+          "id": "map-landkreis-rostock",
+          "name": "Landkreis Rostock",
+          "description": "Der Landkreis umschließt die kreisfreie Stadt Rostock.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Landkreis_Rostock",
+          "answer": "Güstrow",
+          "image": "map-landkreis-rostock.jpg"
+        },
+        {
+          "id": "map-landkreis-vorpommern-greifswald",
+          "name": "Landkreis Vorpommern-Greifswald",
+          "description": "Zum Landkreis an der polnischen Grenze gehört der deutsche Teil Usedoms.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Landkreis_Vorpommern-Greifswald",
+          "answer": "Greifswald",
+          "image": "map-landkreis-vorpommern-greifswald.jpg"
+        },
+        {
+          "id": "map-landkreis-nordwestmecklenburg",
+          "name": "Landkreis Nordwestmecklenburg",
+          "description": "Der Landkreis an der Wismarbucht grenzt an Schleswig-Holstein.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Landkreis_Nordwestmecklenburg",
+          "answer": "Wismar",
+          "image": "map-landkreis-nordwestmecklenburg.jpg"
+        },
+        {
+          "id": "map-landkreis-vorpommern-ruegen",
+          "name": "Landkreis Vorpommern-Rügen",
+          "description": "Zum Landkreis zählen Rügen, Hiddensee und die Halbinsel Fischland-Darß-Zingst.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Landkreis_Vorpommern-R%C3%BCgen",
+          "answer": "Stralsund",
+          "image": "map-landkreis-vorpommern-ruegen.jpg"
+        },
+        {
+          "id": "map-rostock",
+          "name": "Rostock",
+          "description": "Die kreisfreie Hansestadt liegt an der Mündung der Warnow.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Rostock",
+          "answer": "Rostock",
+          "image": "map-rostock.jpg"
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "label": "Städte",
+      "kind": "point",
+      "items": [
+        {
+          "id": "city-rostock",
+          "name": "Rostock",
+          "description": "In der Hansestadt wurde 1419 eine Universität gegründet.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Rostock",
+          "image": "city-rostock.png"
+        },
+        {
+          "id": "city-schwerin",
+          "name": "Schwerin",
+          "description": "Der Landtag tagt im Schweriner Schloss.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schwerin",
+          "image": "city-schwerin.png"
+        },
+        {
+          "id": "city-neubrandenburg",
+          "name": "Neubrandenburg",
+          "description": "Vier mittelalterliche Stadttore prägen die Stadt am Tollensesee.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Neubrandenburg",
+          "image": "city-neubrandenburg.png"
+        },
+        {
+          "id": "city-stralsund",
+          "name": "Stralsund",
+          "description": "Der Strelasund trennt die Hansestadt von Rügen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Stralsund",
+          "image": "city-stralsund.png"
+        },
+        {
+          "id": "city-greifswald",
+          "name": "Greifswald",
+          "description": "Die Universitätsstadt liegt am Ryck.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Greifswald",
+          "image": "city-greifswald.png"
+        },
+        {
+          "id": "city-wismar",
+          "name": "Wismar",
+          "description": "Die Altstadt gehört zusammen mit der von Stralsund zum UNESCO-Welterbe.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Wismar",
+          "image": "city-wismar.png"
+        },
+        {
+          "id": "city-guestrow",
+          "name": "Güstrow",
+          "description": "Die Barlachstadt liegt an der Nebel.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/G%C3%BCstrow",
+          "image": "city-guestrow.png"
+        },
+        {
+          "id": "city-neustrelitz",
+          "name": "Neustrelitz",
+          "description": "Die frühere Residenzstadt liegt am Zierker See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Neustrelitz",
+          "image": "city-neustrelitz.png"
+        },
+        {
+          "id": "city-waren-mueritz",
+          "name": "Waren (Müritz)",
+          "description": "Der Stadthafen liegt am Nordufer der Müritz.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Waren_(M%C3%BCritz)",
+          "image": "city-waren-mueritz.png"
+        },
+        {
+          "id": "city-parchim",
+          "name": "Parchim",
+          "description": "Die Elde durchquert die Altstadt.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Parchim",
+          "image": "city-parchim.png"
+        },
+        {
+          "id": "city-ludwigslust",
+          "name": "Ludwigslust",
+          "description": "Die Stadt entwickelte sich um eine herzogliche Residenz.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ludwigslust",
+          "image": "city-ludwigslust.png"
+        },
+        {
+          "id": "city-ribnitz-damgarten",
+          "name": "Ribnitz-Damgarten",
+          "description": "Die Recknitz trennt die beiden Stadtteile am Bodden.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ribnitz-Damgarten",
+          "image": "city-ribnitz-damgarten.png"
+        },
+        {
+          "id": "city-demmin",
+          "name": "Demmin",
+          "description": "Hier treffen Peene, Tollense und Trebel zusammen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Demmin",
+          "image": "city-demmin.png"
+        },
+        {
+          "id": "city-anklam",
+          "name": "Anklam",
+          "description": "Die Geburtsstadt Otto Lilienthals liegt an der Peene.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Anklam",
+          "image": "city-anklam.png"
+        },
+        {
+          "id": "city-pasewalk",
+          "name": "Pasewalk",
+          "description": "Die Uecker durchfließt die Stadt im Südosten des Landes.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Pasewalk",
+          "image": "city-pasewalk.png"
+        },
+        {
+          "id": "city-ueckermuende",
+          "name": "Ueckermünde",
+          "description": "Der Hafen liegt am Stettiner Haff.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ueckerm%C3%BCnde",
+          "image": "city-ueckermuende.png"
+        },
+        {
+          "id": "city-wolgast",
+          "name": "Wolgast",
+          "description": "Eine Klappbrücke verbindet die Stadt mit Usedom.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Wolgast",
+          "image": "city-wolgast.png"
+        },
+        {
+          "id": "city-bergen-auf-ruegen",
+          "name": "Bergen auf Rügen",
+          "description": "Östlich der Stadt erhebt sich der Rugard.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Bergen_auf_R%C3%BCgen",
+          "image": "city-bergen-auf-ruegen.png"
+        },
+        {
+          "id": "city-sassnitz",
+          "name": "Sassnitz",
+          "description": "Die Hafenstadt liegt auf der Halbinsel Jasmund.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Sassnitz",
+          "image": "city-sassnitz.png"
+        },
+        {
+          "id": "city-bad-doberan",
+          "name": "Bad Doberan",
+          "description": "Die Schmalspurbahn Molli fährt von hier nach Kühlungsborn.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Bad_Doberan",
+          "image": "city-bad-doberan.png"
+        },
+        {
+          "id": "city-crivitz",
+          "name": "Crivitz",
+          "description": "Die Kleinstadt liegt östlich von Schwerin am Crivitzer See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Crivitz",
+          "image": "city-crivitz.png"
+        },
+        {
+          "id": "city-boizenburg-elbe",
+          "name": "Boizenburg/Elbe",
+          "description": "Die Stadt liegt an der Boize nahe der Elbe.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Boizenburg%2FElbe",
+          "image": "city-boizenburg-elbe.png"
+        },
+        {
+          "id": "city-hagenow",
+          "name": "Hagenow",
+          "description": "Die Stadt liegt am Rand der Griesen Gegend.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Hagenow",
+          "image": "city-hagenow.png"
+        },
+        {
+          "id": "city-plau-am-see",
+          "name": "Plau am See",
+          "description": "Die Elde verlässt hier den Plauer See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Plau_am_See",
+          "image": "city-plau-am-see.png"
+        },
+        {
+          "id": "city-malchin",
+          "name": "Malchin",
+          "description": "Die Stadt liegt zwischen Malchiner und Kummerower See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Malchin",
+          "image": "city-malchin.png"
+        }
+      ]
+    },
+    {
+      "id": "island",
+      "label": "Inseln",
+      "kind": "area",
+      "items": [
+        {
+          "id": "island-ruegen",
+          "name": "Rügen",
+          "description": "Deutschlands größte Insel liegt gegenüber von Stralsund.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/R%C3%BCgen",
+          "image": "island-ruegen.jpg"
+        },
+        {
+          "id": "island-usedom",
+          "name": "Usedom",
+          "description": "Der östliche Teil der Insel gehört zu Polen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Usedom",
+          "image": "island-usedom.jpg"
+        },
+        {
+          "id": "island-poel",
+          "name": "Poel",
+          "description": "Die Insel liegt in der Wismarbucht.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Poel",
+          "image": "island-poel.jpg"
+        },
+        {
+          "id": "island-ummanz",
+          "name": "Ummanz",
+          "description": "Eine Brücke verbindet die Insel mit Westrügen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ummanz",
+          "image": "island-ummanz.jpg"
+        },
+        {
+          "id": "island-hiddensee",
+          "name": "Hiddensee",
+          "description": "Die lange, schmale Insel liegt westlich von Rügen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Hiddensee",
+          "image": "island-hiddensee.jpg"
+        },
+        {
+          "id": "island-bock",
+          "name": "Bock",
+          "description": "Die flache Insel liegt östlich der Halbinsel Zingst.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Bock_(Insel)",
+          "image": "island-bock.jpg"
+        },
+        {
+          "id": "island-kirr",
+          "name": "Kirr",
+          "description": "Salzwiesen prägen die Insel südlich von Zingst.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kirr",
+          "image": "island-kirr.jpg"
+        },
+        {
+          "id": "island-vilm",
+          "name": "Vilm",
+          "description": "Die Insel vor Lauterbach liegt im Greifswalder Bodden.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Vilm",
+          "image": "island-vilm.jpg"
+        },
+        {
+          "id": "island-greifswalder-oie",
+          "name": "Greifswalder Oie",
+          "description": "Die kleine Ostseeinsel trägt einen Leuchtturm.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Greifswalder_Oie",
+          "image": "island-greifswalder-oie.jpg"
+        },
+        {
+          "id": "island-ruden",
+          "name": "Ruden",
+          "description": "Die Insel liegt vor der Mündung des Peenestroms.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ruden_(Insel)",
+          "image": "island-ruden.jpg"
+        }
+      ]
+    },
+    {
+      "id": "lake",
+      "label": "Seen",
+      "kind": "area",
+      "items": [
+        {
+          "id": "lake-mueritz",
+          "name": "Müritz",
+          "description": "Der größte vollständig in Deutschland gelegene See liegt südlich von Waren.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/M%C3%BCritz",
+          "image": "lake-mueritz.jpg"
+        },
+        {
+          "id": "lake-schweriner-see",
+          "name": "Schweriner See",
+          "description": "Der Paulsdamm trennt Innen- und Außensee.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schweriner_See",
+          "image": "lake-schweriner-see.jpg"
+        },
+        {
+          "id": "lake-plauer-see",
+          "name": "Plauer See",
+          "description": "Am Westufer liegt Plau am See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Plauer_See_(Mecklenburg)",
+          "image": "lake-plauer-see.jpg"
+        },
+        {
+          "id": "lake-kummerower-see",
+          "name": "Kummerower See",
+          "description": "Die Peene verlässt den See bei Verchen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kummerower_See",
+          "image": "lake-kummerower-see.jpg"
+        },
+        {
+          "id": "lake-koelpinsee",
+          "name": "Kölpinsee",
+          "description": "Der See liegt zwischen Müritz und Fleesensee.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/K%C3%B6lpinsee_(Mecklenburg)",
+          "image": "lake-koelpinsee.jpg"
+        },
+        {
+          "id": "lake-tollensesee",
+          "name": "Tollensesee",
+          "description": "Neubrandenburg liegt am Nordende des lang gestreckten Sees.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Tollensesee",
+          "image": "lake-tollensesee.jpg"
+        },
+        {
+          "id": "lake-schaalsee",
+          "name": "Schaalsee",
+          "description": "Durch den See verläuft die Grenze zu Schleswig-Holstein.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schaalsee",
+          "image": "lake-schaalsee.jpg"
+        },
+        {
+          "id": "lake-krakower-see",
+          "name": "Krakower See",
+          "description": "Der Obersee im Süden steht unter Naturschutz.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Krakower_See",
+          "image": "lake-krakower-see.jpg"
+        },
+        {
+          "id": "lake-malchiner-see",
+          "name": "Malchiner See",
+          "description": "Am Ostufer liegt das Dorf Basedow.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Malchiner_See",
+          "image": "lake-malchiner-see.jpg"
+        },
+        {
+          "id": "lake-fleesensee",
+          "name": "Fleesensee",
+          "description": "Das Westufer grenzt an Malchow.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Fleesensee",
+          "image": "lake-fleesensee.jpg"
+        },
+        {
+          "id": "lake-goldberger-see",
+          "name": "Goldberger See",
+          "description": "Der See liegt nordöstlich von Goldberg.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Goldberger_See",
+          "image": "lake-goldberger-see.jpg"
+        },
+        {
+          "id": "lake-drewitzer-see",
+          "name": "Drewitzer See",
+          "description": "Der Waldsee liegt nördlich von Alt Schwerin.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Drewitzer_See_(Mecklenburg)",
+          "image": "lake-drewitzer-see.jpg"
+        },
+        {
+          "id": "lake-galenbecker-see",
+          "name": "Galenbecker See",
+          "description": "Der flache See liegt am Rand der Friedländer Großen Wiese.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Galenbecker_See",
+          "image": "lake-galenbecker-see.jpg"
+        },
+        {
+          "id": "lake-gothensee",
+          "name": "Gothensee",
+          "description": "Der See liegt im Hinterland der Kaiserbäder auf Usedom.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Gothensee",
+          "image": "lake-gothensee.jpg"
+        },
+        {
+          "id": "lake-schmollensee",
+          "name": "Schmollensee",
+          "description": "Der See liegt südlich von Bansin auf Usedom.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schmollensee",
+          "image": "lake-schmollensee.jpg"
+        },
+        {
+          "id": "lake-woblitzsee",
+          "name": "Woblitzsee",
+          "description": "Am Westufer liegt Wesenberg.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Woblitzsee",
+          "image": "lake-woblitzsee.jpg"
+        },
+        {
+          "id": "lake-carwitzer-see",
+          "name": "Carwitzer See",
+          "description": "Der See gehört zur Feldberger Seenlandschaft.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Carwitzer_See",
+          "image": "lake-carwitzer-see.jpg"
+        },
+        {
+          "id": "lake-inselsee",
+          "name": "Inselsee",
+          "description": "Der See liegt am südlichen Stadtrand von Güstrow.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Inselsee_(G%C3%BCstrow)",
+          "image": "lake-inselsee.jpg"
+        },
+        {
+          "id": "lake-zierker-see",
+          "name": "Zierker See",
+          "description": "Der Stadthafen von Neustrelitz liegt am Ostufer.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Zierker_See",
+          "image": "lake-zierker-see.jpg"
+        },
+        {
+          "id": "lake-borgwallsee",
+          "name": "Borgwallsee",
+          "description": "Der See liegt südwestlich von Stralsund.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Borgwallsee",
+          "image": "lake-borgwallsee.jpg"
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "label": "Flüsse",
+      "kind": "line",
+      "items": [
+        {
+          "id": "river-warnow",
+          "name": "Warnow",
+          "description": "Bei Warnemünde mündet der Fluss in die Ostsee.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Warnow_(Fluss)",
+          "image": "river-warnow.jpg"
+        },
+        {
+          "id": "river-peene",
+          "name": "Peene",
+          "description": "Die Peene fließt über Demmin und Anklam zum Peenestrom.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Peene",
+          "image": "river-peene.jpg"
+        },
+        {
+          "id": "river-mueritz-elde-wasserstrasse",
+          "name": "Müritz-Elde-Wasserstraße",
+          "description": "Die Wasserstraße verbindet die Seenplatte mit der Elbe.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/M%C3%BCritz-Elde-Wasserstra%C3%9Fe",
+          "image": "river-mueritz-elde-wasserstrasse.jpg"
+        },
+        {
+          "id": "river-tollense",
+          "name": "Tollense",
+          "description": "Sie fließt vom Tollensesee nach Demmin.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Tollense",
+          "image": "river-tollense.jpg"
+        },
+        {
+          "id": "river-recknitz",
+          "name": "Recknitz",
+          "description": "Der Fluss mündet in den Saaler Bodden.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Recknitz",
+          "image": "river-recknitz.jpg"
+        },
+        {
+          "id": "river-trebel",
+          "name": "Trebel",
+          "description": "Sie mündet bei Demmin in die Peene.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Trebel",
+          "image": "river-trebel.jpg"
+        },
+        {
+          "id": "river-uecker",
+          "name": "Uecker",
+          "description": "Sie mündet bei Ueckermünde ins Stettiner Haff.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Uecker",
+          "image": "river-uecker.jpg"
+        },
+        {
+          "id": "river-elbe",
+          "name": "Elbe",
+          "description": "Der Fluss bildet einen Abschnitt der südwestlichen Landesgrenze.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Elbe",
+          "image": "river-elbe.jpg"
+        },
+        {
+          "id": "river-sude",
+          "name": "Sude",
+          "description": "Sie fließt im Südwesten des Landes zur Elbe.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Sude_(Fluss)",
+          "image": "river-sude.jpg"
+        },
+        {
+          "id": "river-schaale",
+          "name": "Schaale",
+          "description": "Sie entwässert den Schaalsee in Richtung Sude.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schaale",
+          "image": "river-schaale.jpg"
+        },
+        {
+          "id": "river-stepenitz",
+          "name": "Stepenitz",
+          "description": "Sie mündet bei Dassow in den Dassower See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Stepenitz_(Trave)",
+          "image": "river-stepenitz.jpg"
+        },
+        {
+          "id": "river-mildenitz",
+          "name": "Mildenitz",
+          "description": "Sie durchfließt den Goldberger See und mündet in die Warnow.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Mildenitz_(Fluss)",
+          "image": "river-mildenitz.jpg"
+        },
+        {
+          "id": "river-nebel",
+          "name": "Nebel",
+          "description": "Die Nebel durchfließt Güstrow und mündet bei Bützow in die Warnow.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Nebel_(Fluss)",
+          "image": "river-nebel.jpg"
+        },
+        {
+          "id": "river-barthe",
+          "name": "Barthe",
+          "description": "Sie mündet bei Barth in den Barther Bodden.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Barthe_(Fluss)",
+          "image": "river-barthe.jpg"
+        },
+        {
+          "id": "river-loecknitz",
+          "name": "Löcknitz",
+          "description": "Die Löcknitz fließt bei Dömitz parallel zur Elbe.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/L%C3%B6cknitz_(Fluss)",
+          "image": "river-loecknitz.jpg"
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "label": "Schutzgebiete",
+      "kind": "point",
+      "items": [
+        {
+          "id": "nature-nationalpark-jasmund",
+          "name": "Nationalpark Jasmund",
+          "description": "Buchenwald wächst hier bis an die Kreideküste.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Nationalpark_Jasmund",
+          "image": "nature-nationalpark-jasmund.jpg"
+        },
+        {
+          "id": "nature-mueritz-nationalpark",
+          "name": "Müritz-Nationalpark",
+          "description": "Die Wälder und Seen östlich der Müritz sind Heimat des Fischadlers.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/M%C3%BCritz-Nationalpark",
+          "image": "nature-mueritz-nationalpark.jpg"
+        },
+        {
+          "id": "nature-nationalpark-vorpommersche-boddenlandschaft",
+          "name": "Nationalpark Vorpommersche Boddenlandschaft",
+          "description": "Die Bodden sind wichtige Rastplätze für Kraniche.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Nationalpark_Vorpommersche_Boddenlandschaft",
+          "image": "nature-nationalpark-vorpommersche-boddenlandschaft.jpg"
+        },
+        {
+          "id": "nature-biosphaerenreservat-schaalsee",
+          "name": "Biosphärenreservat Schaalsee",
+          "description": "Das Reservat schützt die Landschaft entlang der ehemaligen innerdeutschen Grenze.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Biosph%C3%A4renreservat_Schaalsee",
+          "image": "nature-biosphaerenreservat-schaalsee.jpg"
+        },
+        {
+          "id": "nature-biosphaerenreservat-suedost-ruegen",
+          "name": "Biosphärenreservat Südost-Rügen",
+          "description": "Zum Gebiet gehört die Halbinsel Mönchgut.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Biosph%C3%A4renreservat_S%C3%BCdost-R%C3%BCgen",
+          "image": "nature-biosphaerenreservat-suedost-ruegen.jpg"
+        },
+        {
+          "id": "nature-biosphaerenreservat-flusslandschaft-elbe-mecklenburg-vorpommern",
+          "name": "Biosphärenreservat Flusslandschaft Elbe Mecklenburg-Vorpommern",
+          "description": "Das Gebiet umfasst Elbauen und Binnendünen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Biosph%C3%A4renreservat_Flusslandschaft_Elbe_Mecklenburg-Vorpommern",
+          "image": "nature-biosphaerenreservat-flusslandschaft-elbe-mecklenburg-vorpommern.jpg"
+        },
+        {
+          "id": "nature-naturpark-insel-usedom",
+          "name": "Naturpark Insel Usedom",
+          "description": "Zum Naturpark gehören auch Teile des angrenzenden Festlands.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Naturpark_Insel_Usedom",
+          "image": "nature-naturpark-insel-usedom.jpg"
+        },
+        {
+          "id": "nature-naturpark-feldberger-seenlandschaft",
+          "name": "Naturpark Feldberger Seenlandschaft",
+          "description": "Eiszeitliche Rinnen prägen die tiefen Seen bei Feldberg.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Naturpark_Feldberger_Seenlandschaft",
+          "image": "nature-naturpark-feldberger-seenlandschaft.jpg"
+        },
+        {
+          "id": "nature-naturpark-sternberger-seenland",
+          "name": "Naturpark Sternberger Seenland",
+          "description": "Die Warnow durchbricht hier Endmoränen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Naturpark_Sternberger_Seenland",
+          "image": "nature-naturpark-sternberger-seenland.jpg"
+        },
+        {
+          "id": "nature-naturpark-nossentiner-schwinzer-heide",
+          "name": "Naturpark Nossentiner/Schwinzer Heide",
+          "description": "Ausgedehnte Kiefernwälder umgeben den Drewitzer See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Naturpark_Nossentiner%2FSchwinzer_Heide",
+          "image": "nature-naturpark-nossentiner-schwinzer-heide.jpg"
+        },
+        {
+          "id": "nature-naturpark-mecklenburgische-schweiz-und-kummerower-see",
+          "name": "Naturpark Mecklenburgische Schweiz und Kummerower See",
+          "description": "Hügel und große Seen prägen die Landschaft um Malchin.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Naturpark_Mecklenburgische_Schweiz_und_Kummerower_See",
+          "image": "nature-naturpark-mecklenburgische-schweiz-und-kummerower-see.jpg"
+        },
+        {
+          "id": "nature-naturpark-am-stettiner-haff",
+          "name": "Naturpark Am Stettiner Haff",
+          "description": "Die Ueckermünder Heide gehört zu diesem Naturpark.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Naturpark_Am_Stettiner_Haff",
+          "image": "nature-naturpark-am-stettiner-haff.jpg"
+        },
+        {
+          "id": "nature-naturpark-flusslandschaft-peenetal",
+          "name": "Naturpark Flusslandschaft Peenetal",
+          "description": "Moore säumen den Unterlauf der Peene.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Naturpark_Flusslandschaft_Peenetal",
+          "image": "nature-naturpark-flusslandschaft-peenetal.jpg"
+        },
+        {
+          "id": "nature-naturschutzgebiet-heiligensee-und-huetelmoor",
+          "name": "Naturschutzgebiet Heiligensee und Hütelmoor",
+          "description": "Das Küstenmoor liegt am Rand der Rostocker Heide.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Naturschutzgebiet_Heiligensee_und_H%C3%BCtelmoor",
+          "image": "nature-naturschutzgebiet-heiligensee-und-huetelmoor.jpg"
+        },
+        {
+          "id": "nature-naturschutzgebiet-galenbecker-see",
+          "name": "Naturschutzgebiet Galenbecker See",
+          "description": "Der See bietet Rastplätze für zahlreiche Wasservögel.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Naturschutzgebiet_Galenbecker_See",
+          "image": "nature-naturschutzgebiet-galenbecker-see.jpg"
+        }
+      ]
+    },
+    {
+      "id": "sight",
+      "label": "Sehenswürdigkeiten",
+      "kind": "point",
+      "items": [
+        {
+          "id": "sight-schweriner-schloss",
+          "name": "Schweriner Schloss",
+          "description": "Das Schloss steht auf einer Insel im Schweriner See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schweriner_Schloss",
+          "image": "sight-schweriner-schloss.jpg"
+        },
+        {
+          "id": "sight-schloss-ludwigslust",
+          "name": "Schloss Ludwigslust",
+          "description": "Vor dem Barockschloss liegt eine große Kaskade.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schloss_Ludwigslust",
+          "image": "sight-schloss-ludwigslust.jpg"
+        },
+        {
+          "id": "sight-schloss-guestrow",
+          "name": "Schloss Güstrow",
+          "description": "Die vier Flügel des Renaissanceschlosses umschließen einen Innenhof.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schloss_G%C3%BCstrow",
+          "image": "sight-schloss-guestrow.jpg"
+        },
+        {
+          "id": "sight-schloss-bothmer",
+          "name": "Schloss Bothmer",
+          "description": "Eine Festonallee führt zur Schlossanlage bei Klütz.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schloss_Bothmer",
+          "image": "sight-schloss-bothmer.jpg"
+        },
+        {
+          "id": "sight-jagdschloss-granitz",
+          "name": "Jagdschloss Granitz",
+          "description": "Eine Wendeltreppe führt auf den Aussichtsturm bei Binz.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Jagdschloss_Granitz",
+          "image": "sight-jagdschloss-granitz.jpg"
+        },
+        {
+          "id": "sight-leuchtturm-warnemuende",
+          "name": "Leuchtturm Warnemünde",
+          "description": "Der Turm steht neben dem Teepott an der Warnemünder Promenade.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Leuchtturm_Warnem%C3%BCnde",
+          "image": "sight-leuchtturm-warnemuende.jpg"
+        },
+        {
+          "id": "sight-leuchtturm-dornbusch",
+          "name": "Leuchtturm Dornbusch",
+          "description": "Das Leuchtfeuer steht im Norden Hiddensees.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Leuchtturm_Dornbusch",
+          "image": "sight-leuchtturm-dornbusch.jpg"
+        },
+        {
+          "id": "sight-kap-arkona",
+          "name": "Kap Arkona",
+          "description": "Zwei Leuchttürme stehen an der Steilküste von Wittow.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kap_Arkona",
+          "image": "sight-kap-arkona.jpg"
+        },
+        {
+          "id": "sight-seebruecke-ahlbeck",
+          "name": "Seebrücke Ahlbeck",
+          "description": "Der historische Pavillon ist ein Wahrzeichen des Kaiserbads.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Seebr%C3%BCcke_Ahlbeck",
+          "image": "sight-seebruecke-ahlbeck.jpg"
+        },
+        {
+          "id": "sight-seebruecke-sellin",
+          "name": "Seebrücke Sellin",
+          "description": "Eine steile Treppe verbindet die Wilhelmstraße mit der Brücke.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Seebr%C3%BCcke_Sellin",
+          "image": "sight-seebruecke-sellin.jpg"
+        },
+        {
+          "id": "sight-doberaner-muenster",
+          "name": "Doberaner Münster",
+          "description": "Die Backsteinkirche gehörte zu einem Zisterzienserkloster.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Doberaner_M%C3%BCnster",
+          "image": "sight-doberaner-muenster.jpg"
+        },
+        {
+          "id": "sight-wassertor-wismar",
+          "name": "Wassertor (Wismar)",
+          "description": "Das Stadttor verbindet Altstadt und Alten Hafen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Wassertor_(Wismar)",
+          "image": "sight-wassertor-wismar.jpg"
+        },
+        {
+          "id": "sight-ozeaneum-stralsund",
+          "name": "Ozeaneum Stralsund",
+          "description": "Das Museum auf der Hafeninsel zeigt die Unterwasserwelt der nördlichen Meere.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ozeaneum_Stralsund",
+          "image": "sight-ozeaneum-stralsund.jpg"
+        },
+        {
+          "id": "sight-burg-stargard",
+          "name": "Burg Stargard",
+          "description": "Die mittelalterliche Höhenburg liegt südlich von Neubrandenburg.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Burg_Stargard_(Burg)",
+          "image": "sight-burg-stargard.jpg"
+        },
+        {
+          "id": "sight-schloss-wiligrad",
+          "name": "Schloss Wiligrad",
+          "description": "Das Schloss steht am Westufer des Schweriner Außensees.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schloss_Wiligrad",
+          "image": "sight-schloss-wiligrad.jpg"
+        },
+        {
+          "id": "sight-schloss-hohenzieritz",
+          "name": "Schloss Hohenzieritz",
+          "description": "Hier starb 1810 Königin Luise von Preußen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schloss_Hohenzieritz",
+          "image": "sight-schloss-hohenzieritz.jpg"
+        },
+        {
+          "id": "sight-schloss-basedow",
+          "name": "Schloss Basedow",
+          "description": "Die Schlossanlage liegt am Rand der Mecklenburgischen Schweiz.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schloss_Basedow",
+          "image": "sight-schloss-basedow.jpg"
+        },
+        {
+          "id": "sight-klosterruine-eldena",
+          "name": "Klosterruine Eldena",
+          "description": "Caspar David Friedrich malte die Ruine bei Greifswald mehrfach.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kloster_Eldena_(Vorpommern)",
+          "image": "sight-klosterruine-eldena.jpg"
+        },
+        {
+          "id": "sight-leuchtturm-buk",
+          "name": "Leuchtturm Buk",
+          "description": "Der Turm steht auf dem Bastorfer Signalberg nahe Kühlungsborn.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Leuchtturm_Buk",
+          "image": "sight-leuchtturm-buk.jpg"
+        },
+        {
+          "id": "sight-schloss-klink",
+          "name": "Schloss Klink",
+          "description": "Die Türme des Schlosses ragen über das Westufer der Müritz.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schloss_Klink",
+          "image": "sight-schloss-klink.jpg"
+        }
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "map",
+      "label": "Landkreise und kreisfreie Städte",
+      "layer": "map",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "city",
+      "label": "Städte",
+      "layer": "city",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "island",
+      "label": "Inseln",
+      "layer": "island",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "lake",
+      "label": "Seen",
+      "layer": "lake",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "river",
+      "label": "Flüsse",
+      "layer": "river",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "nature",
+      "label": "Schutzgebiete",
+      "layer": "nature",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "sight",
+      "label": "Sehenswürdigkeiten",
+      "layer": "sight",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "seat",
+      "label": "Verwaltungssitze",
+      "layer": "map",
+      "format": "text",
+      "prompt": "Wo ist der Verwaltungssitz des markierten Gebiets?",
+      "highlight": true
+    },
+    {
+      "id": "photo",
+      "label": "Bilderquiz",
+      "layer": "sight",
+      "format": "photo",
+      "prompt": "Welche Sehenswürdigkeit ist das?"
+    },
+    {
+      "id": "mix",
+      "label": "MV-Mix",
+      "format": "mixed",
+      "members": [
+        "map",
+        "city",
+        "island",
+        "lake",
+        "river",
+        "nature",
+        "sight"
+      ]
+    }
+  ],
+  "map_credit": "©GeoBasis-DE/MV/CC BY 4.0 (Quelle verändert) · Gewässer © OpenStreetMap-Mitwirkende (ODbL) · openstreetmap.org/copyright",
+  "credits": "Verwaltungsgrenzen und Inseln · DVGMV 01.10.2026 · ©GeoBasis-DE/MV/CC BY 4.0 (Quelle verändert)\nhttps://www.laiv-mv.de/Geoinformation/Geobasisdaten/Verwaltungsstrukturen/\nGewässer · © OpenStreetMap-Mitwirkende, ODbL 1.0, Auszug über Geofabrik, vereinfacht\nhttps://www.openstreetmap.org/copyright\nhttps://download.geofabrik.de/europe/germany/mecklenburg-vorpommern.html\n\nFotos · Wikimedia Commons · für das Quiz verkleinert\n\nSchweriner Schloss · Carsten Steger · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Aerial_image_of_Schwerin_Castle_(view_from_the_east).jpg\n\nSchloss Ludwigslust · Losch · CC BY-SA 3.0/de https://creativecommons.org/licenses/by-sa/3.0/de/\nhttps://commons.wikimedia.org/wiki/File:Schloss_Ludwigslust_in_Ludwigslust_IMG_1977.jpg\n\nSchloss Güstrow · Harke · gemeinfrei\nhttps://commons.wikimedia.org/wiki/File:G%C3%BCstrowSchloss%26Park.JPG\n\nSchloss Bothmer · Dickelbers · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Slot_Bothmer_06.jpg\n\nJagdschloss Granitz · Lars0001 · gemeinfrei\nhttps://commons.wikimedia.org/wiki/File:Jagdschloss_Granitz_4.jpg\n\nLeuchtturm Warnemünde · An-d · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Leuchtturm_Warnem%C3%BCnde_2012.jpg\n\nLeuchtturm Dornbusch · Michael32710 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:LeuchtfeuerDornbusch_2016-06-01.JPG\n\nKap Arkona · Botaurus stellaris · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Kap-Arkona-2007.jpg\n\nSeebrücke Ahlbeck · Zeppelubil / Th. Haft · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Seebr%C3%BCckeAhlbeck1.JPG\n\nSeebrücke Sellin · Matthias Süßen · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Seebruecke-Sellin-msu-2024-6985-.jpg\n\nDoberaner Münster · Dietmar Rabich · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Bad_Doberan,_Doberaner_M%C3%BCnster_--_2024_--_5096.jpg\n\nWassertor (Wismar) · Niteshift · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/\nhttps://commons.wikimedia.org/wiki/File:Wismar_Wassertor_2009-04-21_017.jpg\n\nOzeaneum Stralsund · Klugschnacker · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Ozeaneum_in_Stralsund,_Eingang.JPG\n\nBurg Stargard · Maria Krüger · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Burg_Stargard_Altes_Tor_und_M%C3%BCnzpr%C3%A4gerei.jpg\n\nSchloss Wiligrad · Joachim Müller-Schwerin · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Schloss_Wiligrad,_Empfangsseite_mit_Schlosshof,_Febr._2015.JPG\n\nSchloss Hohenzieritz · Frank Liebig · CC BY-SA 3.0/de https://creativecommons.org/licenses/by-sa/3.0/de/\nhttps://commons.wikimedia.org/wiki/File:Schlo%C3%9F_Hhz_EO5P0049-2.jpg\n\nSchloss Basedow · p.schmelzle · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Schloss-Basedow.jpg\n\nKlosterruine Eldena · Tilman2007 · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Greifswald_Eldena_003.jpg\n\nLeuchtturm Buk · Oberlausitzerin64 · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Leuchtturm_Bastorf_1.jpg\n\nSchloss Klink · An-d · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Schloss_Klink_von_der_Seeseite.jpg\n\nStadtwappen · Wikimedia Commons · PNG-Abbildungen\nDie Darstellungen sind auf Wikimedia Commons als gemeinfrei gekennzeichnet. Die Wappen dienen hier der Stadtidentifikation.\nRostock · https://commons.wikimedia.org/wiki/File:DEU_Rostock_COA.svg\nSchwerin · https://commons.wikimedia.org/wiki/File:DEU_Schwerin_COA.svg\nNeubrandenburg · https://commons.wikimedia.org/wiki/File:DEU_Neubrandenburg_COA.svg\nStralsund · https://commons.wikimedia.org/wiki/File:DEU_Stralsund_COA.svg\nGreifswald · https://commons.wikimedia.org/wiki/File:DEU_Greifswald_COA.svg\nWismar · https://commons.wikimedia.org/wiki/File:DEU_Wismar_COA.svg\nGüstrow · https://commons.wikimedia.org/wiki/File:Wappen_G%C3%BCstrow.svg\nNeustrelitz · https://commons.wikimedia.org/wiki/File:DEU_Neustrelitz_1794_COA.svg\nWaren (Müritz) · https://commons.wikimedia.org/wiki/File:DEU_Waren_(Mueritz)_COA.svg\nParchim · https://commons.wikimedia.org/wiki/File:Wappen_Parchim.svg\nLudwigslust · https://commons.wikimedia.org/wiki/File:Wappen_Ludwigslust.svg\nRibnitz-Damgarten · https://commons.wikimedia.org/wiki/File:Wappen_Ribnitz_Off.svg\nDemmin · https://commons.wikimedia.org/wiki/File:DEU_Demmin_COA.svg\nAnklam · https://commons.wikimedia.org/wiki/File:DEU_Hansestadt_Anklam_COA.svg\nPasewalk · https://commons.wikimedia.org/wiki/File:Wappen_Pasewalk.svg\nUeckermünde · https://commons.wikimedia.org/wiki/File:DEU_Ueckerm%C3%BCnde_COA.svg\nWolgast · https://commons.wikimedia.org/wiki/File:DEU_Wolgast_COA.svg\nBergen auf Rügen · https://commons.wikimedia.org/wiki/File:DEU_Bergen_auf_Ruegen_COA.svg\nSassnitz · https://commons.wikimedia.org/wiki/File:DEU_Sassnitz_COA.svg\nBad Doberan · https://commons.wikimedia.org/wiki/File:Wappen_Bad_Doberan.png\nCrivitz · https://commons.wikimedia.org/wiki/File:DEU_Crivitz_COA.svg\nBoizenburg/Elbe · https://commons.wikimedia.org/wiki/File:Wappen_Boizenburg_Elbe.svg\nHagenow · https://commons.wikimedia.org/wiki/File:Wappen_Hagenow.svg\nPlau am See · https://commons.wikimedia.org/wiki/File:DEU_Plau_am_See_COA.svg\nMalchin · https://commons.wikimedia.org/wiki/File:Stadtwappen_Malchin.PNG\n\nWeitere Landschafts- und Ortsfotos · Wikimedia Commons\nDie Fotos sind für Revistide verkleinert und als JPEG gespeichert.\n\nSchwerin · Schwerin_Castle_Aerial_View_Island_Luftbild_Schweriner_Schloss_Insel_See.jpg · Harald Hoyer · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Schwerin_Castle_Aerial_View_Island_Luftbild_Schweriner_Schloss_Insel_See.jpg\n\nLandkreis Mecklenburgische Seenplatte · Waren_(Müritz)_Stadthafen.jpg · Darkone ( talk · contribs ) · CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/\nhttps://commons.wikimedia.org/wiki/File:Waren_%28M%C3%BCritz%29_Stadthafen.jpg\n\nLandkreis Ludwigslust-Parchim · Luftbild_von_Plau_am_See_aus_nordöstlicher_Richtung.jpg · Marcus Sümnick · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/\nhttps://commons.wikimedia.org/wiki/File:Luftbild_von_Plau_am_See_aus_nord%C3%B6stlicher_Richtung.jpg\n\nLandkreis Rostock · Guestrow-Schloss-2011-a.JPG · peter schmelzle · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Guestrow-Schloss-2011-a.JPG\n\nLandkreis Vorpommern-Greifswald · Usedomer_Strand.jpg · Pascal Willuhn from Dresden, Deutschland · CC BY 2.0 https://creativecommons.org/licenses/by/2.0/\nhttps://commons.wikimedia.org/wiki/File:Usedomer_Strand.jpg\n\nLandkreis Nordwestmecklenburg · Steilküste_rosenhagen.jpg · Patrice77 · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Steilk%C3%BCste_rosenhagen.jpg\n\nLandkreis Vorpommern-Rügen · Stralsunder_Hafen.jpg · Harald909 · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Stralsunder_Hafen.jpg\n\nRostock · Rostock_Ostsee_(49832531778).jpg · Federal Waterways Engineering and Research Institute · CC BY 2.0 https://creativecommons.org/licenses/by/2.0/\nhttps://commons.wikimedia.org/wiki/File:Rostock_Ostsee_%2849832531778%29.jpg\n\nRügen · Ruegen_halbinsel_moenchgut.jpg · André Petzold · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Ruegen_halbinsel_moenchgut.jpg\n\nUsedom · StrandDüne.JPG · Zeppelubil / Th. Haft , from Torgau / Elbe, Germany · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:StrandD%C3%BCne.JPG\n\nPoel · Steilküste_bei_Timmendorf,_Insel_Poel_(3437450800).jpg · Harald Hoyer from Schwerin, Germany · CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/\nhttps://commons.wikimedia.org/wiki/File:Steilk%C3%BCste_bei_Timmendorf%2C_Insel_Poel_%283437450800%29.jpg\n\nUmmanz · Ummanz-Deich-0707e063.JPG · Chron-Paul · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Ummanz-Deich-0707e063.JPG\n\nHiddensee · Hiddensee,_Dornbusch_(2011-05-21).JPG · Klugschnacker · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Hiddensee%2C_Dornbusch_%282011-05-21%29.JPG\n\nBock · Barhöft,_Insel_Bock,_Bodden_(2011-05-21).JPG · Klugschnacker · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Barh%C3%B6ft%2C_Insel_Bock%2C_Bodden_%282011-05-21%29.JPG\n\nKirr · Große_Kirr.jpg · Stephan Grund · Public domain\nhttps://commons.wikimedia.org/wiki/File:Gro%C3%9Fe_Kirr.jpg\n\nVilm · 20-07-14-Vilm-RalfR-DJI_0833.jpg · © Ralf Roletschek Ralf Roletschek · CC BY-SA 1.0 fi https://creativecommons.org/licenses/by-sa/1.0/fi/\nhttps://commons.wikimedia.org/wiki/File:20-07-14-Vilm-RalfR-DJI_0833.jpg\n\nGreifswalder Oie · Greifswalder_Oie_aerial_photograph_1992-09-18_HBdia03023.jpg · Federal Waterways Engineering and Research Institute · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\nhttps://commons.wikimedia.org/wiki/File:Greifswalder_Oie_aerial_photograph_1992-09-18_HBdia03023.jpg\n\nRuden · Ruden.jpg · Saxo at German Wikipedia · Public domain\nhttps://commons.wikimedia.org/wiki/File:Ruden.jpg\n\nMüritz · Röbel_Müritz_Hafen_2.JPG · Julian Nyča · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:R%C3%B6bel_M%C3%BCritz_Hafen_2.JPG\n\nSchweriner See · SchwerinerSeeSO.jpg · Nigrita at German Wikipedia · Public domain\nhttps://commons.wikimedia.org/wiki/File:SchwerinerSeeSO.jpg\n\nPlauer See · Plauer_See_SJ_Eda_10_Sep_2020_IMG_4979b.JPG · Silvio John, Elsterwerda · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Plauer_See_SJ_Eda_10_Sep_2020_IMG_4979b.JPG\n\nKummerower See · Kummerower_See_Nordost.JPG · Erell · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Kummerower_See_Nordost.JPG\n\nKölpinsee · Kölpinsee_bei_Jabel.jpg · Niklas Tschöpe · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:K%C3%B6lpinsee_bei_Jabel.jpg\n\nTollensesee · Tollensesee-Belvedere.jpg · Botaurus-stellaris · Public domain\nhttps://commons.wikimedia.org/wiki/File:Tollensesee-Belvedere.jpg\n\nSchaalsee · P1280224_-_Schaalsee.JPG · Esby ( talk ) 21:16, 13 April 2010 (UTC) · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:P1280224_-_Schaalsee.JPG\n\nKrakower See · Krakower_Obersee_(Ostseite).JPG · Mehlauge · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Krakower_Obersee_%28Ostseite%29.JPG\n\nMalchiner See · Malchiner_See_bei_Dahmen.JPG · Ch.Pagenkopf · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Malchiner_See_bei_Dahmen.JPG\n\nFleesensee · Fleesensee_mit_Feldern_im_Vordergrund.jpg · Niklas Tschöpe · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Fleesensee_mit_Feldern_im_Vordergrund.jpg\n\nGoldberger See · Goldberg_Goldberger_See_Badestrand_2012-03-23_511.JPG · Niteshift ( talk ) in cooperation with Klostermönch · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Goldberg_Goldberger_See_Badestrand_2012-03-23_511.JPG\n\nDrewitzer See · Drewitzer_See.jpg · Niklas Tschöpe · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Drewitzer_See.jpg\n\nGalenbecker See · Galenbecker_See.JPG · Thomas Böhme · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Galenbecker_See.JPG\n\nGothensee · Gothensee_vom_Aussichtspunkt_Siebenseenblick.JPG · Dmicha · CC BY-SA 3.0 de https://creativecommons.org/licenses/by-sa/3.0/de/\nhttps://commons.wikimedia.org/wiki/File:Gothensee_vom_Aussichtspunkt_Siebenseenblick.JPG\n\nSchmollensee · Benz_Usedom.jpg · Devilsanddust · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Benz_Usedom.jpg\n\nWoblitzsee · Havel-Woblitzsee-11-IV-2007-296.jpg · Botaurus stellaris · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Havel-Woblitzsee-11-IV-2007-296.jpg\n\nCarwitzer See · Carwitzer-See-14-02-2009-58.JPG · Botaurus · Public domain\nhttps://commons.wikimedia.org/wiki/File:Carwitzer-See-14-02-2009-58.JPG\n\nInselsee · Güstrow_Inselsee_2012-07-11_0483.jpg · Niteshift ( talk ) · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:G%C3%BCstrow_Inselsee_2012-07-11_0483.jpg\n\nZierker See · Neustrelitz_Zierker_See.jpg · Kopist · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Neustrelitz_Zierker_See.jpg\n\nBorgwallsee · Borgwallsee_in_Vorpommern,_Panorama_(2009-07-14,_Klugschnacker).JPG · Klugschnacker · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Borgwallsee_in_Vorpommern%2C_Panorama_%282009-07-14%2C_Klugschnacker%29.JPG\n\nWarnow · Warnow_durchbruchstal.jpg · Flussmensch / Jürgen Clausen (www.flussinfo.net) and uploader on de:wikipedia · CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/\nhttps://commons.wikimedia.org/wiki/File:Warnow_durchbruchstal.jpg\n\nPeene · Peene_zwischen_Verchen_und_Demmin.JPG · Dellex · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Peene_zwischen_Verchen_und_Demmin.JPG\n\nMüritz-Elde-Wasserstraße · Elde-11-IV-2007-425.jpg · Botaurus stellaris · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Elde-11-IV-2007-425.jpg\n\nTollense · Tollense-VI-2007-365.jpg · Botaurus · Public domain\nhttps://commons.wikimedia.org/wiki/File:Tollense-VI-2007-365.jpg\n\nRecknitz · Recknitz_Damgarten_01.JPG · Erell · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Recknitz_Damgarten_01.JPG\n\nTrebel · TrebelBeiNehringen.jpg · The original uploader was RKraasch at German Wikipedia . · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:TrebelBeiNehringen.jpg\n\nUecker · Uckerkanal-Nordblick-Fliessrichtung.JPG · Daniel Budde · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Uckerkanal-Nordblick-Fliessrichtung.JPG\n\nElbe · Dömitz_Hafen_Mündung_Elde-Seitenkanal_in_Elbe_2013-07-24_2.JPG · Niteshift · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:D%C3%B6mitz_Hafen_M%C3%BCndung_Elde-Seitenkanal_in_Elbe_2013-07-24_2.JPG\n\nSude · Bandekow_Sude_2008-05-23_074.jpg · Niteshift ( talk ) · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Bandekow_Sude_2008-05-23_074.jpg\n\nSchaale · Schaalelauf_bei_Kiekut.jpg · AndreasSH · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Schaalelauf_bei_Kiekut.jpg\n\nStepenitz · Stepenitz_(Mecklenburg).jpg · Rauenstein · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Stepenitz_%28Mecklenburg%29.jpg\n\nMildenitz · Mildenitz.jpg · The original uploader was Alma at German Wikipedia . · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Mildenitz.jpg\n\nNebel · Nebel_(Fluss)_Fischtreppe_2008-04-12_002a.jpg · Niteshift ( talk ) · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/\nhttps://commons.wikimedia.org/wiki/File:Nebel_%28Fluss%29_Fischtreppe_2008-04-12_002a.jpg\n\nBarthe · Barthe_beim_Endinger_Bruch_31-08-2010_4261.jpg · Botaurus · Public domain\nhttps://commons.wikimedia.org/wiki/File:Barthe_beim_Endinger_Bruch_31-08-2010_4261.jpg\n\nLöcknitz · Doemitz_Loecknitz_2008-05-28_079.jpg · Niteshift · Public domain\nhttps://commons.wikimedia.org/wiki/File:Doemitz_Loecknitz_2008-05-28_079.jpg\n\nNationalpark Jasmund · Königsstuhl_und_Viktoria-Sicht.jpg · Thomas Wolf , www.foto-tw.de · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:K%C3%B6nigsstuhl_und_Viktoria-Sicht.jpg\n\nMüritz-Nationalpark · Havel-Kaebeliksee-11-VI-2007-205.jpg · Botaurus-stellaris · Public domain\nhttps://commons.wikimedia.org/wiki/File:Havel-Kaebeliksee-11-VI-2007-205.jpg\n\nNationalpark Vorpommersche Boddenlandschaft · NP_Vorp._Boddenlandschaft.JPG · Ch.Pagenkopf · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:NP_Vorp._Boddenlandschaft.JPG\n\nBiosphärenreservat Schaalsee · Schaalsee-Dornblut_(2).jpg · Biosphaerenband Schaalsee-Elbe · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Schaalsee-Dornblut_%282%29.jpg\n\nBiosphärenreservat Südost-Rügen · Mönchgut,_westliche_Steilküste.jpg · Rauenstein · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:M%C3%B6nchgut%2C_westliche_Steilk%C3%BCste.jpg\n\nBiosphärenreservat Flusslandschaft Elbe Mecklenburg-Vorpommern · Wanderung_auf_die_Elbtaldüne_Klein_Schmölen.jpg · Biosphärenreservatsamt Schaalsee-Elbe, E. Schade · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\nhttps://commons.wikimedia.org/wiki/File:Wanderung_auf_die_Elbtald%C3%BCne_Klein_Schm%C3%B6len.jpg\n\nNaturpark Insel Usedom · Gnitz_usedom.jpg · Peter Schaer · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Gnitz_usedom.jpg\n\nNaturpark Feldberger Seenlandschaft · Lutzin_-_panoramio.jpg · Dirk Kobow · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/\nhttps://commons.wikimedia.org/wiki/File:Lutzin_-_panoramio.jpg\n\nNaturpark Sternberger Seenland · Warnow_durchbruchstal.jpg · Flussmensch / Jürgen Clausen (www.flussinfo.net) and uploader on de:wikipedia · CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/\nhttps://commons.wikimedia.org/wiki/File:Warnow_durchbruchstal.jpg\n\nNaturpark Nossentiner/Schwinzer Heide · Krakow_NP_Schwinzer_Heide_20220430_111150b.jpg · Silvio John, Elsterwerda · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Krakow_NP_Schwinzer_Heide_20220430_111150b.jpg\n\nNaturpark Mecklenburgische Schweiz und Kummerower See · Malchiner_See.JPG · Maik Schallge · CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/\nhttps://commons.wikimedia.org/wiki/File:Malchiner_See.JPG\n\nNaturpark Am Stettiner Haff · Fuchsberg.JPG · Thomas Böhme · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Fuchsberg.JPG\n\nNaturpark Flusslandschaft Peenetal · Peene-hinter-Demmin-26-08-2007-04.jpg · Botaurus · Public domain\nhttps://commons.wikimedia.org/wiki/File:Peene-hinter-Demmin-26-08-2007-04.jpg\n\nNaturschutzgebiet Heiligensee und Hütelmoor · Rostocker_Heide_Hüttelmoor.jpg · Ch.Pagenkopf · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Rostocker_Heide_H%C3%BCttelmoor.jpg\n\nNaturschutzgebiet Galenbecker See · Galenbecker_See.JPG · Thomas Böhme · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nhttps://commons.wikimedia.org/wiki/File:Galenbecker_See.JPG\n"
+}

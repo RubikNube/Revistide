@@ -12,7 +12,7 @@ use std::sync::{
 };
 use tower::ServiceExt;
 
-const BUILTIN_COLLECTION_COUNT: usize = 9;
+const BUILTIN_COLLECTION_COUNT: usize = 10;
 
 async fn setup() -> (AppState, Router) {
     let state = AppState::open("sqlite::memory:", Some("test-token".into()))
@@ -106,23 +106,37 @@ async fn answer_and_continue(app: &Router, session: &Value, selected: &str) -> V
 
 #[tokio::test]
 async fn faroe_mix_balances_map_modes_and_retries_the_original_question() {
+    check_package_mix("pack-faroe", &["island", "place", "sight"], 10).await;
+}
+
+#[tokio::test]
+async fn mv_mix_balances_map_modes_and_retries_the_original_question() {
+    check_package_mix(
+        "pack-mv",
+        &["map", "city", "island", "lake", "river", "nature", "sight"],
+        15,
+    )
+    .await;
+}
+
+async fn check_package_mix(id: &str, layers: &[&str], size: usize) {
     let (state, app) = setup().await;
     let (status, mut session) = request(
         &app,
         "POST",
         "/sessions",
-        Some(json!({"mode":"quiz","collection_id":"pack-faroe","topic":"mix"})),
+        Some(json!({"mode":"quiz","collection_id":id,"topic":"mix","question_count":size})),
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{session}");
     let questions = session["questions"].as_array().unwrap();
-    assert_eq!(questions.len(), 10);
-    for layer in ["island", "place", "sight"] {
+    assert_eq!(questions.len(), size);
+    for &layer in layers {
         let count = questions
             .iter()
             .filter(|question| question["package"]["layer"] == layer)
             .count();
-        assert!((3..=4).contains(&count));
+        assert!((size / layers.len()..=size.div_ceil(layers.len())).contains(&count));
     }
 
     let missed = questions[0].clone();

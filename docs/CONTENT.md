@@ -160,7 +160,7 @@ Die erste Kartenebene bildet den Hintergrund. Im Quiz kannst du nur Ziele auf de
 
 ### Paket und Kartenformen
 
-Die Datei `manifest.json` enthält `schema_version: 1`, `id`, `title`, `layers` und `modes`. Das optionale Feld `credits` enthält Text. Für IDs sind ASCII-Buchstaben, Ziffern, Unterstriche und Bindestriche zulässig.
+Die Datei `manifest.json` enthält `schema_version: 1`, `id`, `title`, `layers` und `modes`. Die optionalen Textfelder `credits` und `map_credit` enthalten die vollständigen Quellenangaben und einen kurzen, direkt unter der Karte sichtbaren Nachweis (maximal 500 Byte). Für IDs sind ASCII-Buchstaben, Ziffern, Unterstriche und Bindestriche zulässig.
 
 In `map.svg` besteht der Wert von `viewBox` aus vier Zahlen mit Leerzeichen dazwischen. Direkt unter dem Element `svg` sind nur diese Elemente zulässig.
 
@@ -229,3 +229,7 @@ Server und Frontend benötigen die beiden Projekte weder beim Build noch zur Lau
 Für **Färöer-Inseln** bearbeitest du `manifest.json` und `map.svg` unter `server/data/packages/faroe/`. Die Karte verwendet eine lokale Projektion mit dem Ursprung bei 7,7° West und 62,45° Nord. Der Maßstab beträgt 1000 SVG-Einheiten pro Breitengrad. Längengrade werden zusätzlich mit cos(62°) skaliert.
 
 `python3 server/scripts/faroe-package.py` erstellt das ZIP neu und übernimmt die Bilder aus dem vorhandenen Archiv. Für neue Bilder oder einen Neuaufbau ohne Archiv gib mit `--photos VERZEICHNIS` alle im Manifest genannten JPEGs an. Die Originalfotos stehen in den Bildnachweisen. Verkleinere sie auf höchstens 960 Pixel pro Seite und aktualisiere die Nachweise bei Änderungen.
+
+Für **Mecklenburg-Vorpommern** liegen die bearbeitbaren Dateien unter `server/data/packages/mv/`. Die Karte verwendet ETRS89 / UTM Zone 33N (EPSG:25833). Aus Rechtswert E und Hochwert N in Metern ergeben sich die SVG-Koordinaten `x = (E − 201000) / 250` und `y = (6067000 − N) / 250`. Punkte für Schutzgebiete markieren jeweils einen Ort im Gebiet.
+
+Mit `python3 server/scripts/faroe-package.py mv` baust du das Paket neu. Wie bei den Färöer-Inseln übernimmt das Skript die Fotos (JPEG) und Stadtwappen (PNG) aus dem bisherigen ZIP oder aus dem mit `--photos` angegebenen Verzeichnis.

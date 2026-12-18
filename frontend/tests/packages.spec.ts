@@ -66,6 +66,30 @@ test("imports and exports a regional package and checks each quiz mode", async (
   await page.getByLabel("Sehenswürdigkeiten", { exact: true }).check();
   await expect(page.locator(".pack-target")).toHaveCount(59);
 
+  await source.selectOption({ label: "Mecklenburg-Vorpommern" });
+  await expect(page.locator(".pack-target")).toHaveCount(8);
+  await expect(map).toContainText("©GeoBasis-DE/MV");
+  await button("Vergrößern").click();
+  await expect(button("Zurücksetzen")).toBeEnabled();
+  await button("Zurücksetzen").click();
+  await button("Landkreis Rostock").press("Enter");
+  await expect(info).toContainText("Güstrow");
+  await checkLayout();
+  await page.getByLabel("Inseln", { exact: true }).check();
+  await expect(page.locator(".pack-target")).toHaveCount(18);
+  await button("Greifswalder Oie").press("Enter");
+  await expect(info).toContainText("Leuchtturm");
+  await info.getByRole("button", { name: "Greifswalder Oie vergrößern" }).click();
+  await expect(page.locator(".image-dialog img")).toBeVisible();
+  await button("Bild schließen").click();
+  await page.getByLabel("Städte", { exact: true }).check();
+  await page.locator('[data-feature-id="city-rostock"]').press("Enter");
+  await expect(info.getByRole("heading", { name: "Rostock" })).toBeVisible();
+  await info.locator(".pack-image").click();
+  await expect(page.locator(".image-dialog img")).toBeVisible();
+  await button("Bild schließen").click();
+  await button("Informationen schließen").click();
+
   await source.selectOption({ label: "Färöer-Inseln" });
   await expect(page.locator(".pack-target")).toHaveCount(18);
   const smallIsland = button("Lítla Dímun");
@@ -181,6 +205,18 @@ test("imports and exports a regional package and checks each quiz mode", async (
       "mix",
       "photo",
     ],
+    mv: [
+      "map",
+      "city",
+      "island",
+      "lake",
+      "river",
+      "nature",
+      "sight",
+      "seat",
+      "photo",
+      "mix",
+    ],
     faroe: ["island", "place", "sight", "photo", "mix"],
   })) {
     for (const topic of modes) {
@@ -192,7 +228,9 @@ test("imports and exports a regional package and checks each quiz mode", async (
       ).json();
       expect(session.questions).toHaveLength(
         topic === "seat" || topic === "map"
-          ? 7
+          ? region === "mv"
+            ? 8
+            : 7
           : region === "faroe" && ["sight", "photo"].includes(topic)
             ? 9
             : 10,
@@ -221,7 +259,7 @@ test("imports and exports a regional package and checks each quiz mode", async (
         await expect(page.locator(".choice").first()).toBeEnabled();
         if (topic === "photo")
           await expect(page.locator(".mapHost")).toHaveCount(0);
-        if (region === "faroe") {
+        if (region === "faroe" || region === "mv") {
           expect(
             new Set(await page.locator(".choice").allTextContents()).size,
           ).toBe(4);
