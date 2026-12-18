@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { loadGeography, loadMap } from "../map-assets";
+import { loadPackage } from "../package-assets";
 import type { Country, Question } from "../types";
 
 const populationNumber = new Intl.NumberFormat("de-DE", {
@@ -15,6 +16,8 @@ export default function AnswerFeedback({
 }) {
   const response = question.response;
   const selected = response?.selected;
+  const packageMap =
+    question.options.length === 0 ? question.package : undefined;
   const typed = question.answer_style === "typed";
   const countryQuestion = ["country", "capital", "flag"].includes(
     question.task_type,
@@ -37,26 +40,36 @@ export default function AnswerFeedback({
     question.id,
     question.map,
     question.geo,
+    packageMap,
     selected,
   ]);
 
   useEffect(() => {
     if (!response || response.correct || knownLabel || countryQuestion) return;
+    let request: Promise<string | undefined>;
+    if (packageMap) {
+      request = loadPackage(packageMap).then(
+        (data) =>
+          data.layers
+            .find((layer) => layer.id === packageMap.layer)
+            ?.items.find((feature) => feature.id === selected)?.name,
+      );
+    } else if (question.geo) {
+      request = loadGeography(question.geo).then(
+        (data) =>
+          data.features.find((feature) => feature.id === selected)?.properties
+            .name,
+      );
+    } else if (question.map) {
+      request = loadMap(question.map).then(
+        (data) =>
+          data.definition.features.find((feature) => feature.id === selected)
+            ?.label,
+      );
+    } else {
+      return;
+    }
     let disposed = false;
-    const request = question.geo
-      ? loadGeography(question.geo).then(
-          (data) =>
-            data.features.find((feature) => feature.id === selected)?.properties
-              .name,
-        )
-      : question.map
-        ? loadMap(question.map).then(
-            (data) =>
-              data.definition.features.find(
-                (feature) => feature.id === selected,
-              )?.label,
-          )
-        : Promise.resolve(undefined);
     request
       .then((label) => {
         if (!disposed) setResolved({ key, label });
@@ -71,6 +84,7 @@ export default function AnswerFeedback({
     countryQuestion,
     question.geo,
     question.map,
+    packageMap,
     selected,
     key,
   ]);

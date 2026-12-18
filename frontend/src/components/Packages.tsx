@@ -3,22 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { useLearningScroll } from "../use-learning-scroll";
 import { ReadingLink } from "./ReadingLink";
 import { api, loadConnection } from "../api";
-import type { Collection, PackageRef, GeoGeometry, Question } from "../types";
+import { loadPackage, type PackageDocument } from "../package-assets";
+import type { Collection, PackageRef, Question } from "../types";
 import type { TaskProps } from "./TaskView";
 import { createMapZoom } from "./map-zoom.js";
 import { geographicPath } from "./geographic-geometry";
 
-type Feature = {
-  id: string;
-  name: string;
-  description?: string;
-  answer?: string;
-  image?: string;
-  wikipedia_url?: string;
-  shape?: { d?: string; x?: number; y?: number };
-  geometry?: GeoGeometry;
-};
-type Layer = { id: string; label: string; kind: string; items: Feature[] };
 const riverColor = "#1379be";
 const mountainColor = "#995e30";
 
@@ -28,17 +18,6 @@ function lineColor(id: string, index: number) {
   return index % 2 ? mountainColor : riverColor;
 }
 
-type Pack = {
-  title: string;
-  bounds: number[];
-  layers: Layer[];
-  modes: { layer?: string; format: string; label: string }[];
-  credits?: string;
-  map_credit?: string;
-};
-function path(p: PackageRef) {
-  return "/packages/" + p.id + "/" + p.version;
-}
 async function binary(url: string, file?: File) {
   const { origin, token } = loadConnection();
   const r = await fetch(origin + "/api/v1/packages/" + url, {
@@ -127,7 +106,7 @@ function RegionalMap({
   wrong,
   selected,
 }: {
-  doc: Pack;
+  doc: PackageDocument;
   active: string[];
   select?: (id: string) => void;
   correct?: string;
@@ -275,17 +254,17 @@ export function PackageView({
   select?: (id: string) => void;
   pending?: string | null;
 }) {
-  const [doc, setDoc] = useState<Pack>(),
+  const [doc, setDoc] = useState<PackageDocument>(),
     [error, setError] = useState(false),
     [retry, setRetry] = useState(0),
     [enabled, setEnabled] = useState<string[]>(),
     [chosen, setChosen] = useState("");
   const { root, revealInfo } = useLearningScroll(".country-info", !!chosen);
   const [closed, setClosed] = useState(false);
-  const url = path(pack);
+  const { id, version } = pack;
   useEffect(() => {
     let alive = true;
-    api<Pack>(url)
+    loadPackage({ id, version })
       .then((d) => {
         if (alive) setDoc(d);
       })
@@ -295,7 +274,7 @@ export function PackageView({
     return () => {
       alive = false;
     };
-  }, [url, retry]);
+  }, [id, version, retry]);
   if (error)
     return (
       <button

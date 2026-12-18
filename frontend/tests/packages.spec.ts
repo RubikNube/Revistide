@@ -1,8 +1,76 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import type { Session } from "../src/types";
+import type { Collection, Session } from "../src/types";
 const headers = { Authorization: "Bearer e2e-token" };
 const api = "http://127.0.0.1:3101/api/v1";
+
+test("regional map feedback names both answers after selection and reload", async ({
+  page,
+  request,
+}) => {
+  const collection = await request.get(`${api}/collections/pack-mv`, {
+    headers,
+  });
+  expect(collection.ok()).toBeTruthy();
+  const { package: pack } = (await collection.json()) as Collection;
+  const session: Session = {
+    id: "rostock-feedback",
+    mode: "quiz",
+    region: "Welt",
+    collection_id: "pack-mv",
+    cursor: 0,
+    completed: false,
+    questions: [
+      {
+        id: "rostock",
+        task_type: "package",
+        prompt: "Wo liegt Rostock?",
+        package: {
+          ...pack!,
+          layer: "map",
+          format: "map",
+          highlight: false,
+        },
+        options: [],
+        response: null,
+      },
+    ],
+  };
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "revistide.connection",
+      JSON.stringify({ origin: "", token: "e2e-token" }),
+    ),
+  );
+  await page.route("**/api/v1/sessions/active", (route) =>
+    route.fulfill({ json: session }),
+  );
+  await page.route(`**/api/v1/sessions/${session.id}/answers`, (route) => {
+    const { selected } = route.request().postDataJSON();
+    expect(selected).toBe("map-landkreis-vorpommern-ruegen");
+    const question = session.questions[0];
+    question.package!.target = "map-rostock";
+    question.response = {
+      selected,
+      expected: "map-rostock",
+      correct: false,
+      answer_label: "Rostock",
+    };
+    return route.fulfill({ json: session });
+  });
+
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Landkreis Vorpommern-Rügen" })
+    .press("Enter");
+  const feedback = page.locator(".quiz-header > .feedback");
+  const expected =
+    "Deine Antwort: Landkreis Vorpommern-Rügen. Richtige Antwort: Rostock.";
+  await expect(feedback).toHaveText(expected);
+  await page.reload();
+  await expect(feedback).toHaveText(expected);
+});
+
 test("imports and exports a regional package and checks each quiz mode", async ({
   page,
   request,
