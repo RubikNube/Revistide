@@ -536,6 +536,23 @@ fn mv_has_complete_learning_and_quiz_content() {
 }
 
 #[test]
+fn mv_warnow_runs_continuously_from_grebbin_to_warnemuende() {
+    let package = original("pack-mv").unwrap();
+    let warnow = list(&package.document, "layers")
+        .unwrap()
+        .iter()
+        .find(|layer| layer["id"] == "river")
+        .and_then(|layer| list(layer, "items").ok())
+        .and_then(|items| items.iter().find(|item| item["id"] == "river-warnow"))
+        .unwrap();
+    let path = text(&warnow["shape"], "d");
+    // Grebbin and the Baltic Sea outlet in the package's map coordinates.
+    assert_eq!(path.split_whitespace().next(), Some("M363.4,531.7"));
+    assert_eq!(path.split_whitespace().last(), Some("437.2,238.1"));
+    assert_eq!(path.matches(['M', 'm']).count(), 1);
+}
+
+#[test]
 fn rejects_active_or_ambiguous_shapes() {
     for element in [
         "<script/>",
