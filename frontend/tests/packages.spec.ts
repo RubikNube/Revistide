@@ -4,7 +4,7 @@ import type { Collection, Session } from "../src/types";
 const headers = { Authorization: "Bearer e2e-token" };
 const api = "http://127.0.0.1:3101/api/v1";
 
-test("regional map feedback names both answers after selection and reload", async ({
+test("regional feedback names both answers and highlights the correct point", async ({
   page,
   request,
 }) => {
@@ -13,6 +13,8 @@ test("regional map feedback names both answers after selection and reload", asyn
   });
   expect(collection.ok()).toBeTruthy();
   const { package: pack } = (await collection.json()) as Collection;
+  const lake = "nature-naturschutzgebiet-galenbecker-see";
+  const park = "nature-naturpark-flusslandschaft-peenetal";
   const session: Session = {
     id: "rostock-feedback",
     mode: "quiz",
@@ -34,6 +36,22 @@ test("regional map feedback names both answers after selection and reload", asyn
         options: [],
         response: null,
       },
+      ...[
+        "Naturschutzgebiet Galenbecker See",
+        "Naturpark Flusslandschaft Peenetal",
+      ].map((name) => ({
+        id: name,
+        task_type: "package" as const,
+        prompt: `Wo liegt ${name}?`,
+        package: {
+          ...pack!,
+          layer: "nature",
+          format: "map" as const,
+          highlight: false,
+        },
+        options: [],
+        response: null,
+      })),
     ],
   };
   await page.addInitScript(() =>
@@ -47,18 +65,22 @@ test("regional map feedback names both answers after selection and reload", asyn
   );
   await page.route(`**/api/v1/sessions/${session.id}/answers`, (route) => {
     const { selected } = route.request().postDataJSON();
-    expect(selected).toBe("map-landkreis-vorpommern-ruegen");
-    const question = session.questions[0];
-    question.package!.target = "map-rostock";
+    const question = session.questions[session.cursor];
+    const expected = ["map-rostock", lake, park][session.cursor];
+    question.package!.target = expected;
     question.response = {
       selected,
-      expected: "map-rostock",
-      correct: false,
-      answer_label: "Rostock",
+      expected,
+      correct: selected === expected,
+      answer_label: session.cursor === 0 ? "Rostock" : question.id,
     };
     return route.fulfill({ json: session });
   });
 
+  await page.route(`**/api/v1/sessions/${session.id}/next`, (route) => {
+    session.cursor++;
+    return route.fulfill({ json: session });
+  });
   await page.goto("/");
   await page
     .getByRole("button", { name: "Landkreis Vorpommern-Rügen" })
@@ -69,6 +91,31 @@ test("regional map feedback names both answers after selection and reload", asyn
   await expect(feedback).toHaveText(expected);
   await page.reload();
   await expect(feedback).toHaveText(expected);
+
+  const next = page.getByRole("button", { name: "Weiter", exact: true });
+  const point = (id: string) => page.locator(`[data-feature-id="${id}"]`);
+  const ring = page.locator('circle[stroke="#00b85c"]');
+  await next.click();
+  await expect(point(lake).locator("circle").first()).toHaveAttribute("r", "6");
+  await expect(ring).toHaveCount(0);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await point(park).press("Enter");
+  await expect(point(lake).locator('circle[r="10"]')).toHaveCSS(
+    "stroke",
+    "rgb(255, 255, 255)",
+  );
+  await expect(point(park).locator("circle").first()).toHaveCSS(
+    "fill",
+    "rgb(211, 60, 65)",
+  );
+  await expect(point(lake).locator(ring)).toBeVisible();
+  await page.getByRole("button", { name: "Vergrößern", exact: true }).click();
+  await expect(ring).toBeVisible();
+  await next.click();
+  await expect(ring).toHaveCount(0);
+  await page.emulateMedia({ colorScheme: "light" });
+  await point(park).press("Enter");
+  await expect(point(park).locator(ring)).toBeVisible();
 });
 
 test("imports and exports a regional package and checks each quiz mode", async ({
@@ -147,7 +194,9 @@ test("imports and exports a regional package and checks each quiz mode", async (
   await expect(page.locator(".pack-target")).toHaveCount(18);
   await button("Greifswalder Oie").press("Enter");
   await expect(info).toContainText("Leuchtturm");
-  await info.getByRole("button", { name: "Greifswalder Oie vergrößern" }).click();
+  await info
+    .getByRole("button", { name: "Greifswalder Oie vergrößern" })
+    .click();
   await expect(page.locator(".image-dialog img")).toBeVisible();
   await button("Bild schließen").click();
   await page.getByLabel("Städte", { exact: true }).check();

@@ -155,20 +155,20 @@ function RegionalMap({
               <g key={l.id}>
                 {l.items.map((f) => {
                   const clickable = enabled && !!select;
-                  const color =
-                    f.id === correct
-                      ? "#159454"
-                      : f.id === wrong
-                        ? "#d33c41"
-                        : f.id === selected
-                          ? "var(--map-selected)"
-                          : !enabled
-                            ? "#d6dfe3"
-                            : line
-                              ? lineColor(l.id, i)
-                              : i
-                                ? ["#3063bf", "#94409d", "#187c64"][i % 3]
-                                : "var(--map-land)";
+                  const isCorrect = f.id === correct;
+                  const color = isCorrect
+                    ? "#159454"
+                    : f.id === wrong
+                      ? "#d33c41"
+                      : f.id === selected
+                        ? "var(--map-selected)"
+                        : !enabled
+                          ? "#d6dfe3"
+                          : line
+                            ? lineColor(l.id, i)
+                            : i
+                              ? ["#3063bf", "#94409d", "#187c64"][i % 3]
+                              : "var(--map-land)";
                   const d = f.geometry
                     ? geographicPath(f.geometry)
                     : f.shape?.d;
@@ -219,10 +219,22 @@ function RegionalMap({
                           <circle
                             cx={f.shape?.x}
                             cy={f.shape?.y}
-                            r={6}
+                            r={isCorrect ? 10 : 6}
                             fill={color}
                             stroke="white"
+                            strokeWidth={isCorrect ? 4 : 1}
                           />
+                          {isCorrect && (
+                            <circle
+                              cx={f.shape?.x}
+                              cy={f.shape?.y}
+                              r={15}
+                              fill="none"
+                              stroke="#00b85c"
+                              strokeWidth={4}
+                              pointerEvents="none"
+                            />
+                          )}
                           <circle
                             cx={f.shape?.x}
                             cy={f.shape?.y}
