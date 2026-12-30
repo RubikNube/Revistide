@@ -182,6 +182,8 @@ Alternativ kannst du die Geometrie des Ziels als GeoJSON in `geometry` angeben. 
 | Optionales Feld | Inhalt |
 | --- | --- |
 | `description` | Beschreibung des Ziels |
+| `length_km` | Länge in Kilometern für die Infokarte (positive Zahl) |
+| `elevation_m` | Höhe über dem Meeresspiegel in ganzen Metern für die Infokarte |
 | `wikipedia_url` | HTTPS-Link zu Wikipedia |
 | `image` | Dateiname des Bildes |
 | `answer` | Antwort, zum Beispiel die Hauptstadt |
@@ -198,11 +200,14 @@ Im Fragetext ersetzt Revistide `{name}` und `{answer}` durch die Werte des Ziels
 | `text_map` | Das Ziel anhand von `{answer}` auf der Karte finden |
 | `image_map` | Das Ziel anhand des Bildes aus `image` auf der Karte finden |
 | `text` | Die passende Antwort aus `answer` auswählen |
+| `population` | Die ungefähre Einwohnerzahl aus vier gerundeten Zahlen auswählen |
 | `flags` | Das passende Bild auswählen |
 | `photo` | Den passenden Namen zum Bild aus `image` auswählen |
 | `mixed` | Fragen aus den Modi in `members` beantworten |
 
-Bei Auswahlfragen bietet Revistide vier verschiedene Antworten aus derselben Ebene an. Für `text` kannst du alternativ pro Ziel drei Listen mit falschen Antworten in `groups` angeben. Revistide wählt aus jeder Liste eine Antwort aus.
+Für `population` braucht jedes Ziel der Ebene eine ganzzahlige Einwohnerzahl `population` (mindestens 10) und ein vierstelliges Bezugsjahr `population_year`. Beispiel für `prompt`: „Wie viele Einwohner hatte {name} ungefähr ({population_year})?“ Falls die Statistik ein anderes Gebiet umfasst, ersetzt `population_area` den Ortsnamen in der Frage und ergänzt ihn auf der Infokarte. Die Karte zeigt die veröffentlichte Zahl. Die vier Antwortmöglichkeiten werden aus der Einwohnerzahl berechnet, auf zwei signifikante Stellen gerundet und zufällig angeordnet. Gib die Quellen im Feld `credits` an.
+
+Bei den übrigen Auswahlfragen bietet Revistide vier verschiedene Antworten aus derselben Ebene an. Für `text` kannst du alternativ pro Ziel drei Listen mit falschen Antworten in `groups` angeben. Revistide wählt aus jeder Liste eine Antwort aus.
 
 Im gemischten Paketquiz verteilt Revistide die gewählte Anzahl an Fragen gleichmäßig auf die enthaltenen Modi. Bei der Wiederholung bleibt der ursprüngliche Modus erhalten.
 

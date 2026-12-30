@@ -1,3 +1,4 @@
+import { learningMarker, learningOffsets } from "./regional-markers";
 import ImagePreview from "./ImagePreview";
 import { useEffect, useRef, useState } from "react";
 import { useLearningScroll } from "../use-learning-scroll";
@@ -9,6 +10,7 @@ import type { TaskProps } from "./TaskView";
 import { createMapZoom } from "./map-zoom.js";
 import { geographicPath } from "./geographic-geometry";
 
+const germanNumber = new Intl.NumberFormat("de-DE");
 const riverColor = "#1379be";
 const mountainColor = "#995e30";
 
@@ -100,6 +102,7 @@ function Picture({
 
 function RegionalMap({
   doc,
+  learning,
   active,
   select,
   correct,
@@ -107,12 +110,14 @@ function RegionalMap({
   selected,
 }: {
   doc: PackageDocument;
+  learning: boolean;
   active: string[];
   select?: (id: string) => void;
   correct?: string;
   wrong?: string;
   selected?: string;
 }) {
+  const offsets = learning ? learningOffsets(doc, active) : undefined;
   const host = useRef<HTMLDivElement>(null),
     svg = useRef<SVGSVGElement>(null),
     plus = useRef<HTMLButtonElement>(null),
@@ -150,10 +155,33 @@ function RegionalMap({
           {doc.layers.map((l, i) => {
             const enabled = active.includes(l.id);
             if (i && !enabled) return null;
+            const marker =
+              learning && l.kind === "point" ? learningMarker(l.id) : undefined;
             const line = l.kind === "line";
             return (
               <g key={l.id}>
+                {offsets &&
+                  l.items.map((f) => {
+                    const point = offsets.get(f.id);
+                    return (
+                      point && (
+                        <line
+                          key={f.id}
+                          x1={f.shape?.x}
+                          y1={f.shape?.y}
+                          x2={point.x}
+                          y2={point.y}
+                          stroke="#263b48"
+                          strokeWidth={2}
+                          pointerEvents="none"
+                        />
+                      )
+                    );
+                  })}
                 {l.items.map((f) => {
+                  const offset = offsets?.get(f.id);
+                  const x = offset?.x ?? f.shape?.x;
+                  const y = offset?.y ?? f.shape?.y;
                   const clickable = enabled && !!select;
                   const isCorrect = f.id === correct;
                   const color = isCorrect
@@ -164,11 +192,12 @@ function RegionalMap({
                         ? "var(--map-selected)"
                         : !enabled
                           ? "#d6dfe3"
-                          : line
-                            ? lineColor(l.id, i)
-                            : i
-                              ? ["#3063bf", "#94409d", "#187c64"][i % 3]
-                              : "var(--map-land)";
+                          : (marker?.color ??
+                            (line
+                              ? lineColor(l.id, i)
+                              : i
+                                ? ["#3063bf", "#94409d", "#187c64"][i % 3]
+                                : "var(--map-land)"));
                   const d = f.geometry
                     ? geographicPath(f.geometry)
                     : f.shape?.d;
@@ -216,18 +245,28 @@ function RegionalMap({
                         </>
                       ) : (
                         <>
-                          <circle
-                            cx={f.shape?.x}
-                            cy={f.shape?.y}
-                            r={isCorrect ? 10 : 6}
-                            fill={color}
-                            stroke="white"
-                            strokeWidth={isCorrect ? 4 : 1}
-                          />
+                          {marker?.path ? (
+                            <path
+                              d={marker.path}
+                              transform={`translate(${x} ${y}) scale(1.6)`}
+                              fill={color}
+                              stroke="white"
+                              strokeWidth={0.75}
+                            />
+                          ) : (
+                            <circle
+                              cx={x}
+                              cy={y}
+                              r={isCorrect ? 10 : 6}
+                              fill={color}
+                              stroke="white"
+                              strokeWidth={isCorrect ? 4 : 1}
+                            />
+                          )}
                           {isCorrect && (
                             <circle
-                              cx={f.shape?.x}
-                              cy={f.shape?.y}
+                              cx={x}
+                              cy={y}
                               r={15}
                               fill="none"
                               stroke="#00b85c"
@@ -235,12 +274,7 @@ function RegionalMap({
                               pointerEvents="none"
                             />
                           )}
-                          <circle
-                            cx={f.shape?.x}
-                            cy={f.shape?.y}
-                            r={11}
-                            fill="transparent"
-                          />
+                          <circle cx={x} cy={y} r={11} fill="transparent" />
                         </>
                       )}
                     </g>
@@ -313,28 +347,44 @@ export function PackageView({
       {!q && (
         <fieldset className="pack-layers">
           <legend>Kartenebenen</legend>
-          {doc.layers.map((l) => (
-            <label key={l.id}>
-              <input
-                type="checkbox"
-                checked={active.includes(l.id)}
-                onChange={(e) => {
-                  setChosen("");
-                  setEnabled(
-                    e.target.checked
-                      ? [...active, l.id]
-                      : active.filter((id) => id !== l.id),
-                  );
-                }}
-              />
-              {l.label}
-            </label>
-          ))}
+          {doc.layers.map((l) => {
+            const marker =
+              l.kind === "point" ? learningMarker(l.id) : undefined;
+            return (
+              <label key={l.id}>
+                <input
+                  type="checkbox"
+                  checked={active.includes(l.id)}
+                  onChange={(e) => {
+                    setChosen("");
+                    setEnabled(
+                      e.target.checked
+                        ? [...active, l.id]
+                        : active.filter((id) => id !== l.id),
+                    );
+                  }}
+                />
+                {marker && (
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="-6 -6 12 12"
+                    fill={marker.color}
+                    aria-hidden="true"
+                  >
+                    {marker.path ? <path d={marker.path} /> : <circle r="4" />}
+                  </svg>
+                )}
+                {l.label}
+              </label>
+            );
+          })}
         </fieldset>
       )}
       <div className={showInfo ? "map-explorer" : undefined}>
         <RegionalMap
           doc={doc}
+          learning={!q}
           active={active}
           select={
             q
@@ -367,6 +417,7 @@ export function PackageView({
                   <div className="country-header">
                     {feature.image && (
                       <Picture
+                        key={feature.image}
                         className="country-flag pack-image"
                         pack={pack}
                         name={feature.image}
@@ -382,6 +433,31 @@ export function PackageView({
                     <dl className="country-details">
                       <dt>{answerMode?.label || "Antwort"}</dt>
                       <dd>{feature.answer}</dd>
+                    </dl>
+                  )}
+                  {feature.length_km != null && (
+                    <dl className="country-details">
+                      <dt>Länge</dt>
+                      <dd>{germanNumber.format(feature.length_km)} km</dd>
+                    </dl>
+                  )}
+                  {feature.elevation_m != null && (
+                    <dl className="country-details">
+                      <dt>Höhe</dt>
+                      <dd>{germanNumber.format(feature.elevation_m)} m</dd>
+                    </dl>
+                  )}
+                  {feature.population && feature.population_year && (
+                    <dl className="country-details">
+                      <dt>
+                        Einwohnerzahl
+                        {feature.population_area &&
+                          ` · ${feature.population_area}`}
+                      </dt>
+                      <dd>
+                        {germanNumber.format(feature.population)} (
+                        {feature.population_year})
+                      </dd>
                     </dl>
                   )}
                   {feature.description && (
@@ -469,7 +545,11 @@ export function PackageTask({
                 disabled={locked}
                 onClick={() => onAnswer(o.id)}
               >
-                {flags ? "Flagge " + (i + 1) : o.label}
+                {flags
+                  ? "Flagge " + (i + 1)
+                  : p.format === "population"
+                    ? germanNumber.format(Number(o.label))
+                    : o.label}
               </button>
             </div>
           ))}

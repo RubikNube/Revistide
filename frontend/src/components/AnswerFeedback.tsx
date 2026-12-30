@@ -28,7 +28,8 @@ export default function AnswerFeedback({
     : countryQuestion
       ? countries.find((country) => country.code === selected)?.name
       : option
-        ? question.task_type === "population"
+        ? question.task_type === "population" ||
+          question.package?.format === "population"
           ? populationNumber.format(Number(option.label))
           : question.package?.format === "flags"
             ? "Flagge " + (question.options.indexOf(option) + 1)

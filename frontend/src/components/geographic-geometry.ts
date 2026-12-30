@@ -1,6 +1,12 @@
 import { geoEqualEarth, geoPath, geoArea } from "d3-geo";
 import type { GeoGeometry, GeoFeature, GeoSettings, Detail } from "../types";
 import { createPointMarker } from "./point-geometry";
+export const pointSymbols = {
+  triangle: "M0,-5L4.5,3.5L-4.5,3.5Z",
+  square: "M-4,-4H4V4H-4Z",
+  diamond: "M0,-5L4,0L0,5L-4,0Z",
+};
+
 export const defaultGeography = (): GeoSettings => ({
   style: {
     color: "#7c76c7",
@@ -127,14 +133,7 @@ export function createGeographicFeature(
       node.querySelector(".marker-dot")!.setAttribute("display", "none");
       const shape = document.createElementNS(ns, "path");
       shape.setAttribute("class", "marker-symbol");
-      shape.setAttribute(
-        "d",
-        symbol === "triangle"
-          ? "M0,-5L4.5,3.5L-4.5,3.5Z"
-          : symbol === "square"
-            ? "M-4,-4H4V4H-4Z"
-            : "M0,-5L4,0L0,5L-4,0Z",
-      );
+      shape.setAttribute("d", pointSymbols[symbol]);
       shape.dataset.symbolX = node.dataset.anchorX;
       shape.dataset.symbolY = node.dataset.anchorY;
       shape.setAttribute(

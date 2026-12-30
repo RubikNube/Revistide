@@ -13,6 +13,9 @@ test("regional feedback names both answers and highlights the correct point", as
   });
   expect(collection.ok()).toBeTruthy();
   const { package: pack } = (await collection.json()) as Collection;
+  const gb = (await (
+    await request.get(`${api}/collections/pack-gb`, { headers })
+  ).json()) as Collection;
   const lake = "nature-naturschutzgebiet-galenbecker-see";
   const park = "nature-naturpark-flusslandschaft-peenetal";
   const session: Session = {
@@ -52,6 +55,19 @@ test("regional feedback names both answers and highlights the correct point", as
         options: [],
         response: null,
       })),
+      {
+        id: "Stonehenge",
+        task_type: "package",
+        prompt: "Wo liegt Stonehenge?",
+        package: {
+          ...gb.package!,
+          layer: "sight",
+          format: "map",
+          highlight: false,
+        },
+        options: [],
+        response: null,
+      },
     ],
   };
   await page.addInitScript(() =>
@@ -66,7 +82,9 @@ test("regional feedback names both answers and highlights the correct point", as
   await page.route(`**/api/v1/sessions/${session.id}/answers`, (route) => {
     const { selected } = route.request().postDataJSON();
     const question = session.questions[session.cursor];
-    const expected = ["map-rostock", lake, park][session.cursor];
+    const expected = ["map-rostock", lake, park, "sight-stonehenge"][
+      session.cursor
+    ];
     question.package!.target = expected;
     question.response = {
       selected,
@@ -116,6 +134,17 @@ test("regional feedback names both answers and highlights the correct point", as
   await page.emulateMedia({ colorScheme: "light" });
   await point(park).press("Enter");
   await expect(point(park).locator(ring)).toBeVisible();
+  await next.click();
+  await expect(point("sight-tower-bridge")).toBeVisible();
+  await expect(page.locator(".pack-image")).toHaveCount(0);
+  await point("sight-tower-bridge").press("Enter");
+  await page.getByRole("button", { name: "Stonehenge vergrößern" }).click();
+  await expect(page.locator(".image-dialog img")).toHaveAttribute(
+    "alt",
+    "Stonehenge",
+  );
+  await page.getByRole("button", { name: "Bild schließen" }).click();
+  await expect(page.locator(".image-dialog")).toHaveCount(0);
 });
 
 test("imports and exports a regional package and checks each quiz mode", async ({
@@ -207,6 +236,81 @@ test("imports and exports a regional package and checks each quiz mode", async (
   await button("Bild schließen").click();
   await button("Informationen schließen").click();
 
+  await source.selectOption({ label: "Großbritannien" });
+  await expect(page.locator(".pack-target")).toHaveCount(3);
+  const rivers = page.getByLabel("Flüsse", { exact: true });
+  await rivers.check();
+  await button("Themse").press("Enter");
+  await expect(info.getByText("Länge", { exact: true })).toBeVisible();
+  await expect(info.getByText("346 km", { exact: true })).toBeVisible();
+  await button("Dee (Schottland)").press("Enter");
+  await expect(info.getByText("140 km", { exact: true })).toBeVisible();
+  await button("Dee (Wales)").press("Enter");
+  await expect(info.getByText("112 km", { exact: true })).toBeVisible();
+  await rivers.uncheck();
+  await page.getByLabel("Städte", { exact: true }).check();
+  await expect(page.locator(".pack-target")).toHaveCount(33);
+  await button("London").click();
+  await expect(info.getByText("Länge", { exact: true })).toHaveCount(0);
+  await expect(info).toContainText("Einwohnerzahl · Greater London");
+  await expect(info).toContainText("8.799.728 (2021)");
+  await expect(info.getByRole("heading", { name: "London" })).toBeVisible();
+  await button("Informationen schließen").click();
+  await page.getByLabel("Sehenswürdigkeiten", { exact: true }).check();
+  await page.getByLabel("Berge", { exact: true }).check();
+  await expect(button("Ben Nevis").locator("path")).toHaveAttribute(
+    "d",
+    "M0,-5L4.5,3.5L-4.5,3.5Z",
+  );
+  await button("Ben Nevis").click();
+  await expect(info.getByText("Höhe", { exact: true })).toBeVisible();
+  await expect(info.getByText("1.345 m", { exact: true })).toBeVisible();
+  await button("Ben Nevis vergrößern").click();
+  await expect(page.locator(".image-dialog img")).toHaveAttribute(
+    "alt",
+    "Ben Nevis",
+  );
+  await button("Bild schließen").click();
+  await expect(button("York Minster").locator("path")).toHaveAttribute(
+    "d",
+    "M0,-5L4,0L0,5L-4,0Z",
+  );
+  await expect(button("York").locator('circle[r="6"]')).toBeVisible();
+  await expect(map.locator("line").first()).toBeVisible();
+  await page.emulateMedia({ colorScheme: "dark" });
+  for (const name of [
+    "York",
+    "York Minster",
+    "Edinburgh",
+    "Edinburgh Castle",
+    "Tower Bridge",
+    "London",
+  ]) {
+    await button(name).click();
+    await expect(
+      info.getByRole("heading", { name, exact: true }),
+    ).toBeVisible();
+  }
+  await expect(info.getByText("Höhe", { exact: true })).toHaveCount(0);
+  await button("London vergrößern").click();
+  await expect(page.locator(".image-dialog img")).toHaveAttribute(
+    "alt",
+    "London",
+  );
+  await button("Bild schließen").click();
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.getByLabel("Städte", { exact: true }).uncheck();
+  await page.getByLabel("Berge", { exact: true }).uncheck();
+  await expect(map.locator("line")).toHaveCount(0);
+  await button("Jarlshof").click();
+  await expect(info).toContainText("Shetlandinseln");
+  await button("Jarlshof vergrößern").click();
+  await expect(page.locator(".image-dialog img")).toBeVisible();
+  await button("Bild schließen").click();
+  await button("Informationen schließen").click();
+  await button("Vergrößern").click();
+  await button("Zurücksetzen").click();
+
   await source.selectOption({ label: "Färöer-Inseln" });
   await expect(page.locator(".pack-target")).toHaveCount(18);
   const smallIsland = button("Lítla Dímun");
@@ -271,6 +375,17 @@ test("imports and exports a regional package and checks each quiz mode", async (
     "Bilderquiz",
     "Färöer-Mix",
   ]);
+  await source.selectOption({ label: "Großbritannien" });
+  await expect(mode.locator("option")).toHaveText([
+    "Landesteile",
+    "Hauptstädte",
+    "Städte",
+    "Einwohnerzahl",
+    "Flüsse",
+    "Berge",
+    "Sehenswürdigkeiten",
+    "Großbritannien-Mix",
+  ]);
   await source.selectOption({ label: "Zwei Inseln" });
   const id = await source.inputValue();
   await button("Quiz starten").click();
@@ -334,6 +449,16 @@ test("imports and exports a regional package and checks each quiz mode", async (
       "photo",
       "mix",
     ],
+    gb: [
+      "map",
+      "capital",
+      "city",
+      "population",
+      "river",
+      "mountain",
+      "sight",
+      "mix",
+    ],
     faroe: ["island", "place", "sight", "photo", "mix"],
   })) {
     for (const topic of modes) {
@@ -343,19 +468,25 @@ test("imports and exports a regional package and checks each quiz mode", async (
           data: { mode: "quiz", collection_id: "pack-" + region, topic },
         })
       ).json();
+      const shortRounds: Record<string, Record<string, number>> = {
+        gb: { map: 3, capital: 3 },
+        mv: { map: 8, seat: 8 },
+        bayern: { map: 7, seat: 7 },
+        faroe: { sight: 9, photo: 9 },
+      };
       expect(session.questions).toHaveLength(
-        topic === "seat" || topic === "map"
-          ? region === "mv"
-            ? 8
-            : 7
-          : region === "faroe" && ["sight", "photo"].includes(topic)
-            ? 9
-            : 10,
+        shortRounds[region]?.[topic] ?? 10,
       );
       if (topic === "mix")
         expect(
           new Set(session.questions.map((q) => q.package?.layer)).size,
-        ).toBe(region === "faroe" ? 3 : 7);
+        ).toBe(region === "faroe" ? 3 : region === "gb" ? 5 : 7);
+      if (region === "gb" && topic === "capital") {
+        for (const question of session.questions) {
+          expect(question.options).toHaveLength(4);
+          expect(question.package?.highlight).toBe(true);
+        }
+      }
       const q = session.questions[0];
       if (["flag", "photo"].includes(topic)) {
         // If the photo fails to load, the choices must stay disabled until the retry succeeds.
@@ -391,6 +522,52 @@ test("imports and exports a regional package and checks each quiz mode", async (
       ).json();
       // Avoid leaving package corrections in the shared review queue.
       const { layer, format, target, image } = q.package!;
+      if (region === "gb" && topic === "sight") {
+        const exported = await request.get(
+          api + "/packages/pack-gb/" + q.package!.version + "/export",
+          { headers },
+        );
+        expect(
+          (await exported.body()).equals(
+            readFileSync("../server/data/packages/gb.zip"),
+          ),
+        ).toBeTruthy();
+      }
+      if (format === "population") {
+        await page.reload();
+        await expect(page.locator(".choice")).toHaveCount(4);
+        await expect(page.locator(".mapHost")).toHaveCount(0);
+        const cities = doc.layers.find(
+          (l: { id: string }) => l.id === "city",
+        ).items;
+        const city = cities.find(
+          (c: {
+            name: string;
+            population_area?: string;
+            population_year: number;
+          }) =>
+            q.prompt ===
+            `Wie viele Einwohner hatte ${c.population_area ?? c.name} ungefähr (${c.population_year})?`,
+        );
+        const rounded = Number(city.population.toPrecision(2)).toLocaleString(
+          "de-DE",
+        );
+        await button(rounded).click();
+        await expect(page.locator(".quiz-header > .feedback")).toContainText(
+          `Richtig! Das ist ${city.population_area ?? city.name}: ca. ${rounded} Einwohner (${city.population_year})`,
+        );
+        await expect(
+          info.getByRole("heading", { name: city.name }),
+        ).toBeVisible();
+        await expect(info).toContainText(
+          city.population.toLocaleString("de-DE"),
+        );
+        await expect(
+          page.locator(`[data-feature-id="${city.id}"] circle[r="10"]`),
+        ).toBeVisible();
+        await request.delete(api + "/sessions/" + session.id, { headers });
+        continue;
+      }
       const items: {
         id: string;
         name: string;

@@ -1,5 +1,5 @@
 //! Built-in topics compose reusable task interactions and share learning identities.
-use crate::tasks::{self, OptionChoice, Question, Task, TaskHandler};
+use crate::tasks::{self, Question, Task, TaskHandler};
 use rand::seq::SliceRandom;
 use serde_json::{Value, json};
 use std::collections::HashSet;
@@ -152,10 +152,6 @@ pub fn select(
 }
 pub struct WorldTask;
 pub static WORLD: WorldTask = WorldTask;
-fn rounded(n: f64) -> f64 {
-    let factor = 10_f64.powf(n.log10().floor() - 1.0);
-    (n / factor).round() * factor
-}
 impl TaskHandler for WorldTask {
     fn validate(&self, payload: &Value) -> Result<(), String> {
         tasks::handler("country")?.validate(payload)
@@ -189,27 +185,12 @@ impl TaskHandler for WorldTask {
                     tasks::text(&task.payload, "name"),
                     task.payload["populationYear"]
                 );
-                let mut ranks = [0, 1, 2, 3];
-                ranks.shuffle(&mut rand::rng());
-                let rank = ranks[0];
-                q.expected = uuid::Uuid::new_v4().to_string();
-                q.options = (0..4)
-                    .map(|i| OptionChoice {
-                        id: if i == rank {
-                            q.expected.clone()
-                        } else {
-                            uuid::Uuid::new_v4().to_string()
-                        },
-                        label: format!("{:.0}", rounded(population * 2_f64.powi(i - rank))),
-                    })
-                    .collect();
-                q.answer_label = format!(
-                    "{}: ca. {:.0} Einwohner ({})",
+                tasks::population_choices(
+                    &mut q,
+                    population,
                     tasks::text(&task.payload, "name"),
-                    rounded(population),
-                    task.payload["populationYear"]
+                    &task.payload["populationYear"],
                 );
-                q.options.shuffle(&mut rand::rng());
             }
             _ => {}
         }

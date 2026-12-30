@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("region", nargs="?", choices=("faroe", "mv"), default="faroe")
+    parser.add_argument("region", nargs="?", choices=("faroe", "mv", "gb"), default="faroe")
     parser.add_argument("--photos", type=Path, help="directory with all prepared package images")
     args = parser.parse_args()
 
@@ -25,7 +25,7 @@ def main():
     }
     if args.photos:
         files.update({name: (args.photos / name).read_bytes() for name in photos})
-    else:
+    elif photos:
         with ZipFile(archive) as existing:
             files.update({name: existing.read(name) for name in photos})
 

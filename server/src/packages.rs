@@ -10,11 +10,12 @@ use std::{
     sync::LazyLock,
 };
 
-pub const ORIGINALS: [(&str, &[u8]); 4] = [
+pub const ORIGINALS: [(&str, &[u8]); 5] = [
     ("pack-usa", include_bytes!("../data/packages/usa.zip")),
     ("pack-bayern", include_bytes!("../data/packages/bayern.zip")),
     ("pack-mv", include_bytes!("../data/packages/mv.zip")),
     ("pack-faroe", include_bytes!("../data/packages/faroe.zip")),
+    ("pack-gb", include_bytes!("../data/packages/gb.zip")),
 ];
 pub struct Package {
     pub document: Value,
@@ -164,6 +165,29 @@ pub fn parse(bytes: &[u8], id: &str, builtin: bool) -> Result<Package> {
                 "Ungültige oder doppelte ID"
             );
             field(item, "name")?;
+            ensure!(
+                item["length_km"].is_null() || item["length_km"].as_f64().is_some_and(|n| n > 0.0),
+                "Länge in Kilometern muss positiv sein"
+            );
+            ensure!(
+                item["elevation_m"].is_null() || item["elevation_m"].is_i64(),
+                "Höhe in ganzen Metern erwartet"
+            );
+            if ["population", "population_year", "population_area"]
+                .iter()
+                .any(|key| !item[key].is_null())
+            {
+                ensure!(
+                    matches!(
+                        item["population"].as_u64(),
+                        Some(10..=9_007_199_254_740_991)
+                    ) && matches!(item["population_year"].as_u64(), Some(1000..=9999)),
+                    "Ungültige Einwohnerzahl oder Jahresangabe"
+                );
+                if !item["population_area"].is_null() {
+                    field(item, "population_area")?;
+                }
+            }
             if !item["geometry"].is_null() {
                 crate::geography::validate_geometry(&item["geometry"], &mut count)
                     .map_err(anyhow::Error::msg)?;
@@ -250,7 +274,7 @@ pub fn parse(bytes: &[u8], id: &str, builtin: bool) -> Result<Package> {
         ensure!(
             matches!(
                 format,
-                "map" | "text" | "flags" | "photo" | "image_map" | "text_map"
+                "map" | "text" | "flags" | "photo" | "image_map" | "text_map" | "population"
             ),
             "Unbekannter Modus"
         );
@@ -297,8 +321,18 @@ pub fn parse(bytes: &[u8], id: &str, builtin: bool) -> Result<Package> {
                 Value::Null
             };
             let target = text(item, "id");
-            let prompt = field(m, "prompt")?
-                .replace("{name}", text(item, "name"))
+            let mut prompt = field(m, "prompt")?.to_owned();
+            let name = if format == "population" {
+                ensure!(item["population"].is_number(), "Einwohnerzahl fehlt");
+                prompt = prompt.replace("{population_year}", &item["population_year"].to_string());
+                item["population_area"]
+                    .as_str()
+                    .unwrap_or(text(item, "name"))
+            } else {
+                text(item, "name")
+            };
+            let prompt = prompt
+                .replace("{name}", name)
                 .replace("{answer}", text(item, "answer"));
             let image = if matches!(format, "photo" | "image_map") {
                 item["image"].clone()
@@ -311,7 +345,20 @@ pub fn parse(bytes: &[u8], id: &str, builtin: bool) -> Result<Package> {
                 + text(item, "description").len()
                 + text(item, "wikipedia_url").len();
             ensure!(payload_size < 16000000, "Zu viele Aufgabendaten");
-            tasks.push((format!("{mode}:{target}"),json!({"mode":mode,"topic_label":format!("{title} · {}",text(m,"label")),"target":target,"name":item["name"],"prompt":prompt,"answer":label,"groups":groups,"description":item["description"],"wikipedia_url":item["wikipedia_url"],"package":{"id":id,"version":version,"layer":layer["id"],"format":format,"image":image,"highlight":m["highlight"]==true}})));
+            let mut payload = json!({
+                "mode": mode, "topic_label": format!("{title} · {}", text(m, "label")),
+                "target": target, "name": name, "prompt": prompt, "answer": label,
+                "groups": groups, "description": item["description"], "wikipedia_url": item["wikipedia_url"],
+                "package": {
+                    "id": id, "version": version, "layer": layer["id"], "format": format,
+                    "image": image, "highlight": m["highlight"] == true
+                }
+            });
+            if format == "population" {
+                payload["population"] = item["population"].clone();
+                payload["population_year"] = item["population_year"].clone();
+            }
+            tasks.push((format!("{mode}:{target}"), payload));
         }
     }
     for m in list(&doc, "modes")?
@@ -333,6 +380,31 @@ pub fn parse(bytes: &[u8], id: &str, builtin: bool) -> Result<Package> {
         tasks,
     })
 }
+
+// Ignore information card details when comparing maps for quiz progress.
+// Changes to population prompts and answers are checked per task below.
+fn base_document(mut document: Value) -> Value {
+    document["credits"] = Value::Null;
+    if let Some(modes) = document["modes"].as_array_mut() {
+        modes.retain(|m| m["format"] != "population");
+    }
+    for layer in document["layers"].as_array_mut().into_iter().flatten() {
+        for item in layer["items"].as_array_mut().into_iter().flatten() {
+            for key in [
+                "image",
+                "elevation_m",
+                "length_km",
+                "population",
+                "population_year",
+                "population_area",
+            ] {
+                item[key] = Value::Null;
+            }
+        }
+    }
+    document
+}
+
 pub async fn install(
     tx: &mut Transaction<'_, Sqlite>,
     p: &Package,
@@ -340,6 +412,24 @@ pub async fn install(
 ) -> Result<(), sqlx::Error> {
     let id = text(&p.catalog, "id");
     let version = text(&p.catalog["package"], "version");
+    let same_base = if archive.is_none()
+        && p.tasks.iter().all(|(_, task)| {
+            matches!(
+                text(&task["package"], "format"),
+                "map" | "text" | "population"
+            )
+        }) {
+        sqlx::query_scalar::<_, String>(
+            "SELECT document FROM packages JOIN package_snapshots USING(id, version) WHERE id=?",
+        )
+        .bind(id)
+        .fetch_optional(&mut **tx)
+        .await?
+        .and_then(|doc| serde_json::from_str::<Value>(&doc).ok())
+        .is_some_and(|old| base_document(old) == base_document(p.document.clone()))
+    } else {
+        false
+    };
     sqlx::query("INSERT INTO collections(id,title,builtin) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET deleted=0,title=excluded.title").bind(id).bind(text(&p.catalog,"title")).bind(archive.is_none()).execute(&mut **tx).await?;
     sqlx::query("INSERT INTO packages VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET version=excluded.version,catalog=excluded.catalog")
         .bind(id)
@@ -359,7 +449,20 @@ pub async fn install(
         .execute(&mut **tx)
         .await?;
     for (local, data) in &p.tasks {
-        sqlx::query("INSERT INTO tasks(id,collection_id,local_id,kind,payload) VALUES(?,?,?,'package',?) ON CONFLICT(id) DO UPDATE SET active=1, payload=excluded.payload,version=tasks.version+(tasks.payload<>excluded.payload)").bind(format!("{id}:{local}")).bind(id).bind(local).bind(data.to_string()).execute(&mut **tx).await?;
+        sqlx::query(
+            "INSERT INTO tasks(id,collection_id,local_id,kind,payload) VALUES(?,?,?,'package',?)
+            ON CONFLICT(id) DO UPDATE SET active=1, payload=excluded.payload,
+            version=tasks.version+CASE WHEN ? THEN
+                json_remove(tasks.payload,'$.package.version') <> json_remove(excluded.payload,'$.package.version')
+            ELSE tasks.payload<>excluded.payload END",
+        )
+        .bind(format!("{id}:{local}"))
+        .bind(id)
+        .bind(local)
+        .bind(data.to_string())
+        .bind(same_base)
+        .execute(&mut **tx)
+        .await?;
     }
     Ok(())
 }
@@ -434,7 +537,10 @@ impl TaskHandler for Regional {
             .filter(|o| o.collection_id == t.collection_id && o.payload["mode"] == p["mode"]);
         let format = text(&p["package"], "format");
         q.answer_label = text(p, "name").to_owned();
-        if matches!(format, "text" | "flags" | "photo") {
+        if format == "population" {
+            let population = p["population"].as_f64().ok_or("Einwohnerzahl fehlt.")?;
+            tasks::population_choices(&mut q, population, text(p, "name"), &p["population_year"]);
+        } else if matches!(format, "text" | "flags" | "photo") {
             let mut labels = vec![];
             if let Some(groups) = p["groups"].as_array() {
                 for g in groups {
@@ -484,6 +590,110 @@ pub fn original(id: &str) -> Option<&'static Package> {
 fn builtins() {
     assert_eq!(BUILTINS[0].tasks.len(), 242);
     assert_eq!(BUILTINS[1].tasks.len(), 166);
+}
+
+#[test]
+fn gb_has_complete_map_and_capital_questions() {
+    let package = original("pack-gb").unwrap();
+    assert_eq!(package.tasks.len(), 116);
+    let credits = text(&package.document, "credits");
+    let cities = &package.document["layers"][1];
+    assert_eq!(cities["id"], "city");
+    for city in list(cities, "items").unwrap() {
+        let id = text(city, "id");
+        if matches!(id, "city-aberystwyth" | "city-fort-william") {
+            continue;
+        }
+        assert_eq!(city["image"], format!("{id}.png"));
+        assert!(credits.contains(&format!("\n{} ", text(city, "name"))));
+    }
+    let rivers = &package.document["layers"][2];
+    assert_eq!(rivers["id"], "river");
+    for river in list(rivers, "items").unwrap() {
+        assert!(river["length_km"].as_u64().is_some_and(|km| km > 0));
+    }
+    for id in ["mountain", "sight"] {
+        let layer = list(&package.document, "layers")
+            .unwrap()
+            .iter()
+            .find(|layer| layer["id"] == id)
+            .unwrap();
+        for item in list(layer, "items").unwrap() {
+            if id == "mountain" {
+                assert!(item["elevation_m"].as_u64().is_some_and(|m| m > 0));
+            }
+            assert_eq!(item["image"], format!("{}.jpg", text(item, "id")));
+            assert!(credits.contains(&format!("\n{} · ", text(item, "name"))));
+        }
+    }
+    assert!(
+        package
+            .tasks
+            .iter()
+            .all(|(_, task)| task["package"]["image"].is_null())
+    );
+    for (mode, count) in [
+        ("map", 3),
+        ("capital", 3),
+        ("city", 30),
+        ("population", 30),
+        ("river", 15),
+        ("mountain", 15),
+        ("sight", 20),
+    ] {
+        let questions = package.tasks.iter().filter(|(_, t)| t["mode"] == mode);
+        assert_eq!(questions.count(), count, "{mode}");
+    }
+    for (country, capital) in [
+        ("england", "London"),
+        ("schottland", "Edinburgh"),
+        ("wales", "Cardiff"),
+    ] {
+        let key = format!("capital:map-{country}");
+        let (_, question) = package.tasks.iter().find(|(id, _)| id == &key).unwrap();
+        assert_eq!(question["answer"], capital);
+        assert_eq!(question["package"]["highlight"], true);
+    }
+}
+
+#[test]
+fn gb_population_choices_are_distinct_and_rounded() {
+    let gb = original("pack-gb").unwrap();
+    assert_eq!(list(&gb.document, "modes").unwrap().len(), 8);
+    for (id, payload) in gb.tasks.iter().filter(|(_, p)| p["mode"] == "population") {
+        let task = Task {
+            id: format!("pack-gb:{id}"),
+            local_id: id.clone(),
+            kind: "package".into(),
+            collection_id: "pack-gb".into(),
+            version: 1,
+            payload: payload.clone(),
+        };
+        let q = Regional.generate(&task, &[]).unwrap();
+        assert_eq!(q.options.len(), 4);
+        assert_eq!(
+            q.options
+                .iter()
+                .map(|o| &o.label)
+                .collect::<HashSet<_>>()
+                .len(),
+            4
+        );
+        let answer = q.options.iter().find(|o| o.id == q.expected).unwrap();
+        assert!(q.prompt.contains(&payload["population_year"].to_string()));
+        match id.as_str() {
+            "population:city-london" => {
+                assert_eq!(answer.label, "8800000");
+                assert_eq!(
+                    q.answer_label,
+                    "Greater London: ca. 8.800.000 Einwohner (2021)"
+                );
+            }
+            "population:city-brighton" => assert_eq!(answer.label, "280000"),
+            "population:city-fort-william" => assert_eq!(answer.label, "5600"),
+            _ => {}
+        }
+    }
 }
 
 #[test]

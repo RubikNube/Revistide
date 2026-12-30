@@ -1,0 +1,797 @@
+{
+  "schema_version": 1,
+  "id": "gb",
+  "title": "Großbritannien",
+  "layers": [
+    {
+      "id": "map",
+      "label": "Landesteile",
+      "kind": "area",
+      "items": [
+        {
+          "id": "map-england",
+          "name": "England",
+          "description": "England nimmt den größten Teil der Insel ein. Die Hauptstadt London liegt an der Themse.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/England",
+          "answer": "London",
+          "groups": [
+            [
+              "Manchester"
+            ],
+            [
+              "Birmingham"
+            ],
+            [
+              "Liverpool"
+            ]
+          ]
+        },
+        {
+          "id": "map-schottland",
+          "name": "Schottland",
+          "description": "Zu Schottland gehören auch die Hebriden, Orkney und Shetland. Die Hauptstadt ist Edinburgh.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Schottland",
+          "answer": "Edinburgh",
+          "groups": [
+            [
+              "Glasgow"
+            ],
+            [
+              "Aberdeen"
+            ],
+            [
+              "Dundee"
+            ]
+          ]
+        },
+        {
+          "id": "map-wales",
+          "name": "Wales",
+          "description": "Wales liegt westlich von England. Seine Hauptstadt Cardiff heißt auf Walisisch Caerdydd.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Wales",
+          "answer": "Cardiff",
+          "groups": [
+            [
+              "Swansea"
+            ],
+            [
+              "Newport"
+            ],
+            [
+              "Wrexham"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "label": "Städte",
+      "kind": "point",
+      "items": [
+        {
+          "id": "city-london",
+          "name": "London",
+          "description": "Die britische Hauptstadt liegt an der Themse.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/London",
+          "population": 8799728,
+          "population_year": 2021,
+          "population_area": "Greater London",
+          "image": "city-london.png"
+        },
+        {
+          "id": "city-birmingham",
+          "name": "Birmingham",
+          "description": "Die Stadt in den West Midlands war ein Zentrum der Metallverarbeitung.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Birmingham",
+          "population": 1121375,
+          "population_year": 2021,
+          "image": "city-birmingham.png"
+        },
+        {
+          "id": "city-manchester",
+          "name": "Manchester",
+          "description": "Die Baumwollindustrie prägte das Wachstum der Stadt.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Manchester",
+          "population": 470405,
+          "population_year": 2021,
+          "image": "city-manchester.png"
+        },
+        {
+          "id": "city-liverpool",
+          "name": "Liverpool",
+          "description": "Am Mersey liegt die Heimatstadt der Beatles.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Liverpool",
+          "population": 506565,
+          "population_year": 2021,
+          "image": "city-liverpool.png"
+        },
+        {
+          "id": "city-leeds",
+          "name": "Leeds",
+          "description": "Der Fluss Aire durchquert die Stadt in West Yorkshire.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Leeds",
+          "population": 536280,
+          "population_year": 2021,
+          "image": "city-leeds.png"
+        },
+        {
+          "id": "city-sheffield",
+          "name": "Sheffield",
+          "description": "Die Stadt am Rand des Peak District ist für ihre Stahlindustrie bekannt.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Sheffield",
+          "population": 500535,
+          "population_year": 2021,
+          "image": "city-sheffield.png"
+        },
+        {
+          "id": "city-newcastle-upon-tyne",
+          "name": "Newcastle upon Tyne",
+          "description": "Die Tyne Bridge verbindet Newcastle mit Gateshead.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Newcastle_upon_Tyne",
+          "population": 286445,
+          "population_year": 2021,
+          "image": "city-newcastle-upon-tyne.png"
+        },
+        {
+          "id": "city-york",
+          "name": "York",
+          "description": "Eine mittelalterliche Stadtmauer umgibt große Teile der Altstadt.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/York",
+          "population": 141685,
+          "population_year": 2021,
+          "image": "city-york.png"
+        },
+        {
+          "id": "city-kingston-upon-hull",
+          "name": "Kingston upon Hull",
+          "description": "Hier mündet der River Hull in den Humber.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kingston_upon_Hull",
+          "population": 270810,
+          "population_year": 2021,
+          "image": "city-kingston-upon-hull.png"
+        },
+        {
+          "id": "city-nottingham",
+          "name": "Nottingham",
+          "description": "Die Stadt ist eng mit der Sage von Robin Hood verbunden.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Nottingham",
+          "population": 299790,
+          "population_year": 2021,
+          "image": "city-nottingham.png"
+        },
+        {
+          "id": "city-leicester",
+          "name": "Leicester",
+          "description": "In der Kathedrale wurde Richard III. erneut bestattet.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Leicester",
+          "population": 406580,
+          "population_year": 2021,
+          "image": "city-leicester.png"
+        },
+        {
+          "id": "city-norwich",
+          "name": "Norwich",
+          "description": "Die Stadt liegt am Fluss Wensum in Norfolk.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Norwich",
+          "population": 200770,
+          "population_year": 2021,
+          "image": "city-norwich.png"
+        },
+        {
+          "id": "city-cambridge",
+          "name": "Cambridge",
+          "description": "Hinter den Colleges der Universität fließt der Cam.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Cambridge",
+          "population": 152740,
+          "population_year": 2021,
+          "image": "city-cambridge.png"
+        },
+        {
+          "id": "city-oxford",
+          "name": "Oxford",
+          "description": "Die Themse wird in der Universitätsstadt auch Isis genannt.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Oxford",
+          "population": 170805,
+          "population_year": 2021,
+          "image": "city-oxford.png"
+        },
+        {
+          "id": "city-bristol",
+          "name": "Bristol",
+          "description": "Die Clifton Suspension Bridge überspannt die Schlucht des Avon.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Bristol",
+          "population": 425215,
+          "population_year": 2021,
+          "image": "city-bristol.png"
+        },
+        {
+          "id": "city-plymouth",
+          "name": "Plymouth",
+          "description": "Von hier stach die Mayflower 1620 in Richtung Amerika in See.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Plymouth",
+          "population": 266955,
+          "population_year": 2021,
+          "image": "city-plymouth.png"
+        },
+        {
+          "id": "city-exeter",
+          "name": "Exeter",
+          "description": "Die Kathedralstadt am Exe liegt in Devon.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Exeter",
+          "population": 126175,
+          "population_year": 2021,
+          "image": "city-exeter.png"
+        },
+        {
+          "id": "city-southampton",
+          "name": "Southampton",
+          "description": "Hier begann die Jungfernfahrt der Titanic.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Southampton",
+          "population": 249620,
+          "population_year": 2021,
+          "image": "city-southampton.png"
+        },
+        {
+          "id": "city-brighton",
+          "name": "Brighton",
+          "description": "Der Badeort am Ärmelkanal ist für seinen Pier bekannt.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Brighton",
+          "population": 277105,
+          "population_year": 2021,
+          "population_area": "Brighton and Hove",
+          "image": "city-brighton.png"
+        },
+        {
+          "id": "city-canterbury",
+          "name": "Canterbury",
+          "description": "Hier hat der Erzbischof von Canterbury seinen Sitz.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Canterbury",
+          "population": 55090,
+          "population_year": 2021,
+          "image": "city-canterbury.png"
+        },
+        {
+          "id": "city-cardiff",
+          "name": "Cardiff",
+          "description": "Die Hauptstadt von Wales liegt an der Mündung des Taff.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Cardiff",
+          "population": 348535,
+          "population_year": 2021,
+          "image": "city-cardiff.png"
+        },
+        {
+          "id": "city-swansea",
+          "name": "Swansea",
+          "description": "Die Stadt an der Südküste von Wales heißt auf Walisisch Abertawe.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Swansea",
+          "population": 170085,
+          "population_year": 2021,
+          "image": "city-swansea.png"
+        },
+        {
+          "id": "city-wrexham",
+          "name": "Wrexham",
+          "description": "Die Stadt liegt im Nordosten von Wales nahe der englischen Grenze.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Wrexham",
+          "population": 44785,
+          "population_year": 2021,
+          "image": "city-wrexham.png"
+        },
+        {
+          "id": "city-aberystwyth",
+          "name": "Aberystwyth",
+          "description": "Die Universitätsstadt liegt an der Cardigan Bay.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Aberystwyth",
+          "population": 14640,
+          "population_year": 2021
+        },
+        {
+          "id": "city-edinburgh",
+          "name": "Edinburgh",
+          "description": "Über der Altstadt erhebt sich das Edinburgh Castle.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Edinburgh",
+          "population": 506520,
+          "population_year": 2020,
+          "image": "city-edinburgh.png"
+        },
+        {
+          "id": "city-glasgow",
+          "name": "Glasgow",
+          "description": "Der Schiffbau am Clyde prägte die größte Stadt Schottlands.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Glasgow",
+          "population": 632350,
+          "population_year": 2020,
+          "image": "city-glasgow.png"
+        },
+        {
+          "id": "city-aberdeen",
+          "name": "Aberdeen",
+          "description": "Viele Gebäude der Hafenstadt bestehen aus grauem Granit.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Aberdeen",
+          "population": 198590,
+          "population_year": 2020,
+          "image": "city-aberdeen.png"
+        },
+        {
+          "id": "city-dundee",
+          "name": "Dundee",
+          "description": "Die Stadt liegt am Nordufer des Firth of Tay.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Dundee",
+          "population": 148210,
+          "population_year": 2020,
+          "image": "city-dundee.png"
+        },
+        {
+          "id": "city-inverness",
+          "name": "Inverness",
+          "description": "Der River Ness fließt hier in den Moray Firth.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Inverness",
+          "population": 47790,
+          "population_year": 2020,
+          "image": "city-inverness.png"
+        },
+        {
+          "id": "city-fort-william",
+          "name": "Fort William",
+          "description": "Der Ort am Loch Linnhe liegt nahe dem Ben Nevis.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Fort_William_(Highland)",
+          "population": 5600,
+          "population_year": 2020
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "label": "Flüsse",
+      "kind": "line",
+      "items": [
+        {
+          "id": "river-themse",
+          "name": "Themse",
+          "description": "Die Themse fließt durch Oxford und London zur Nordsee.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Themse",
+          "length_km": 346
+        },
+        {
+          "id": "river-severn",
+          "name": "Severn",
+          "description": "Der längste Fluss Großbritanniens entspringt in Wales.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Severn",
+          "length_km": 354
+        },
+        {
+          "id": "river-trent",
+          "name": "Trent",
+          "description": "Trent und Ouse bilden gemeinsam den Humber.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/River_Trent",
+          "length_km": 297
+        },
+        {
+          "id": "river-great-ouse",
+          "name": "Great Ouse",
+          "description": "Der Fluss durchquert die Fens und mündet in die Bucht The Wash.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/River_Great_Ouse",
+          "length_km": 230
+        },
+        {
+          "id": "river-wye",
+          "name": "Wye",
+          "description": "Der Wye bildet abschnittsweise die Grenze zwischen Wales und England.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/River_Wye",
+          "length_km": 250
+        },
+        {
+          "id": "river-tweed",
+          "name": "Tweed",
+          "description": "Bei Berwick-upon-Tweed erreicht der Fluss die Nordsee.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Tweed_(Nordsee)",
+          "length_km": 155
+        },
+        {
+          "id": "river-tay",
+          "name": "Tay",
+          "description": "Der Tay fließt durch Perth zum Firth of Tay.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/River_Tay",
+          "length_km": 188
+        },
+        {
+          "id": "river-clyde",
+          "name": "Clyde",
+          "description": "Der Clyde fließt durch Glasgow zum Firth of Clyde.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Clyde_(Fluss)",
+          "length_km": 176
+        },
+        {
+          "id": "river-spey",
+          "name": "Spey",
+          "description": "Im Tal des Spey liegen zahlreiche Whiskybrennereien.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Spey",
+          "length_km": 172
+        },
+        {
+          "id": "river-dee-schottland",
+          "name": "Dee (Schottland)",
+          "description": "Der schottische Dee fließt am Schloss Balmoral vorbei nach Aberdeen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Dee_(Nordsee)",
+          "length_km": 140
+        },
+        {
+          "id": "river-tyne",
+          "name": "Tyne",
+          "description": "Der Tyne fließt durch Newcastle in die Nordsee.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/River_Tyne_(England)",
+          "length_km": 118
+        },
+        {
+          "id": "river-tees",
+          "name": "Tees",
+          "description": "Am Oberlauf liegt der Wasserfall High Force.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Tees",
+          "length_km": 113
+        },
+        {
+          "id": "river-dee-wales",
+          "name": "Dee (Wales)",
+          "description": "Der walisische Dee durchquert den Bala Lake und fließt durch Chester.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Dee_(Wales)",
+          "length_km": 112
+        },
+        {
+          "id": "river-avon",
+          "name": "Avon",
+          "description": "Die Clifton Suspension Bridge überspannt diesen Fluss bei Bristol.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/River_Avon_(Severn,_Bristol)",
+          "length_km": 120
+        },
+        {
+          "id": "river-exe",
+          "name": "Exe",
+          "description": "Der Exe entspringt im Exmoor und fließt durch Exeter.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/River_Exe",
+          "length_km": 96
+        }
+      ]
+    },
+    {
+      "id": "mountain",
+      "label": "Berge",
+      "kind": "point",
+      "items": [
+        {
+          "id": "mountain-ben-nevis",
+          "name": "Ben Nevis",
+          "description": "Der höchste Berg Großbritanniens liegt bei Fort William.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ben_Nevis",
+          "image": "mountain-ben-nevis.jpg",
+          "elevation_m": 1345
+        },
+        {
+          "id": "mountain-ben-macdui",
+          "name": "Ben Macdui",
+          "description": "Der zweithöchste Berg Großbritanniens gehört zu den Cairngorms.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ben_Macdui",
+          "image": "mountain-ben-macdui.jpg",
+          "elevation_m": 1309
+        },
+        {
+          "id": "mountain-sgurr-alasdair",
+          "name": "Sgùrr Alasdair",
+          "description": "Der höchste Gipfel der Insel Skye gehört zu den Cuillin.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Sg%C3%B9rr_Alasdair",
+          "image": "mountain-sgurr-alasdair.jpg",
+          "elevation_m": 992
+        },
+        {
+          "id": "mountain-liathach",
+          "name": "Liathach",
+          "description": "Der Berg erhebt sich über Loch Torridon.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Liathach",
+          "image": "mountain-liathach.jpg",
+          "elevation_m": 1055
+        },
+        {
+          "id": "mountain-ben-lomond",
+          "name": "Ben Lomond",
+          "description": "Der Gipfel liegt am Ostufer des Loch Lomond.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ben_Lomond_(Schottland)",
+          "image": "mountain-ben-lomond.jpg",
+          "elevation_m": 974
+        },
+        {
+          "id": "mountain-goat-fell",
+          "name": "Goat Fell",
+          "description": "Der höchste Gipfel der Insel Arran liegt nördlich von Brodick.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Goat_Fell",
+          "image": "mountain-goat-fell.jpg",
+          "elevation_m": 875
+        },
+        {
+          "id": "mountain-snowdon",
+          "name": "Snowdon",
+          "description": "Der höchste Gipfel von Wales heißt auf Walisisch Yr Wyddfa.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Snowdon",
+          "image": "mountain-snowdon.jpg",
+          "elevation_m": 1085
+        },
+        {
+          "id": "mountain-cadair-idris",
+          "name": "Cadair Idris",
+          "description": "Am Nordhang des Berges liegt der See Llyn y Gadair.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Cadair_Idris",
+          "image": "mountain-cadair-idris.jpg",
+          "elevation_m": 893
+        },
+        {
+          "id": "mountain-pen-y-fan",
+          "name": "Pen y Fan",
+          "description": "Der höchste Gipfel Südwales liegt in den Brecon Beacons.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Pen_y_Fan",
+          "image": "mountain-pen-y-fan.jpg",
+          "elevation_m": 886
+        },
+        {
+          "id": "mountain-scafell-pike",
+          "name": "Scafell Pike",
+          "description": "Der höchste Berg Englands liegt im Lake District.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Scafell_Pike",
+          "image": "mountain-scafell-pike.jpg",
+          "elevation_m": 978
+        },
+        {
+          "id": "mountain-cross-fell",
+          "name": "Cross Fell",
+          "description": "Der höchste Gipfel der Pennines liegt in Cumbria.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Cross_Fell",
+          "image": "mountain-cross-fell.jpg",
+          "elevation_m": 893
+        },
+        {
+          "id": "mountain-the-cheviot",
+          "name": "The Cheviot",
+          "description": "Der Berg liegt nahe der englisch-schottischen Grenze.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/The_Cheviot",
+          "image": "mountain-the-cheviot.jpg",
+          "elevation_m": 815
+        },
+        {
+          "id": "mountain-ingleborough",
+          "name": "Ingleborough",
+          "description": "Der Kalksteinberg zählt zu den Yorkshire Three Peaks.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Ingleborough",
+          "image": "mountain-ingleborough.jpg",
+          "elevation_m": 723
+        },
+        {
+          "id": "mountain-kinder-scout",
+          "name": "Kinder Scout",
+          "description": "Das Hochplateau bildet die höchste Erhebung des Peak District.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Kinder_Scout",
+          "image": "mountain-kinder-scout.jpg",
+          "elevation_m": 636
+        },
+        {
+          "id": "mountain-high-willhays",
+          "name": "High Willhays",
+          "description": "Der höchste Punkt des Dartmoor liegt in Devon.",
+          "wikipedia_url": "https://en.wikipedia.org/wiki/High_Willhays",
+          "image": "mountain-high-willhays.jpg",
+          "elevation_m": 621
+        }
+      ]
+    },
+    {
+      "id": "sight",
+      "label": "Sehenswürdigkeiten",
+      "kind": "point",
+      "items": [
+        {
+          "id": "sight-stonehenge",
+          "name": "Stonehenge",
+          "description": "Der prähistorische Steinkreis liegt auf der Salisbury Plain.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Stonehenge",
+          "image": "sight-stonehenge.jpg"
+        },
+        {
+          "id": "sight-tower-bridge",
+          "name": "Tower Bridge",
+          "description": "Die beiden Klappen der Londoner Brücke öffnen sich für große Schiffe.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Tower_Bridge",
+          "image": "sight-tower-bridge.jpg"
+        },
+        {
+          "id": "sight-edinburgh-castle",
+          "name": "Edinburgh Castle",
+          "description": "Die Burg steht auf dem vulkanischen Castle Rock.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Edinburgh_Castle",
+          "image": "sight-edinburgh-castle.jpg"
+        },
+        {
+          "id": "sight-windsor-castle",
+          "name": "Windsor Castle",
+          "description": "Die königliche Residenz liegt westlich von London an der Themse.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Windsor_Castle",
+          "image": "sight-windsor-castle.jpg"
+        },
+        {
+          "id": "sight-romische-bader-von-bath",
+          "name": "Römische Bäder von Bath",
+          "description": "Die Römer nutzten hier natürliche Thermalquellen.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Bath",
+          "image": "sight-romische-bader-von-bath.jpg"
+        },
+        {
+          "id": "sight-dover-castle",
+          "name": "Dover Castle",
+          "description": "Die Burg bewacht die Meerenge zwischen England und Frankreich.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Dover_Castle",
+          "image": "sight-dover-castle.jpg"
+        },
+        {
+          "id": "sight-lands-end",
+          "name": "Land’s End",
+          "description": "Die Landspitze in Cornwall liegt im äußersten Südwesten Englands.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Land%E2%80%99s_End",
+          "image": "sight-lands-end.jpg"
+        },
+        {
+          "id": "sight-durdle-door",
+          "name": "Durdle Door",
+          "description": "Die Brandung formte an der Jurassic Coast ein natürliches Felsentor.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Durdle_Door",
+          "image": "sight-durdle-door.jpg"
+        },
+        {
+          "id": "sight-york-minster",
+          "name": "York Minster",
+          "description": "Die gotische Kathedrale steht in der Altstadt von York.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/York_Minster",
+          "image": "sight-york-minster.jpg"
+        },
+        {
+          "id": "sight-hadrianswall",
+          "name": "Hadrianswall",
+          "description": "Bei Housesteads sind die Reste eines römischen Kastells am Wall erhalten.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Hadrianswall",
+          "image": "sight-hadrianswall.jpg"
+        },
+        {
+          "id": "sight-alton-towers",
+          "name": "Alton Towers",
+          "description": "Der Freizeitpark entstand auf dem Gelände eines Landsitzes in Staffordshire.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Alton_Towers",
+          "image": "sight-alton-towers.jpg"
+        },
+        {
+          "id": "sight-caernarfon-castle",
+          "name": "Caernarfon Castle",
+          "description": "Die Burg liegt an der Menaistraße gegenüber der Insel Anglesey.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Caernarfon_Castle",
+          "image": "sight-caernarfon-castle.jpg"
+        },
+        {
+          "id": "sight-caerphilly-castle",
+          "name": "Caerphilly Castle",
+          "description": "Wassergräben und künstliche Seen schützen die Burg in Südwales.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Caerphilly_Castle",
+          "image": "sight-caerphilly-castle.jpg"
+        },
+        {
+          "id": "sight-portmeirion",
+          "name": "Portmeirion",
+          "description": "Die Architektur des walisischen Dorfes erinnert an Italien.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Portmeirion",
+          "image": "sight-portmeirion.jpg"
+        },
+        {
+          "id": "sight-stirling-castle",
+          "name": "Stirling Castle",
+          "description": "Die Burg überblickt einen wichtigen Übergang über den Forth.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Stirling_Castle",
+          "image": "sight-stirling-castle.jpg"
+        },
+        {
+          "id": "sight-urquhart-castle",
+          "name": "Urquhart Castle",
+          "description": "Die Burgruine steht am Westufer des Loch Ness.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Urquhart_Castle",
+          "image": "sight-urquhart-castle.jpg"
+        },
+        {
+          "id": "sight-eilean-donan-castle",
+          "name": "Eilean Donan Castle",
+          "description": "Eine Steinbrücke verbindet die Inselburg mit dem Festland.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Eilean_Donan_Castle",
+          "image": "sight-eilean-donan-castle.jpg"
+        },
+        {
+          "id": "sight-skara-brae",
+          "name": "Skara Brae",
+          "description": "Auf der Orkneyinsel Mainland blieb eine jungsteinzeitliche Siedlung erhalten.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Skara_Brae",
+          "image": "sight-skara-brae.jpg"
+        },
+        {
+          "id": "sight-glenfinnan-viadukt",
+          "name": "Glenfinnan-Viadukt",
+          "description": "Das Eisenbahnviadukt führt die West Highland Line über das Tal.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Glenfinnan-Viadukt",
+          "image": "sight-glenfinnan-viadukt.jpg"
+        },
+        {
+          "id": "sight-jarlshof",
+          "name": "Jarlshof",
+          "description": "Die Ausgrabungsstätte im Süden der Shetlandinseln zeigt Spuren mehrerer Jahrtausende.",
+          "wikipedia_url": "https://de.wikipedia.org/wiki/Jarlshof",
+          "image": "sight-jarlshof.jpg"
+        }
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "map",
+      "label": "Landesteile",
+      "layer": "map",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "capital",
+      "label": "Hauptstädte",
+      "layer": "map",
+      "format": "text",
+      "prompt": "Wie heißt die Hauptstadt des markierten Landesteils?",
+      "highlight": true
+    },
+    {
+      "id": "city",
+      "label": "Städte",
+      "layer": "city",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "population",
+      "label": "Einwohnerzahl",
+      "layer": "city",
+      "format": "population",
+      "prompt": "Wie viele Einwohner hatte {name} ungefähr ({population_year})?"
+    },
+    {
+      "id": "river",
+      "label": "Flüsse",
+      "layer": "river",
+      "format": "map",
+      "prompt": "Wo verläuft der Fluss {name}?"
+    },
+    {
+      "id": "mountain",
+      "label": "Berge",
+      "layer": "mountain",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "sight",
+      "label": "Sehenswürdigkeiten",
+      "layer": "sight",
+      "format": "map",
+      "prompt": "Wo liegt {name}?"
+    },
+    {
+      "id": "mix",
+      "label": "Großbritannien-Mix",
+      "format": "mixed",
+      "members": [
+        "map",
+        "city",
+        "river",
+        "mountain",
+        "sight"
+      ]
+    }
+  ],
+  "map_credit": "Kartengrundlage · Natural Earth (Public Domain) · Flussläufe vereinfacht",
+  "credits": "Natural Earth, Public Domain, 1:10 Mio. · Grenzen und Küsten aus Admin 0 – Map Units. Themse, Trent, Severn, Great Ouse, Tweed, Wye und Tay aus Rivers + Lake Centerlines und Europe Supplement. Weitere Flüsse schematisch nach Ortslagen.\nhttps://www.naturalearthdata.com/\nhttps://github.com/nvkelso/natural-earth-vector/tree/master/geojson\n\nFotos · Wikimedia Commons · Für Revistide auf maximal 800 Pixel Kantenlänge verkleinert und als JPEG komprimiert. Die jeweilige Lizenz gilt auch für die verkleinerte Fassung.\n\nBen Nevis · Thincat\nhttps://commons.wikimedia.org/wiki/File:BenNevis2005.jpg\nPublic Domain\n\nBen Macdui · Richard Webb / Ben Macdui / Geograph Britain and Ireland\nhttps://commons.wikimedia.org/wiki/File:Ben_Macdui_-_geograph.org.uk_-_3477292.jpg\nCC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/\n\nSgùrr Alasdair · Grinner\nhttps://commons.wikimedia.org/wiki/File:Sgurr_alasdair2.jpg\nPublic Domain\n\nLiathach · Roddy Smith / Liathach from Loch Clair May 2006 / Geograph Britain and Ireland\nhttps://commons.wikimedia.org/wiki/File:Liathach_from_Loch_Clair_May_2006_-_geograph.org.uk_-_282854.jpg\nCC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/\n\nBen Lomond · Christian Bickel\nhttps://commons.wikimedia.org/wiki/File:Loch_Lomond_Lomond_Mountain.jpg\nCC BY-SA 2.0 DE · https://creativecommons.org/licenses/by-sa/2.0/de/\n\nGoat Fell · AndrewJGallacher\nhttps://commons.wikimedia.org/wiki/File:Brodick_Tideline_-_panoramio_(cropped).jpg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/\n\nSnowdon · Chris Dixon (Stemonitis)\nhttps://commons.wikimedia.org/wiki/File:Snowdon_massif.jpg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/\n\nCadair Idris · NotFromUtrecht\nhttps://commons.wikimedia.org/wiki/File:Cadair_Idris_wide_view.jpg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/\n\nPen y Fan · Dave.Dunford\nhttps://commons.wikimedia.org/wiki/File:Pen_y_Fan_from_Cribyn.jpg\nPublic Domain\n\nScafell Pike · Doug Sim\nhttps://commons.wikimedia.org/wiki/File:Scafell_massif.jpg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nCross Fell · Carl Bendelow / Cross Fell / Geograph Britain and Ireland\nhttps://commons.wikimedia.org/wiki/File:Crossfell.jpg\nCC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/\n\nThe Cheviot · BScar23625\nhttps://commons.wikimedia.org/wiki/File:Cheviot0410a.jpg\nCC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/\n\nIngleborough · Grzegorz Gniady\nhttps://commons.wikimedia.org/wiki/File:Ingleborough,_north_face.jpg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nKinder Scout · Stemonitis\nhttps://commons.wikimedia.org/wiki/File:KinderScoutPlateau.jpg\nPublic Domain\n\nHigh Willhays · StephenDawson\nhttps://commons.wikimedia.org/wiki/File:High_Willhays.jpg\nCC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/\n\nStonehenge · garethwiscombe\nhttps://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg\nCC BY 2.0 · https://creativecommons.org/licenses/by/2.0\n\nTower Bridge · Fuzzypiggy\nhttps://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0\n\nEdinburgh Castle · 瑞丽江的河水\nhttps://commons.wikimedia.org/wiki/File:Edinburgh_Castle_-_aerial_-_2025-04-19_01_(cropped).jpg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0\n\nWindsor Castle · DAVID ILIFF (Diliff)\nhttps://commons.wikimedia.org/wiki/File:Windsor_Castle_at_Sunset_-_Nov_2006.jpg\nCC BY 2.5 · https://creativecommons.org/licenses/by/2.5\n\nRömische Bäder von Bath · DAVID ILIFF (Diliff)\nhttps://commons.wikimedia.org/wiki/File:Roman_Baths_in_Bath_Spa,_England_-_July_2006.jpg\nCC BY 2.5 · https://creativecommons.org/licenses/by/2.5\n\nDover Castle · Chensiyuan\nhttps://commons.wikimedia.org/wiki/File:1_dover_castle_aerial_panorama_2017.jpg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0\n\nLand’s End · Balon Greyjoy\nhttps://commons.wikimedia.org/wiki/File:20210529_Lands_End-9.jpg\nCC0 · https://creativecommons.org/publicdomain/zero/1.0/deed.en\n\nDurdle Door · Saffron Blaze\nhttps://commons.wikimedia.org/wiki/File:Durdle_Door_Overview.jpg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0\n\nYork Minster · FEGreene\nhttps://commons.wikimedia.org/wiki/File:York_Minster_(2797690).jpg\nCC0 · https://creativecommons.org/publicdomain/zero/1.0/deed.en\n\nHadrianswall · Benjamin Smith\nhttps://commons.wikimedia.org/wiki/File:Hadrian%27s_Wall_on_Housesteads_Crags_-_06.jpg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0\n\nAlton Towers · WL2018\nhttps://commons.wikimedia.org/wiki/File:AltonTowersWickerManRollercoaster.jpg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0\n\nCaernarfon Castle · Herbert Ortner\nhttps://commons.wikimedia.org/wiki/File:Caernarfon_Castle_1994.jpg\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0\n\nCaerphilly Castle · Cadw · © Crown copyright · Contains public sector information licensed under the Open Government Licence v1.0.\nhttps://commons.wikimedia.org/wiki/File:Caerphilly_aerial.jpg\nOGL v1.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/\n\nPortmeirion · Mike McBey\nhttps://commons.wikimedia.org/wiki/File:Portmeirion,_Wales_(48559387366).jpg\nCC BY 2.0 · https://creativecommons.org/licenses/by/2.0\n\nStirling Castle · John McPake\nhttps://commons.wikimedia.org/wiki/File:Stirling_Castle_Aerial_Photo.jpg\nCC BY 2.0 · https://creativecommons.org/licenses/by/2.0\n\nUrquhart Castle · Wknight94\nhttps://commons.wikimedia.org/wiki/File:Urquhart_Castle_Tower_House_2.jpg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/\n\nEilean Donan Castle · DAVID ILIFF (Diliff)\nhttps://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle,_Scotland_-_Jan_2011.jpg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0\n\nSkara Brae · Bewahrerderwerte\nhttps://commons.wikimedia.org/wiki/File:2018_07_12_Schottland_(94).jpg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0\n\nGlenfinnan-Viadukt · Matthieu Riegler\nhttps://commons.wikimedia.org/wiki/File:Glenfinnan_Viaduct_-_2022.jpg\nCC BY 3.0 · https://creativecommons.org/licenses/by/3.0\n\nJarlshof · Nigel Duncan / Geograph Britain and Ireland\nhttps://commons.wikimedia.org/wiki/File:Jarlshof(NigelDuncan)Feb2007.jpg\nCC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0\n\nEinwohnerzahlen · Open Government Licence v3.0\nhttps://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\nEngland und Wales ohne London · Office for National Statistics, Census 2021, Tabellen 1c und 1d (Built-up Areas). Brighton umfasst Brighton and Hove.\nhttps://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/townsandcitiescharacteristicsofbuiltupareasenglandandwalescensus2021\nLondon · Office for National Statistics, Census 2021, TS001, Region London (E12000007).\nhttps://www.nomisweb.co.uk/output/census/2021/census2021-ts001.zip\nSchottland · National Records of Scotland, Bevölkerungsschätzung Mitte 2020, Tabelle 2.2 (Localities).\nhttps://www.nrscotland.gov.uk/publications/population-estimates-for-settlements-and-localities-in-scotland-mid-2020/\n\nStadtwappen · Wikimedia Commons · Für Revistide als PNG mit maximal 640 Pixeln Kantenlänge und reduzierter Farbpalette eingebunden. Die jeweilige Lizenz gilt auch für die PNG-Fassung.\n\nLondon (City of London) · Sodacan\nhttps://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_The_City_of_London.svg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/\n\nBirmingham · JimmyGuano\nhttps://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Birmingham.svg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/\n\nManchester · IndysNotHere\nhttps://commons.wikimedia.org/wiki/File:Arms_of_the_Manchester_City_Council.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nLiverpool · Basque mapping\nhttps://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Liverpool_City_Council.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nLeeds · ProfAuthor\nhttps://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Leeds_City_Council.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nSheffield · Felipe Fidelis Tobias\nhttps://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Sheffield_City_Council.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nNewcastle upon Tyne · Fenn-O-maniC\nhttps://commons.wikimedia.org/wiki/File:Arms_of_Newcastle_upon_Tyne_City_Council.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nYork · Fenn-O-maniC\nhttps://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_City_of_York.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nKingston upon Hull · Fenn-O-maniC\nhttps://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Kingston_upon_Hull.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nNottingham · Doc Taxon\nhttps://commons.wikimedia.org/wiki/File:Grand_coat_of_arms_of_Nottingham.svg\nPublic Domain\n\nLeicester · Fenn-O-maniC\nhttps://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Leicester_City_Council.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nNorwich · Fvasconcellos\nhttps://commons.wikimedia.org/wiki/File:Arms_of_Norwich.svg\nPublic Domain\n\nCambridge · IndysNotHere\nhttps://commons.wikimedia.org/wiki/File:Arms_of_the_Cambridge_City_Council.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nOxford · SirMetal\nhttps://commons.wikimedia.org/wiki/File:Coat_of_arms_for_the_City_of_Oxford.svg\nPublic Domain\n\nBristol · Fenn-O-maniC\nhttps://commons.wikimedia.org/wiki/File:Arms_of_Bristol_City_Council.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nPlymouth · Felipe Fidelis Tobias\nhttps://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Plymouth.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nExeter · Felipe Fidelis Tobias\nhttps://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Exeter.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nSouthampton · Henrique3d\nhttps://commons.wikimedia.org/wiki/File:Arms_of_Southampton.svg\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n\nBrighton · Jonas Magnus Lystad\nhttps://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Brighton_and_Hove.svg\nCC0 · https://creativecommons.org/publicdomain/zero/1.0/\n\nCanterbury · ModWilson\nhttps://commons.wikimedia.org/wiki/File:Canterbury_Arms.svg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/\n\nCardiff · Felipe Fidelis Tobias\nhttps://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Cardiff.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nSwansea · Felipe Fidelis Tobias\nhttps://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Swansea.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nWrexham · AlexD\nhttps://commons.wikimedia.org/wiki/File:WREXHAM_Shield.svg\nCC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/\n\nEdinburgh · Euryrel\nhttps://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_Edinburgh_City_Council.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nGlasgow · TilmannR\nhttps://commons.wikimedia.org/wiki/File:Glasgow_Coat_of_Arms_1996.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nAberdeen · Jack Ryan Morris\nhttps://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Aberdeen.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nDundee · Bibar\nhttps://commons.wikimedia.org/wiki/File:CoA_of_Dundee_ext.svg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nInverness · Knorrepoes\nhttps://commons.wikimedia.org/wiki/File:Inverness_coat_of_arm.jpg\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n\nGipfelhöhen · Englische Wikipedia, Angaben unter „Elevation“ in den Artikeln zu den 15 Bergen, auf ganze Meter gerundet.\n\nFlusslängen · Englische Wikipedia, „List of longest rivers of the United Kingdom“. Die Angaben in Kilometern können je nach Quelle und Messweise abweichen. Beim Avon ist der Fluss bei Bristol gemeint.\nhttps://en.wikipedia.org/wiki/List_of_longest_rivers_of_the_United_Kingdom"
+}

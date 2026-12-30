@@ -12,7 +12,7 @@ use std::sync::{
 };
 use tower::ServiceExt;
 
-const BUILTIN_COLLECTION_COUNT: usize = 10;
+const BUILTIN_COLLECTION_COUNT: usize = 11;
 
 async fn setup() -> (AppState, Router) {
     let state = AppState::open("sqlite::memory:", Some("test-token".into()))
@@ -104,6 +104,178 @@ async fn answer_and_continue(app: &Router, session: &Value, selected: &str) -> V
     response
 }
 
+fn gb_archive(edit: impl FnOnce(&mut Value)) -> Vec<u8> {
+    use std::io::{Cursor, Write};
+    use zip::{ZipWriter, write::SimpleFileOptions};
+
+    let mut manifest: Value =
+        serde_json::from_str(include_str!("../data/packages/gb/manifest.json")).unwrap();
+    manifest["credits"] = json!("Original map");
+    for layer in manifest["layers"].as_array_mut().unwrap() {
+        for item in layer["items"].as_array_mut().unwrap() {
+            item.as_object_mut().unwrap().remove("image");
+        }
+    }
+    edit(&mut manifest);
+    let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
+    zip.start_file("manifest.json", SimpleFileOptions::default())
+        .unwrap();
+    serde_json::to_writer(&mut zip, &manifest).unwrap();
+    zip.start_file("map.svg", SimpleFileOptions::default())
+        .unwrap();
+    zip.write_all(include_bytes!("../data/packages/gb/map.svg"))
+        .unwrap();
+    zip.finish().unwrap().into_inner()
+}
+
+#[test]
+fn package_length_requires_positive_kilometres() {
+    for bad in [json!("346 km"), json!(0), json!(-1)] {
+        let bytes = gb_archive(|doc| doc["layers"][2]["items"][0]["length_km"] = bad);
+        assert!(revistide_server::packages::parse(&bytes, "pack-gb", true).is_err());
+    }
+}
+
+#[test]
+fn package_elevation_requires_whole_metres() {
+    for bad in [json!("1345 m"), json!(1.5)] {
+        let bytes = gb_archive(|doc| doc["layers"][3]["items"][0]["elevation_m"] = bad);
+        assert!(revistide_server::packages::parse(&bytes, "pack-gb", true).is_err());
+    }
+}
+
+#[test]
+fn population_mode_requires_counts_and_years() {
+    for (key, bad) in [
+        ("population", json!(0)),
+        ("population_year", Value::Null),
+        ("population", json!(1.5)),
+    ] {
+        let bytes = gb_archive(|doc| doc["layers"][1]["items"][0][key] = bad);
+        assert!(revistide_server::packages::parse(&bytes, "pack-gb", true).is_err());
+    }
+}
+
+#[tokio::test]
+async fn updating_one_population_only_changes_its_question_version() {
+    use revistide_server::packages;
+    let (state, _) = setup().await;
+    let bytes = gb_archive(|doc| doc["layers"][1]["items"][0]["population"] = json!(8000000));
+    let old = packages::parse(&bytes, "pack-gb", true).unwrap();
+    let mut tx = state.db.begin().await.unwrap();
+    packages::install(&mut tx, &old, Some(&bytes))
+        .await
+        .unwrap();
+    sqlx::query(
+        "CREATE TEMP TABLE previous AS SELECT id,version FROM tasks WHERE collection_id='pack-gb'",
+    )
+    .execute(&mut *tx)
+    .await
+    .unwrap();
+    packages::seed(&mut tx).await.unwrap();
+    let changed = sqlx::query_scalar::<_, String>(
+        "SELECT local_id FROM tasks JOIN previous USING(id) WHERE tasks.version<>previous.version",
+    )
+    .fetch_all(&mut *tx)
+    .await
+    .unwrap();
+    assert_eq!(changed, ["population:city-london"]);
+}
+
+#[tokio::test]
+async fn adding_card_details_and_populations_keeps_a_running_quiz_answerable() {
+    use revistide_server::packages;
+    let (state, app) = setup().await;
+    let bytes = gb_archive(|manifest| {
+        manifest["modes"]
+            .as_array_mut()
+            .unwrap()
+            .retain(|m| m["format"] != "population");
+        for item in manifest["layers"][2]["items"].as_array_mut().unwrap() {
+            item.as_object_mut().unwrap().remove("length_km");
+        }
+        for item in manifest["layers"][3]["items"].as_array_mut().unwrap() {
+            item.as_object_mut().unwrap().remove("elevation_m");
+        }
+        for item in manifest["layers"][1]["items"].as_array_mut().unwrap() {
+            for key in ["population", "population_year", "population_area"] {
+                item.as_object_mut().unwrap().remove(key);
+            }
+        }
+    });
+    let old = packages::parse(&bytes, "pack-gb", true).unwrap();
+    let mut tx = state.db.begin().await.unwrap();
+    packages::install(&mut tx, &old, Some(&bytes))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+
+    let (_, session) = request(
+        &app,
+        "POST",
+        "/sessions",
+        Some(json!({
+            "mode":"quiz", "collection_id":"pack-gb", "topic":"sight"
+        })),
+    )
+    .await;
+    let correct = expected(&state, session["id"].as_str().unwrap(), 0).await;
+    let mut tx = state.db.begin().await.unwrap();
+    packages::seed(&mut tx).await.unwrap();
+    tx.commit().await.unwrap();
+    answer_and_continue(&app, &session, &correct).await;
+}
+
+#[tokio::test]
+async fn gb_population_retries_only_the_missed_city() {
+    let (state, app) = setup().await;
+    let (status, session) = request(
+        &app,
+        "POST",
+        "/sessions",
+        Some(json!({
+            "mode": "quiz", "collection_id": "pack-gb", "topic": "population", "question_count": 1
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let id = session["id"].as_str().unwrap();
+    let q = &session["questions"][0];
+    assert!(q["package"]["target"].is_null());
+    let correct = expected(&state, id, 0).await;
+    let wrong = q["options"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|o| o["id"] != correct)
+        .unwrap();
+    let finished = answer_and_continue(&app, &session, wrong["id"].as_str().unwrap()).await;
+    assert_eq!(finished["completed"], true);
+    assert!(
+        finished["questions"][0]["package"]["target"]
+            .as_str()
+            .unwrap()
+            .starts_with("city-")
+    );
+    let (status, retry) = request(&app, "POST", &format!("/sessions/{id}/retry"), None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(retry["questions"][0]["prompt"], q["prompt"]);
+    assert_eq!(retry["questions"][0]["package"]["format"], "population");
+    let correct = expected(&state, retry["id"].as_str().unwrap(), 0).await;
+    let result = answer_and_continue(&app, &retry, &correct).await;
+    assert_eq!(result["questions"][0]["response"]["correct"], true);
+}
+
+#[tokio::test]
+async fn gb_mix_balances_map_modes_and_retries_the_original_question() {
+    check_package_mix(
+        "pack-gb",
+        &["map", "city", "river", "mountain", "sight"],
+        10,
+    )
+    .await;
+}
+
 #[tokio::test]
 async fn faroe_mix_balances_map_modes_and_retries_the_original_question() {
     check_package_mix("pack-faroe", &["island", "place", "sight"], 10).await;
@@ -131,6 +303,7 @@ async fn check_package_mix(id: &str, layers: &[&str], size: usize) {
     assert_eq!(status, StatusCode::OK, "{session}");
     let questions = session["questions"].as_array().unwrap();
     assert_eq!(questions.len(), size);
+    assert!(questions.iter().all(|q| q["package"]["format"] == "map"));
     for &layer in layers {
         let count = questions
             .iter()

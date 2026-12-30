@@ -3,6 +3,32 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::HashSet;
 
+fn rounded(n: f64) -> f64 {
+    let factor = 10_f64.powf(n.log10().floor() - 1.0);
+    (n / factor).round() * factor
+}
+
+pub fn population_choices(q: &mut Question, population: f64, name: &str, year: &Value) {
+    let rank = rand::random_range(0..4);
+    q.expected = uuid::Uuid::new_v4().to_string();
+    q.options = (0..4)
+        .map(|i| OptionChoice {
+            id: if i == rank {
+                q.expected.clone()
+            } else {
+                uuid::Uuid::new_v4().to_string()
+            },
+            label: format!("{:.0}", rounded(population * 2_f64.powi(i - rank))),
+        })
+        .collect();
+    q.options.shuffle(&mut rand::rng());
+    let mut count = format!("{:.0}", rounded(population));
+    for index in (1..count.len()).rev().skip(2).step_by(3) {
+        count.insert(index, '.');
+    }
+    q.answer_label = format!("{name}: ca. {count} Einwohner ({year})");
+}
+
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum AnswerStyle {

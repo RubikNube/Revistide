@@ -6,6 +6,11 @@ type Feature = {
   name: string;
   description?: string;
   answer?: string;
+  elevation_m?: number;
+  length_km?: number;
+  population?: number;
+  population_year?: number;
+  population_area?: string;
   image?: string;
   wikipedia_url?: string;
   shape?: { d?: string; x?: number; y?: number };

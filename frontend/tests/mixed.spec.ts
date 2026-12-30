@@ -45,6 +45,7 @@ test("Alle Themen includes all sources and resumes with the chosen length", asyn
       "pack-bayern",
       "pack-faroe",
       "pack-mv",
+      "pack-gb",
     ]),
   );
   await page.reload();
